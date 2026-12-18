@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summit Ledger: Canmore &amp; Spray Lakes</title>
+<meta name="description" content="A pixel-art map and checklist of the summits around Canmore and Spray Lakes. Track your own peaks too.">
+<meta property="og:title" content="Summit Ledger: Canmore &amp; Spray Lakes">
+<meta property="og:description" content="A pixel-art map and checklist of summits. Track your own peaks too.">
+<meta property="og:image" content="https://ethanlabbe.github.io/mountain-tracker/assets/art/social.png">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/VT323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+<script>
+  // set before first paint so the page never flashes the wrong theme
+  try { var t = JSON.parse(localStorage.getItem('summit-ledger.v1') || '{}').theme; } catch (e) {}
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day');
+</script>
+</head>
+<body>
+<a class="skip" href="#ledger">Skip to the summit list</a>
+<div class="table">
+  <main class="sheet">
+    <header class="bar">
+      <h1 class="brand"><svg viewBox="0 0 16 12" width="32" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 2h1v1h1v1h1v1h1V4h1V3h1v1h1v1h1v2h1v2h1v2h1v1H0v-1h1V9h1V7h1V5h1V3h1z"/></svg>Summit Ledger</h1>
+      <label class="pick"><span class="sr">Choose a list</span><select id="lists"></select></label>
+      <nav class="tools" aria-label="Tools">
+        <div class="seg" role="group" aria-label="View"><button type="button" id="view-map" aria-pressed="true">Map</button><button type="button" id="view-wall" aria-pressed="false">Gallery</button></div>
+        <button type="button" id="open-import">Add a list</button>
+        <button type="button" id="open-sync">AllTrails sync</button>
+        <button type="button" id="open-share">Share</button>
+        <button type="button" id="theme" aria-label="Switch between day and night"></button>
+      </nav>
+    </header>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <div class="body">
+      <section class="chart" aria-label="Map">
+        <div id="map"></div>
+        <div class="cartouche"><p class="cart-title" id="cart-title"></p><p class="cart-sub" id="cart-sub"></p></div>
+        <div class="mapkeys"><button type="button" id="fit">Show all</button><button type="button" id="tilt" aria-pressed="true">3D</button></div>
+        <p id="map-fail" class="map-fail" hidden>The map could not start in this browser (it needs WebGL). The list and gallery still work.</p>
+        <article id="card" class="card" hidden aria-live="polite"></article>
+      </section>
+
+      <section id="wall" class="wall" aria-label="Gallery" hidden></section>
+
+      <section id="ledger" class="ledger" aria-label="Summit list" tabindex="-1">
+        <div class="tally"><p><strong id="n-done">0</strong> of <span id="n-all">0</span> climbed</p><p id="n-sub" class="muted"></p></div>
+        <div id="skyline" class="skyline" role="img"></div>
+        <div class="filters">
+          <label class="grow"><span class="sr">Search</span><input id="q" type="search" placeholder="Search" autocomplete="off"></label>
+          <label><span class="sr">Show</span><select id="show"><option value="all">All</option><option value="todo">To climb</option><option value="done">Climbed</option></select></label>
+          <label><span class="sr">Sort</span><select id="sort"><option value="area">By area</option><option value="ele">Highest first</option><option value="km">Shortest first</option><option value="name">A to Z</option><option value="date">Latest climb</option></select></label>
+        </div>
+        <div id="rows" class="rows"></div>
+        <footer class="foot" id="foot"></footer>
+      </section>
+    </div>
+  </main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+<div id="toast" class="toast" role="status"></div>
+<input id="file" type="file" hidden>
+<noscript><p class="banner">This tracker needs JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

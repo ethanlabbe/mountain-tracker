@@ -1,0 +1,31 @@
+name: Update progress
+on:
+  issues: { types: [opened] }
+permissions: { contents: write, issues: write, actions: write }
+concurrency: { group: progress }
+jobs:
+  apply:
+    # only the repository owner can change the public tracker
+    if: github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[progress]')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Apply
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: python3 tools/apply_progress.py
+      - name: Commit and deploy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update progress from issue $ISSUE"
+          git push
+          gh workflow run pages.yml --ref main
+          gh issue close "$ISSUE" --comment "Published. The page updates in about a minute."
+      - name: Say what went wrong
+        if: failure()
+        run: gh issue comment "$ISSUE" --body "This update was not applied. See the Actions log."

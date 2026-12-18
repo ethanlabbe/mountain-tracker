@@ -1,0 +1,785 @@
+{
+ "id": "spray-lakes",
+ "name": "Canmore & Spray Lakes",
+ "checked": "2026-12-18",
+ "peaks": [
+  {
+   "id": "mount-lady-macdonald",
+   "name": "Mount Lady Macdonald",
+   "lat": 51.12217,
+   "lon": -115.31712,
+   "ele": 2606,
+   "area": "Canmore North",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-lady-macdonald-2",
+   "art": true,
+   "km": 10.9,
+   "gain": 1317,
+   "note": "The last stretch to the true summit is an exposed ridge scramble.",
+   "aliases": [
+    "Lady Mac"
+   ]
+  },
+  {
+   "id": "grotto-mountain",
+   "name": "Grotto Mountain",
+   "lat": 51.08792,
+   "lon": -115.26757,
+   "ele": 2706,
+   "area": "Canmore North",
+   "url": "https://www.alltrails.com/trail/canada/alberta/grotto-mountain-trail",
+   "art": true,
+   "km": 13.7
+  },
+  {
+   "id": "anu-katha-ipa-bald-eagle-peak",
+   "name": "Anû Kathâ Îpa (Bald Eagle Peak)",
+   "lat": 51.13562,
+   "lon": -115.33714,
+   "ele": 2514,
+   "area": "Canmore North",
+   "url": "https://www.alltrails.com/trail/canada/alberta/anu-katha-ipa",
+   "art": true,
+   "km": 10.1,
+   "gain": 1164,
+   "note": "No official trail. Route finding needed.",
+   "aliases": [
+    "Bald Eagle Peak",
+    "Anu Katha Ipa"
+   ]
+  },
+  {
+   "id": "mount-charles-stewart-south",
+   "name": "Mount Charles Stewart South",
+   "lat": 51.14331,
+   "lon": -115.32207,
+   "ele": 2776,
+   "area": "Canmore North",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-charles-stewart-south-peak-trail",
+   "art": true,
+   "km": 11.4,
+   "gain": 1305,
+   "aliases": [
+    "Charles Stewart South"
+   ]
+  },
+  {
+   "id": "cougar-peak",
+   "name": "Cougar Peak",
+   "lat": 51.12402,
+   "lon": -115.25871,
+   "ele": 2644,
+   "area": "Canmore North",
+   "url": "https://www.alltrails.com/trail/canada/alberta/cougar-peak-trail",
+   "art": true,
+   "km": 18.5,
+   "gain": 1630
+  },
+  {
+   "id": "mount-townsend",
+   "name": "Mount Townsend",
+   "lat": 51.15363,
+   "lon": -115.23695,
+   "ele": 2820,
+   "area": "Canmore North",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-townsend-via-cougar-creek-trail",
+   "art": true
+  },
+  {
+   "id": "east-end-of-rundle-eeor",
+   "name": "East End of Rundle (EEOR)",
+   "lat": 51.08067,
+   "lon": -115.42108,
+   "ele": 2530,
+   "area": "Canmore South",
+   "url": "https://www.alltrails.com/trail/canada/alberta/east-end-of-rundle-eeor",
+   "art": true,
+   "km": 5.5,
+   "gain": 826,
+   "aliases": [
+    "East End of Rundle",
+    "EEOR"
+   ]
+  },
+  {
+   "id": "mount-rundle",
+   "name": "Mount Rundle",
+   "lat": 51.12458,
+   "lon": -115.46919,
+   "ele": 2949,
+   "area": "Canmore South",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-rundle-traverse-via-eeor",
+   "art": true,
+   "km": 18.7,
+   "gain": 2149,
+   "note": "Technical traverse with loose rock."
+  },
+  {
+   "id": "ha-ling-peak",
+   "name": "Ha Ling Peak",
+   "lat": 51.06428,
+   "lon": -115.39949,
+   "ele": 2407,
+   "area": "Canmore South",
+   "url": "https://www.alltrails.com/trail/canada/alberta/ha-ling-peak",
+   "art": true,
+   "km": 7.9,
+   "gain": 792,
+   "aliases": [
+    "Ha Ling"
+   ]
+  },
+  {
+   "id": "miners-peak",
+   "name": "Miner's Peak",
+   "lat": 51.05931,
+   "lon": -115.39424,
+   "ele": 2450,
+   "area": "Canmore South",
+   "url": "https://www.alltrails.com/trail/canada/alberta/miners-peak",
+   "art": true,
+   "km": 8.2,
+   "gain": 811
+  },
+  {
+   "id": "mount-lawrence-grassi",
+   "name": "Mount Lawrence Grassi",
+   "lat": 51.0538,
+   "lon": -115.39092,
+   "ele": 2682,
+   "area": "Canmore South",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-lawrence-grassi",
+   "art": true
+  },
+  {
+   "id": "grassi-knob",
+   "name": "Grassi Knob",
+   "lat": 51.04867,
+   "lon": -115.36011,
+   "ele": 2174,
+   "area": "Canmore South",
+   "url": "https://www.alltrails.com/trail/canada/alberta/grassi-knob-trail-west-approach",
+   "art": true,
+   "km": 9.0,
+   "gain": 824
+  },
+  {
+   "id": "ships-prow-mountain",
+   "name": "Ship's Prow Mountain",
+   "lat": 51.04451,
+   "lon": -115.37896,
+   "ele": 2636,
+   "area": "Canmore South",
+   "url": "https://www.alltrails.com/trail/canada/alberta/ships-prow-route",
+   "art": true,
+   "km": 8.2,
+   "gain": 1088,
+   "note": "No defined trail.",
+   "aliases": [
+    "Ship's Prow"
+   ]
+  },
+  {
+   "id": "big-sister",
+   "name": "Big Sister",
+   "lat": 51.01498,
+   "lon": -115.35204,
+   "ele": 2940,
+   "area": "Three Sisters",
+   "url": "https://www.alltrails.com/trail/canada/alberta/big-sister",
+   "art": true,
+   "note": "Serious alpine scramble with an exposed downclimb.",
+   "aliases": [
+    "Big Sister (Faith Peak)"
+   ]
+  },
+  {
+   "id": "middle-sister",
+   "name": "Middle Sister",
+   "lat": 51.02259,
+   "lon": -115.34028,
+   "ele": 2769,
+   "area": "Three Sisters",
+   "url": "https://www.alltrails.com/trail/canada/alberta/middle-sister-trail",
+   "art": true,
+   "km": 16.6,
+   "gain": 1489,
+   "aliases": [
+    "Middle Sister (Hope Peak)"
+   ]
+  },
+  {
+   "id": "little-sister",
+   "name": "Little Sister",
+   "lat": 51.02482,
+   "lon": -115.33035,
+   "ele": 2694,
+   "area": "Three Sisters",
+   "url": "https://www.alltrails.com/trail/canada/alberta/little-sister--2",
+   "art": true,
+   "km": 9.5,
+   "gain": 1057,
+   "note": "Multi-pitch rock climb. AllTrails listed the area as closed indefinitely.",
+   "aliases": [
+    "Little Sister (Charity Peak)"
+   ]
+  },
+  {
+   "id": "the-orphan",
+   "name": "The Orphan",
+   "lat": 51.00622,
+   "lon": -115.32731,
+   "ele": 2614,
+   "area": "Three Sisters",
+   "url": "https://www.alltrails.com/trail/canada/alberta/the-orphan",
+   "art": true,
+   "km": 6.4,
+   "gain": 825
+  },
+  {
+   "id": "rimwall",
+   "name": "Rimwall",
+   "lat": 50.9984,
+   "lon": -115.3165,
+   "ele": 2700,
+   "area": "Wind Valley",
+   "url": "https://www.alltrails.com/trail/canada/alberta/rimwall-summit",
+   "art": true,
+   "km": 6.9,
+   "aliases": [
+    "The Rimwall",
+    "Rimwall Summit",
+    "The Rimwall"
+   ]
+  },
+  {
+   "id": "windtower",
+   "name": "Windtower",
+   "lat": 50.9886,
+   "lon": -115.2911,
+   "ele": 2688,
+   "area": "Wind Valley",
+   "url": "https://www.alltrails.com/trail/canada/alberta/windtower-summit",
+   "art": true,
+   "km": 10.0,
+   "gain": 922,
+   "aliases": [
+    "Windtower Summit"
+   ]
+  },
+  {
+   "id": "wind-ridge",
+   "name": "Wind Ridge",
+   "lat": 51.0203,
+   "lon": -115.2919,
+   "ele": 2179,
+   "area": "Wind Valley",
+   "url": "https://www.alltrails.com/trail/canada/alberta/wind-ridge-trail",
+   "art": true,
+   "km": 13.2,
+   "gain": 816
+  },
+  {
+   "id": "pigeon-mountain",
+   "name": "Pigeon Mountain",
+   "lat": 51.02854,
+   "lon": -115.20661,
+   "ele": 2411,
+   "area": "Wind Valley",
+   "url": "https://www.alltrails.com/trail/canada/alberta/pigeon-mountain",
+   "art": true,
+   "km": 15.6,
+   "gain": 1008,
+   "aliases": [
+    "Pigeon Peak"
+   ]
+  },
+  {
+   "id": "mount-collembola",
+   "name": "Mount Collembola",
+   "lat": 50.9722,
+   "lon": -115.2017,
+   "ele": 2758,
+   "area": "Wind Valley",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-collembola",
+   "art": true,
+   "km": 17.1,
+   "gain": 1440,
+   "note": "Short class 4 section below the summit."
+  },
+  {
+   "id": "mount-allan",
+   "name": "Mount Allan",
+   "lat": 50.95931,
+   "lon": -115.22474,
+   "ele": 2832,
+   "area": "Wind Valley",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-allan-via-centennial-ridge",
+   "art": true,
+   "km": 16.4,
+   "gain": 1431,
+   "note": "Centennial Ridge closes April 1 to June 21 for bighorn lambing."
+  },
+  {
+   "id": "little-lougheed",
+   "name": "Little Lougheed",
+   "lat": 50.96201,
+   "lon": -115.29134,
+   "ele": 2483,
+   "area": "Spray Lakes",
+   "url": "https://www.alltrails.com/trail/canada/alberta/little-lougheed",
+   "art": true,
+   "km": 5.6
+  },
+  {
+   "id": "mount-lougheed-peak-1",
+   "name": "Mount Lougheed, Peak 1",
+   "lat": 50.97581,
+   "lon": -115.27219,
+   "ele": 3105,
+   "area": "Spray Lakes",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-lougheed-1",
+   "art": true,
+   "km": 10.3,
+   "aliases": [
+    "Lougheed 1"
+   ]
+  },
+  {
+   "id": "mount-lougheed",
+   "name": "Mount Lougheed",
+   "lat": 50.96554,
+   "lon": -115.2622,
+   "ele": 3107,
+   "area": "Spray Lakes",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-lougheed",
+   "art": true,
+   "km": 12.9,
+   "gain": 1372
+  },
+  {
+   "id": "mount-lougheed-peak-3",
+   "name": "Mount Lougheed, Peak 3",
+   "lat": 50.96017,
+   "lon": -115.25546,
+   "ele": 3100,
+   "area": "Spray Lakes",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-lougheed-2-and-3-loop",
+   "art": true,
+   "km": 13.8,
+   "aliases": [
+    "Lougheed 3"
+   ]
+  },
+  {
+   "id": "wind-mountain",
+   "name": "Wind Mountain",
+   "lat": 50.95432,
+   "lon": -115.24547,
+   "ele": 3153,
+   "area": "Spray Lakes",
+   "url": "https://www.alltrails.com/trail/canada/alberta/wind-mountain-lougheed-3-mount-lougheed-and-lougheed-1-loop",
+   "art": true,
+   "km": 17.5,
+   "gain": 1859
+  },
+  {
+   "id": "reads-tower",
+   "name": "Read's Tower",
+   "lat": 50.93702,
+   "lon": -115.28254,
+   "ele": 2657,
+   "area": "Spray Lakes",
+   "url": "https://www.alltrails.com/trail/canada/alberta/reads-tower",
+   "art": true,
+   "km": 6.8
+  },
+  {
+   "id": "mount-sparrowhawk",
+   "name": "Mount Sparrowhawk",
+   "lat": 50.94041,
+   "lon": -115.26511,
+   "ele": 3152,
+   "area": "Spray Lakes",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-sparrowhawk",
+   "art": true,
+   "km": 10.3,
+   "gain": 1350
+  },
+  {
+   "id": "mount-bogart",
+   "name": "Mount Bogart",
+   "lat": 50.91083,
+   "lon": -115.24315,
+   "ele": 3144,
+   "area": "Spray Lakes",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-bogart-via-sparrowhawk-tarns",
+   "art": true,
+   "km": 15.9
+  },
+  {
+   "id": "red-ridge",
+   "name": "Red Ridge",
+   "lat": 50.91555,
+   "lon": -115.27758,
+   "ele": 2610,
+   "area": "Spray Lakes",
+   "url": "https://www.alltrails.com/trail/canada/alberta/red-ridge--2",
+   "art": true,
+   "km": 9.7,
+   "gain": 1054
+  },
+  {
+   "id": "red-peak",
+   "name": "Red Peak",
+   "lat": 50.90464,
+   "lon": -115.27378,
+   "ele": 2779,
+   "area": "Spray Lakes",
+   "url": "https://www.alltrails.com/trail/canada/alberta/red-peak-route",
+   "art": true,
+   "km": 7.1,
+   "gain": 651
+  },
+  {
+   "id": "mount-nestor",
+   "name": "Mount Nestor",
+   "lat": 50.92875,
+   "lon": -115.36407,
+   "ele": 2972,
+   "area": "Spray Lakes",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-nestor-via-spray-lakes-west-campground",
+   "art": true,
+   "note": "Short exposed scramble to the summit."
+  },
+  {
+   "id": "mount-buller",
+   "name": "Mount Buller",
+   "lat": 50.89296,
+   "lon": -115.3137,
+   "ele": 2805,
+   "area": "Spray Lakes",
+   "url": "https://www.alltrails.com/trail/canada/alberta/buller-mountain",
+   "art": true,
+   "km": 10.6,
+   "gain": 1067,
+   "aliases": [
+    "Buller Mountain"
+   ]
+  },
+  {
+   "id": "buller-pass-peak",
+   "name": "Buller Pass Peak",
+   "lat": 50.88575,
+   "lon": -115.28675,
+   "ele": 2650,
+   "area": "Spray Lakes",
+   "url": "https://www.alltrails.com/trail/canada/alberta/buller-creek-peak-via-buller-creek-pass",
+   "art": true
+  },
+  {
+   "id": "mount-engadine",
+   "name": "Mount Engadine",
+   "lat": 50.86481,
+   "lon": -115.31061,
+   "ele": 2972,
+   "area": "Spray Lakes",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-engadine",
+   "art": true,
+   "km": 8.7,
+   "note": "Scramble only."
+  },
+  {
+   "id": "the-tower",
+   "name": "The Tower",
+   "lat": 50.85657,
+   "lon": -115.28915,
+   "ele": 3117,
+   "area": "Spray Lakes",
+   "url": "https://www.alltrails.com/trail/canada/alberta/the-tower-route",
+   "art": true,
+   "km": 17.4,
+   "gain": 1321
+  },
+  {
+   "id": "rummel-ridge",
+   "name": "Rummel Ridge",
+   "lat": 50.84045,
+   "lon": -115.30942,
+   "ele": 2428,
+   "area": "Spray Lakes",
+   "url": "https://www.alltrails.com/trail/canada/alberta/rummel-ridge-trail",
+   "art": true,
+   "km": 6.9,
+   "gain": 640
+  },
+  {
+   "id": "little-galatea",
+   "name": "Little Galatea",
+   "lat": 50.82364,
+   "lon": -115.29213,
+   "ele": 2653,
+   "area": "Spray Lakes",
+   "url": "https://www.alltrails.com/trail/canada/alberta/little-galatea",
+   "art": true,
+   "km": 11.9,
+   "gain": 864
+  },
+  {
+   "id": "mount-turner",
+   "name": "Mount Turner",
+   "lat": 50.85415,
+   "lon": -115.47729,
+   "ele": 2813,
+   "area": "Spray Lakes",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-turner",
+   "art": true,
+   "km": 34.8,
+   "gain": 1665
+  },
+  {
+   "id": "tent-ridge",
+   "name": "Tent Ridge",
+   "lat": 50.82,
+   "lon": -115.3736,
+   "ele": 2545,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/tent-ridge-horseshoe",
+   "art": true,
+   "km": 10.5,
+   "gain": 843,
+   "aliases": [
+    "Tent Ridge Horseshoe"
+   ]
+  },
+  {
+   "id": "mount-shark",
+   "name": "Mount Shark",
+   "lat": 50.8281,
+   "lon": -115.4097,
+   "ele": 2786,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-shark",
+   "art": true,
+   "km": 15.1,
+   "gain": 1176
+  },
+  {
+   "id": "the-fist",
+   "name": "The Fist",
+   "lat": 50.81425,
+   "lon": -115.3705,
+   "ele": 2630,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/the-fist",
+   "art": true,
+   "km": 13.7,
+   "gain": 825
+  },
+  {
+   "id": "mount-smuts",
+   "name": "Mount Smuts",
+   "lat": 50.8075,
+   "lon": -115.3869,
+   "ele": 2938,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-smuts-trail",
+   "art": true,
+   "km": 18.0,
+   "note": "One of the hardest scrambles in the Canadian Rockies."
+  },
+  {
+   "id": "smutwood-peak",
+   "name": "Smutwood Peak",
+   "lat": 50.8007,
+   "lon": -115.39921,
+   "ele": 2693,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-smutwood",
+   "art": true,
+   "km": 18.5,
+   "gain": 968,
+   "aliases": [
+    "Mount Smutwood"
+   ]
+  },
+  {
+   "id": "mount-birdwood",
+   "name": "Mount Birdwood",
+   "lat": 50.78494,
+   "lon": -115.36715,
+   "ele": 3097,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-birdwood-traverse",
+   "art": true,
+   "note": "Technical climbing up to 5.4."
+  },
+  {
+   "id": "pigs-back",
+   "name": "Pig's Back",
+   "lat": 50.80045,
+   "lon": -115.35194,
+   "ele": 2359,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/pigs-back",
+   "art": true
+  },
+  {
+   "id": "commonwealth-ridge",
+   "name": "Commonwealth Ridge",
+   "lat": 50.79277,
+   "lon": -115.33793,
+   "ele": 2578,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/commonwealth-ridge-route",
+   "art": true,
+   "km": 8.5,
+   "gain": 741
+  },
+  {
+   "id": "commonwealth-peak",
+   "name": "Commonwealth Peak",
+   "lat": 50.7903,
+   "lon": -115.3486,
+   "ele": 2774,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/burstall-pass-trail-and-commonwealth-peak-route",
+   "art": true
+  },
+  {
+   "id": "snow-peak",
+   "name": "Snow Peak",
+   "lat": 50.7728,
+   "lon": -115.3861,
+   "ele": 2789,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/snow-peak-via-burstall-pass-trail",
+   "art": true,
+   "km": 19.3,
+   "gain": 937
+  },
+  {
+   "id": "burstall-pass-peak",
+   "name": "Burstall Pass Peak",
+   "lat": 50.74912,
+   "lon": -115.37566,
+   "ele": 2551,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/burstall-pass-peak",
+   "art": true
+  },
+  {
+   "id": "mount-burstall",
+   "name": "Mount Burstall",
+   "lat": 50.7703,
+   "lon": -115.3256,
+   "ele": 2760,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-burstall",
+   "art": true,
+   "km": 9.5
+  },
+  {
+   "id": "piggy-plus",
+   "name": "Piggy Plus",
+   "lat": 50.74936,
+   "lon": -115.3296,
+   "ele": 2760,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/burstall-pass-and-piggy-plus-route",
+   "art": true,
+   "km": 12.9,
+   "gain": 570
+  },
+  {
+   "id": "mount-murray",
+   "name": "Mount Murray",
+   "lat": 50.7494,
+   "lon": -115.2928,
+   "ele": 3024,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-murray",
+   "art": true,
+   "km": 13.8,
+   "gain": 1189
+  },
+  {
+   "id": "mount-galatea",
+   "name": "Mount Galatea",
+   "lat": 50.83969,
+   "lon": -115.2725,
+   "ele": 3185,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-galatea",
+   "art": true,
+   "km": 16.9,
+   "gain": 1334
+  },
+  {
+   "id": "gusty-peak",
+   "name": "Gusty Peak",
+   "lat": 50.83076,
+   "lon": -115.25756,
+   "ele": 3000,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/gusty-peak",
+   "art": true,
+   "km": 15.0
+  },
+  {
+   "id": "mount-chester",
+   "name": "Mount Chester",
+   "lat": 50.80667,
+   "lon": -115.2622,
+   "ele": 3030,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-chester",
+   "art": true,
+   "km": 12.1,
+   "gain": 1175
+  },
+  {
+   "id": "the-fortress",
+   "name": "The Fortress",
+   "lat": 50.82842,
+   "lon": -115.24324,
+   "ele": 3016,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/headwall-lakes-the-fortress-chester-lake",
+   "art": true,
+   "km": 18.5,
+   "gain": 1135
+  },
+  {
+   "id": "fortress-southern-outlier",
+   "name": "Fortress Southern Outlier",
+   "lat": 50.8231,
+   "lon": -115.23535,
+   "ele": 2789,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/fortress-south-outlier",
+   "art": true
+  },
+  {
+   "id": "mount-james-walker",
+   "name": "Mount James Walker",
+   "lat": 50.80478,
+   "lon": -115.21919,
+   "ele": 3035,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/mount-james-walker",
+   "art": true,
+   "km": 17.7,
+   "gain": 1366
+  },
+  {
+   "id": "heros-knob",
+   "name": "Hero's Knob",
+   "lat": 50.73317,
+   "lon": -115.26151,
+   "ele": 2457,
+   "area": "Smith-Dorrien",
+   "url": "https://www.alltrails.com/trail/canada/alberta/heros-knob",
+   "art": true
+  }
+ ]
+}

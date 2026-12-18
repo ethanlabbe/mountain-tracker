@@ -1,0 +1,4942 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-07-24T11:04:51Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 263425880,
+  "lat": 51.1775391,
+  "lon": -115.5537599,
+  "tags": {
+    "alt_name": "Sleeping Buffalo; Sacred Buffalo Guardian Mountain",
+    "ele": "1692",
+    "name": "Tunnel Mountain",
+    "name:bla": "Iinii Istako",
+    "name:en": "Tunnel Mountain",
+    "name:fr": "Mont Tunnel",
+    "name:sto": "Eyarhey Tatanga Woweyahgey Wakân",
+    "natural": "peak",
+    "old_name": "The Hill",
+    "wikidata": "Q7853288",
+    "wikipedia": "en:Tunnel Mountain"
+  }
+},
+{
+  "type": "node",
+  "id": 269825868,
+  "lat": 51.0642800,
+  "lon": -115.3994900,
+  "tags": {
+    "ele": "2474",
+    "name": "Ha Ling Peak",
+    "natural": "peak",
+    "source": "http://kananaskistrails.com/mountain-heights/2018/"
+  }
+},
+{
+  "type": "node",
+  "id": 269828405,
+  "lat": 51.0879150,
+  "lon": -115.2675650,
+  "tags": {
+    "ele": "2706",
+    "name": "Grotto Mountain",
+    "natural": "peak",
+    "source": "Calgary Area Trail Mapping Project",
+    "wikidata": "Q5610805",
+    "wikipedia": "en:Grotto Mountain"
+  }
+},
+{
+  "type": "node",
+  "id": 269834601,
+  "lat": 51.1482234,
+  "lon": -115.4931385,
+  "tags": {
+    "ele": "2949",
+    "name": "Rundle 1",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 269838257,
+  "lat": 50.8284238,
+  "lon": -115.2432354,
+  "tags": {
+    "ele": "3016",
+    "name": "The Fortress",
+    "natural": "peak",
+    "source": "http://kananaskistrails.com/mountain-heights/2018/"
+  }
+},
+{
+  "type": "node",
+  "id": 270002980,
+  "lat": 50.8568525,
+  "lon": -115.2046248,
+  "tags": {
+    "ele": "2287",
+    "name": "Fortress Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 270003070,
+  "lat": 51.1235860,
+  "lon": -115.1180908,
+  "tags": {
+    "alt_name": "Mount Laurie",
+    "ele": "2232",
+    "name": "Mount Yamnuska",
+    "name:sto": "Îyâmnathka",
+    "natural": "peak",
+    "official_name": "Mount John Laurie",
+    "source": "http://kananaskistrails.com/mountain-heights/2018/"
+  }
+},
+{
+  "type": "node",
+  "id": 270003248,
+  "lat": 51.0872400,
+  "lon": -115.1421300,
+  "tags": {
+    "ele": "1996",
+    "name": "Door Jamb Mountain",
+    "natural": "peak",
+    "source": "Calgary Area Trail Mapping Project"
+  }
+},
+{
+  "type": "node",
+  "id": 270009317,
+  "lat": 51.0928565,
+  "lon": -115.1418387,
+  "tags": {
+    "ele": "2088",
+    "name": "Loder Peak",
+    "natural": "peak",
+    "source": "Calgary Area Trail Mapping Project"
+  }
+},
+{
+  "type": "node",
+  "id": 270012556,
+  "lat": 50.9593100,
+  "lon": -115.2247400,
+  "tags": {
+    "ele": "2832",
+    "name": "Mount Allan",
+    "natural": "peak",
+    "source": "http://kananaskistrails.com/mountain-heights/2018/"
+  }
+},
+{
+  "type": "node",
+  "id": 272915699,
+  "lat": 50.9594383,
+  "lon": -115.0039802,
+  "tags": {
+    "ele": "2400",
+    "name": "Boundary Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 331691762,
+  "lat": 50.7883330,
+  "lon": -115.5330560,
+  "tags": {
+    "ele": "2905",
+    "name": "Red Man Mountain",
+    "natural": "peak",
+    "source:location": "https://geonames.nrcan.gc.ca/search-place-names/unique?id=JBPTH",
+    "wikidata": "Q7304563",
+    "wikipedia": "en:Red Man Mountain"
+  }
+},
+{
+  "type": "node",
+  "id": 663828106,
+  "lat": 51.0742873,
+  "lon": -115.1571179,
+  "tags": {
+    "ele": "1783",
+    "name": "Exshaw Mountain",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1321144505,
+  "lat": 50.9011918,
+  "lon": -114.9912639,
+  "tags": {
+    "ele": "2600",
+    "name": "Mount Bryant",
+    "natural": "peak",
+    "source": "NRCan-CanVec-7.0"
+  }
+},
+{
+  "type": "node",
+  "id": 1321212676,
+  "lat": 50.7947041,
+  "lon": -114.9715309,
+  "tags": {
+    "ele": "2688",
+    "name": "Mount Remus",
+    "natural": "peak",
+    "source": "NRCan-CanVec-7.0"
+  }
+},
+{
+  "type": "node",
+  "id": 1321216250,
+  "lat": 50.7886220,
+  "lon": -114.9928001,
+  "tags": {
+    "ele": "2832",
+    "name": "Mount Romulus",
+    "natural": "peak",
+    "source": "NRCan-CanVec-7.0"
+  }
+},
+{
+  "type": "node",
+  "id": 1321223228,
+  "lat": 50.8492413,
+  "lon": -114.9839819,
+  "tags": {
+    "ele": "2777",
+    "name": "Mount Howard",
+    "natural": "peak",
+    "source": "NRCan-CanVec-7.0"
+  }
+},
+{
+  "type": "node",
+  "id": 1328253795,
+  "lat": 50.6232107,
+  "lon": -114.9751153,
+  "tags": {
+    "ele": "3218",
+    "name": "Mount Rae",
+    "natural": "peak",
+    "source": "NRCan-CanVec-7.0",
+    "wikidata": "Q6923120",
+    "wikipedia": "en:Mount Rae"
+  }
+},
+{
+  "type": "node",
+  "id": 1860680058,
+  "lat": 50.9655391,
+  "lon": -115.2621951,
+  "tags": {
+    "ele": "3107",
+    "name": "Mount Lougheed",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1860680061,
+  "lat": 50.9404146,
+  "lon": -115.2651068,
+  "tags": {
+    "ele": "3152",
+    "name": "Mount Sparrowhawk",
+    "natural": "peak",
+    "source": "gps",
+    "website": "https://kananaskistrails.com/mtnheights/mtnheights.php"
+  }
+},
+{
+  "type": "node",
+  "id": 2681633120,
+  "lat": 51.1411185,
+  "lon": -115.3064360,
+  "tags": {
+    "ele": "2636",
+    "name": "Mount Charles Stewart SE2",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2681633121,
+  "lat": 51.1558517,
+  "lon": -115.3327776,
+  "tags": {
+    "ele": "2809",
+    "name": "Mount Charles Stewart",
+    "natural": "peak",
+    "wikidata": "Q6920110",
+    "wikipedia": "en:Mount Charles Stewart"
+  }
+},
+{
+  "type": "node",
+  "id": 2681633122,
+  "lat": 51.1221669,
+  "lon": -115.3171172,
+  "tags": {
+    "alt_name": "Mount Lady Mac",
+    "ele": "2606",
+    "name": "Mount Lady Macdonald",
+    "natural": "peak",
+    "wikidata": "Q3321915",
+    "wikipedia": "en:Mount Lady Macdonald"
+  }
+},
+{
+  "type": "node",
+  "id": 2681633123,
+  "lat": 51.1598968,
+  "lon": -115.3681182,
+  "tags": {
+    "ele": "2515",
+    "name": "Princess Margaret Mountain",
+    "natural": "peak",
+    "wikidata": "Q7244700"
+  }
+},
+{
+  "type": "node",
+  "id": 2681633124,
+  "lat": 51.1356232,
+  "lon": -115.3371380,
+  "tags": {
+    "alt_name": "The Tit",
+    "ele": "2514",
+    "name": "Bald Eagle Peak",
+    "name:en": "Bald Eagle Peak",
+    "name:sto": "Anû Kathâ Îpa",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2681637626,
+  "lat": 51.1803000,
+  "lon": -115.1256000,
+  "tags": {
+    "ele": "2362",
+    "name": "Association Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2681637628,
+  "lat": 51.1983570,
+  "lon": -115.1296310,
+  "tags": {
+    "ele": "2453",
+    "name": "End Mountain",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2681637629,
+  "lat": 51.0902766,
+  "lon": -115.2208296,
+  "tags": {
+    "ele": "2517",
+    "name": "Gap Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2681637630,
+  "lat": 51.1143040,
+  "lon": -115.1425831,
+  "tags": {
+    "ele": "2385",
+    "name": "Goat Mountain",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2681637631,
+  "lat": 51.1171774,
+  "lon": -115.2260409,
+  "tags": {
+    "ele": "2702",
+    "name": "Mount Fable",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2681637633,
+  "lat": 51.1536315,
+  "lon": -115.2369493,
+  "tags": {
+    "ele": "2820",
+    "name": "Mount Townsend",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2681637634,
+  "lat": 51.1238274,
+  "lon": -115.1612964,
+  "tags": {
+    "ele": "2380",
+    "name": "Old Fort Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2681637637,
+  "lat": 51.1719553,
+  "lon": -115.2002512,
+  "tags": {
+    "ele": "2743",
+    "name": "South Ghost Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2681637638,
+  "lat": 51.1714600,
+  "lon": -115.2714216,
+  "tags": {
+    "ele": "2815",
+    "name": "Stenton Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684623539,
+  "lat": 51.0149778,
+  "lon": -115.3520361,
+  "tags": {
+    "ele": "2940",
+    "name": "Big Sister (Faith Peak)",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684623540,
+  "lat": 51.0806700,
+  "lon": -115.4210800,
+  "tags": {
+    "ele": "2530",
+    "name": "East End of Rundle",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684623542,
+  "lat": 51.0248242,
+  "lon": -115.3303499,
+  "tags": {
+    "ele": "2694",
+    "name": "Little Sister (Charity Peak)",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684623543,
+  "lat": 50.9758107,
+  "lon": -115.2721948,
+  "tags": {
+    "ele": "3105",
+    "name": "Lougheed 1",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684623544,
+  "lat": 50.9601747,
+  "lon": -115.2554569,
+  "tags": {
+    "ele": "3100",
+    "name": "Lougheed 3",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684623545,
+  "lat": 51.0225911,
+  "lon": -115.3402760,
+  "tags": {
+    "ele": "2769",
+    "name": "Middle Sister (Hope Peak)",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684623546,
+  "lat": 51.0538033,
+  "lon": -115.3909213,
+  "tags": {
+    "ele": "2682",
+    "name": "Mount Lawrence Grassi",
+    "natural": "peak",
+    "wikidata": "Q6921787",
+    "wikipedia": "en:Mount Lawrence Grassi"
+  }
+},
+{
+  "type": "node",
+  "id": 2684623547,
+  "lat": 51.1245751,
+  "lon": -115.4691932,
+  "tags": {
+    "ele": "2949",
+    "name": "Mount Rundle",
+    "natural": "peak",
+    "wikidata": "Q3322071",
+    "wikipedia": "en:Mount Rundle"
+  }
+},
+{
+  "type": "node",
+  "id": 2684623548,
+  "lat": 51.0032779,
+  "lon": -115.3393650,
+  "tags": {
+    "ele": "2620",
+    "name": "Rimwall W2",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684623549,
+  "lat": 51.1359935,
+  "lon": -115.4843888,
+  "tags": {
+    "ele": "2820",
+    "name": "Rundle 2",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684623550,
+  "lat": 51.1098659,
+  "lon": -115.4540906,
+  "tags": {
+    "ele": "2720",
+    "name": "Rundle 4",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684623551,
+  "lat": 51.1005600,
+  "lon": -115.4438209,
+  "tags": {
+    "ele": "2581",
+    "name": "Rundle 5",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684623552,
+  "lat": 51.0925645,
+  "lon": -115.4351220,
+  "tags": {
+    "ele": "2580",
+    "name": "Rundle 6",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684623553,
+  "lat": 51.0848549,
+  "lon": -115.4300580,
+  "tags": {
+    "ele": "2560",
+    "name": "Rundle 7",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684623555,
+  "lat": 50.9983960,
+  "lon": -115.3164961,
+  "tags": {
+    "ele": "2700",
+    "name": "The Rimwall",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684623557,
+  "lat": 51.0203000,
+  "lon": -115.2919000,
+  "tags": {
+    "ele": "2179",
+    "name": "Wind Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684623558,
+  "lat": 50.9886000,
+  "lon": -115.2911000,
+  "tags": {
+    "ele": "2688",
+    "name": "Windtower",
+    "natural": "peak",
+    "wikidata": "Q22625448",
+    "wikipedia": "en:Windtower (Alberta)"
+  }
+},
+{
+  "type": "node",
+  "id": 2684627330,
+  "lat": 51.0328000,
+  "lon": -115.1219368,
+  "tags": {
+    "ele": "2148",
+    "name": "Grant MacEwan Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684627333,
+  "lat": 51.0395951,
+  "lon": -115.1367240,
+  "tags": {
+    "ele": "2135",
+    "name": "Heart Mountain",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684627334,
+  "lat": 50.9722000,
+  "lon": -115.2017000,
+  "tags": {
+    "ele": "2758",
+    "name": "Mount Collembola",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684627335,
+  "lat": 50.9864000,
+  "lon": -115.1336000,
+  "tags": {
+    "ele": "2502",
+    "name": "Mount Lorette",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684627336,
+  "lat": 51.0202922,
+  "lon": -115.1644545,
+  "tags": {
+    "ele": "2479",
+    "name": "Mount McGillivray",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684627337,
+  "lat": 50.9444589,
+  "lon": -115.1982146,
+  "tags": {
+    "ele": "2470",
+    "name": "Olympic Summit",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684627338,
+  "lat": 51.0285383,
+  "lon": -115.2066149,
+  "tags": {
+    "ele": "2411",
+    "name": "Pigeon Peak",
+    "natural": "peak",
+    "source": "http://kananaskistrails.com/mountain-heights/2018/"
+  }
+},
+{
+  "type": "node",
+  "id": 2684627339,
+  "lat": 51.0019354,
+  "lon": -115.1447031,
+  "tags": {
+    "ele": "2662",
+    "name": "Skogan Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684627340,
+  "lat": 51.0215149,
+  "lon": -115.1108819,
+  "tags": {
+    "ele": "2320",
+    "name": "Twin Towers East (Jewell Peak)",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684627341,
+  "lat": 51.0482333,
+  "lon": -115.0800000,
+  "tags": {
+    "ele": "1981",
+    "name": "McConnell Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684630281,
+  "lat": 50.8929634,
+  "lon": -115.3137016,
+  "tags": {
+    "ele": "2805",
+    "name": "Buller Mountain",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684630282,
+  "lat": 50.8307584,
+  "lon": -115.2575584,
+  "tags": {
+    "ele": "3000",
+    "name": "Gusty Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684630283,
+  "lat": 50.9108275,
+  "lon": -115.2431488,
+  "tags": {
+    "ele": "3144",
+    "name": "Mount Bogart",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684630284,
+  "lat": 50.8066719,
+  "lon": -115.2622032,
+  "tags": {
+    "ele": "3030",
+    "name": "Mount Chester",
+    "natural": "peak",
+    "wikidata": "Q6920119",
+    "wikipedia": "en:Mount Chester"
+  }
+},
+{
+  "type": "node",
+  "id": 2684630285,
+  "lat": 50.8648109,
+  "lon": -115.3106117,
+  "tags": {
+    "ele": "2972",
+    "name": "Mount Engadine",
+    "natural": "peak",
+    "wikidata": "Q6920644",
+    "wikipedia": "en:Mount Engadine"
+  }
+},
+{
+  "type": "node",
+  "id": 2684630286,
+  "lat": 50.8396851,
+  "lon": -115.2725029,
+  "tags": {
+    "ele": "3185",
+    "name": "Mount Galatea",
+    "natural": "peak",
+    "wikidata": "Q6920852",
+    "wikipedia": "en:Mount Galatea"
+  }
+},
+{
+  "type": "node",
+  "id": 2684630287,
+  "lat": 50.7825851,
+  "lon": -115.2069282,
+  "tags": {
+    "ele": "3000",
+    "name": "Mount Inflexible",
+    "natural": "peak",
+    "wikidata": "Q8529225",
+    "wikipedia": "en:Mount Inflexible"
+  }
+},
+{
+  "type": "node",
+  "id": 2684630288,
+  "lat": 50.8047756,
+  "lon": -115.2191869,
+  "tags": {
+    "ele": "3035",
+    "name": "Mount James Walker",
+    "natural": "peak",
+    "wikidata": "Q8529229",
+    "wikipedia": "en:Mount James Walker"
+  }
+},
+{
+  "type": "node",
+  "id": 2684630290,
+  "lat": 50.8809037,
+  "lon": -115.2148205,
+  "tags": {
+    "ele": "2934",
+    "name": "Mount Kidd South",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684630291,
+  "lat": 50.8936500,
+  "lon": -115.1901054,
+  "tags": {
+    "ele": "2958",
+    "name": "Mount Kidd",
+    "natural": "peak",
+    "wikidata": "Q22440069",
+    "wikipedia": "en:Mount Kidd"
+  }
+},
+{
+  "type": "node",
+  "id": 2684630292,
+  "lat": 50.7657260,
+  "lon": -115.1893420,
+  "tags": {
+    "ele": "2849",
+    "name": "Mount Lawson",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684630293,
+  "lat": 50.9155500,
+  "lon": -115.2775833,
+  "tags": {
+    "ele": "2610",
+    "name": "Red Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684630294,
+  "lat": 50.9193061,
+  "lon": -115.2253517,
+  "tags": {
+    "ele": "2880",
+    "name": "Ribbon Peak",
+    "natural": "peak",
+    "wikidata": "Q22374060",
+    "wikipedia": "en:Ribbon Peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2684630295,
+  "lat": 50.8565711,
+  "lon": -115.2891540,
+  "tags": {
+    "ele": "3117",
+    "name": "The Tower",
+    "natural": "peak",
+    "wikidata": "Q7769723",
+    "wikipedia": "en:The Tower (Alberta)"
+  }
+},
+{
+  "type": "node",
+  "id": 2684638401,
+  "lat": 50.9990396,
+  "lon": -115.1040833,
+  "tags": {
+    "ele": "2290",
+    "name": "Mary Barclay's Mountain",
+    "natural": "peak",
+    "wikidata": "Q60760077",
+    "wikipedia": "en:Mary Barclay's Mountain"
+  }
+},
+{
+  "type": "node",
+  "id": 2685859316,
+  "lat": 51.0419363,
+  "lon": -115.0024936,
+  "tags": {
+    "ele": "1700",
+    "name": "Horton Hill",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685859325,
+  "lat": 51.0486239,
+  "lon": -114.9833482,
+  "tags": {
+    "ele": "1850",
+    "name": "Horton Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685866095,
+  "lat": 51.0313833,
+  "lon": -114.9527333,
+  "tags": {
+    "ele": "2060",
+    "name": "Lusk Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685866096,
+  "lat": 50.9745025,
+  "lon": -115.0275421,
+  "tags": {
+    "ele": "2340",
+    "name": "Midday Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685866097,
+  "lat": 50.9798000,
+  "lon": -115.0353333,
+  "tags": {
+    "ele": "2348",
+    "name": "Midnight Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685866098,
+  "lat": 51.0032667,
+  "lon": -115.0447500,
+  "tags": {
+    "ele": "2145",
+    "name": "Mount Baldy South",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685866099,
+  "lat": 51.0003793,
+  "lon": -115.0520651,
+  "tags": {
+    "ele": "2125",
+    "name": "Mount Baldy West",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685866100,
+  "lat": 51.0131263,
+  "lon": -115.0496864,
+  "tags": {
+    "ele": "2192",
+    "name": "Mount Baldy",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685896831,
+  "lat": 50.9547000,
+  "lon": -114.9900000,
+  "tags": {
+    "ele": "2332",
+    "name": "Belmore Browne Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685896835,
+  "lat": 50.8788871,
+  "lon": -114.9593925,
+  "tags": {
+    "ele": "2545",
+    "name": "Compression Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685896840,
+  "lat": 50.9341400,
+  "lon": -115.0868312,
+  "tags": {
+    "ele": "2419",
+    "name": "Kananaskis Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685896844,
+  "lat": 50.9463598,
+  "lon": -115.0999550,
+  "tags": {
+    "ele": "2323",
+    "name": "Wasootch Peak",
+    "natural": "peak",
+    "wikidata": "Q60770685",
+    "wikipedia": "en:Wasootch Peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685896847,
+  "lat": 50.8975982,
+  "lon": -115.0562095,
+  "tags": {
+    "ele": "2726",
+    "name": "Mount McDougall",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685896851,
+  "lat": 50.9111251,
+  "lon": -115.0698849,
+  "tags": {
+    "ele": "2728",
+    "name": "Old Baldy Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685896852,
+  "lat": 50.9546517,
+  "lon": -115.0416225,
+  "tags": {
+    "ele": "2260",
+    "name": "Porcupine Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685896853,
+  "lat": 50.9429168,
+  "lon": -114.9990463,
+  "tags": {
+    "ele": "2545",
+    "name": "Tiara Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685896854,
+  "lat": 50.8865314,
+  "lon": -115.0738873,
+  "tags": {
+    "ele": "2554",
+    "name": "Volcano Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685896855,
+  "lat": 50.9293632,
+  "lon": -115.0438997,
+  "tags": {
+    "ele": "2330",
+    "name": "Wasootch Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685919138,
+  "lat": 50.8020424,
+  "lon": -115.0305078,
+  "tags": {
+    "ele": "2922",
+    "name": "Shoulder Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685919139,
+  "lat": 50.7635058,
+  "lon": -115.0522738,
+  "tags": {
+    "ele": "2975",
+    "name": "Mount Sarcee",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 2685919143,
+  "lat": 50.8144249,
+  "lon": -115.0299487,
+  "tags": {
+    "ele": "3053",
+    "name": "Fisher Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685919146,
+  "lat": 50.7622000,
+  "lon": -115.1194000,
+  "tags": {
+    "ele": "2545",
+    "name": "Grizzly Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685919147,
+  "lat": 50.8578000,
+  "lon": -115.1572000,
+  "tags": {
+    "ele": "2180",
+    "name": "Limestone Mountain",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685919148,
+  "lat": 50.7889461,
+  "lon": -115.1035431,
+  "tags": {
+    "ele": "2980",
+    "name": "Mount Denny",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685919149,
+  "lat": 50.7661915,
+  "lon": -115.0951214,
+  "tags": {
+    "ele": "3097",
+    "name": "Mount Evan-Thomas",
+    "natural": "peak",
+    "wikidata": "Q22429055",
+    "wikipedia": "en:Mount Evan-Thomas"
+  }
+},
+{
+  "type": "node",
+  "id": 2685919150,
+  "lat": 50.8225822,
+  "lon": -114.9626541,
+  "tags": {
+    "ele": "2728",
+    "name": "Mount Fullerton",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685919151,
+  "lat": 50.7793244,
+  "lon": -115.0995095,
+  "tags": {
+    "ele": "2980",
+    "name": "Mount Potts",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685919152,
+  "lat": 50.7803678,
+  "lon": -115.1326770,
+  "tags": {
+    "ele": "2575",
+    "name": "Opal Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2685919154,
+  "lat": 50.8494255,
+  "lon": -115.1340709,
+  "tags": {
+    "ele": "2667",
+    "name": "The Wedge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687178650,
+  "lat": 50.6646537,
+  "lon": -115.0273704,
+  "tags": {
+    "ele": "3036",
+    "name": "Elpoca Mountain",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687178659,
+  "lat": 50.6560707,
+  "lon": -115.0546646,
+  "tags": {
+    "ele": "2675",
+    "name": "Gap Mountain",
+    "natural": "peak",
+    "wikidata": "Q22626792",
+    "wikipedia": "en:Gap Mountain (Alberta)"
+  }
+},
+{
+  "type": "node",
+  "id": 2687178664,
+  "lat": 50.7387071,
+  "lon": -115.1046401,
+  "tags": {
+    "ele": "2423",
+    "name": "King Creek Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687178673,
+  "lat": 50.7264000,
+  "lon": -115.0728000,
+  "tags": {
+    "ele": "2993",
+    "name": "Mount Blane",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687178677,
+  "lat": 50.7375000,
+  "lon": -115.0811000,
+  "tags": {
+    "ele": "2902",
+    "name": "Mount Brock",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687178681,
+  "lat": 50.7097000,
+  "lon": -115.0611000,
+  "tags": {
+    "ele": "2934",
+    "name": "Mount Burney",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687178685,
+  "lat": 50.7469000,
+  "lon": -115.0886000,
+  "tags": {
+    "ele": "2903",
+    "name": "Mount Hood",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687178689,
+  "lat": 50.6997945,
+  "lon": -115.0487019,
+  "tags": {
+    "ele": "2996",
+    "name": "Mount Jerram",
+    "natural": "peak",
+    "wikidata": "Q22438792",
+    "wikipedia": "en:Mount Jerram"
+  }
+},
+{
+  "type": "node",
+  "id": 2687178693,
+  "lat": 50.7536000,
+  "lon": -115.0911000,
+  "tags": {
+    "ele": "3000",
+    "name": "Mount Packenham",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687178697,
+  "lat": 50.6871105,
+  "lon": -115.0399494,
+  "tags": {
+    "ele": "2850",
+    "name": "Mount Schlee",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687178705,
+  "lat": 50.6942180,
+  "lon": -115.0801615,
+  "tags": {
+    "ele": "2700",
+    "name": "Mount Wintour",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687178718,
+  "lat": 50.7244000,
+  "lon": -115.0719000,
+  "tags": {
+    "ele": "2910",
+    "name": "The Blade",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687178722,
+  "lat": 50.6857949,
+  "lon": -115.0069910,
+  "tags": {
+    "ele": "3035",
+    "name": "Tombstone Mountain South",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421223,
+  "lat": 50.7583000,
+  "lon": -115.2931000,
+  "tags": {
+    "ele": "2804",
+    "name": "Cegnfs",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421229,
+  "lat": 50.7903000,
+  "lon": -115.3486000,
+  "tags": {
+    "ele": "2774",
+    "name": "Commonwealth Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421233,
+  "lat": 50.6819108,
+  "lon": -115.1566931,
+  "tags": {
+    "ele": "2115",
+    "name": "Gypsum Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421235,
+  "lat": 50.6828011,
+  "lon": -115.2301749,
+  "tags": {
+    "ele": "2860",
+    "name": "Hermione Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421236,
+  "lat": 50.6689800,
+  "lon": -115.2894913,
+  "tags": {
+    "ele": "2999",
+    "name": "Mount Beatty",
+    "natural": "peak",
+    "wikidata": "Q8530768",
+    "wikipedia": "en:Mount Beatty"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421240,
+  "lat": 50.7849439,
+  "lon": -115.3671455,
+  "tags": {
+    "ele": "3097",
+    "name": "Mount Birdwood",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421243,
+  "lat": 50.6944000,
+  "lon": -115.2436000,
+  "tags": {
+    "ele": "2932",
+    "name": "Mount Black Prince",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421246,
+  "lat": 50.7703000,
+  "lon": -115.3256000,
+  "tags": {
+    "ele": "2760",
+    "name": "Mount Burstall",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421247,
+  "lat": 50.7297000,
+  "lon": -115.3050000,
+  "tags": {
+    "ele": "3234",
+    "name": "Mount French",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421248,
+  "lat": 50.6537090,
+  "lon": -115.1721516,
+  "tags": {
+    "ele": "2670",
+    "name": "Mount Indefatigable",
+    "natural": "peak",
+    "source": "Calgary Area Trail Mapping Project"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421251,
+  "lat": 50.7149892,
+  "lon": -115.2900918,
+  "tags": {
+    "ele": "3075",
+    "name": "Mount Jellicoe",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421252,
+  "lat": 50.6992000,
+  "lon": -115.3356000,
+  "tags": {
+    "ele": "2970",
+    "name": "Mount Leroy",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421253,
+  "lat": 50.7008022,
+  "lon": -115.3031030,
+  "tags": {
+    "ele": "3042",
+    "name": "Mount Maude",
+    "natural": "peak",
+    "wikidata": "Q6922066",
+    "wikipedia": "en:Mount Maude (Canada)"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421254,
+  "lat": 50.7110348,
+  "lon": -115.3302300,
+  "tags": {
+    "ele": "3092",
+    "name": "Mount Monro",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421256,
+  "lat": 50.7494000,
+  "lon": -115.2928000,
+  "tags": {
+    "ele": "3024",
+    "name": "Mount Murray",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421257,
+  "lat": 50.6636000,
+  "lon": -115.2106000,
+  "tags": {
+    "ele": "2544",
+    "name": "Mount Nomad",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421258,
+  "lat": 50.6436000,
+  "lon": -115.2572000,
+  "tags": {
+    "ele": "2940",
+    "name": "Mount Putnik",
+    "natural": "peak",
+    "wikidata": "Q6923110",
+    "wikipedia": "en:Mount Putnik"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421259,
+  "lat": 50.7270650,
+  "lon": -115.3209055,
+  "tags": {
+    "ele": "3194",
+    "name": "Mount Robertson",
+    "natural": "peak",
+    "wikidata": "Q6923247",
+    "wikipedia": "en:Mount Robertson"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421261,
+  "lat": 50.8281000,
+  "lon": -115.4097000,
+  "tags": {
+    "ele": "2786",
+    "name": "Mount Shark",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421262,
+  "lat": 50.7223615,
+  "lon": -115.3387751,
+  "tags": {
+    "ele": "3406",
+    "name": "Mount Sir Douglas",
+    "natural": "peak",
+    "wikidata": "Q6923693",
+    "wikipedia": "en:Mount Sir Douglas"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421264,
+  "lat": 50.8075000,
+  "lon": -115.3869000,
+  "tags": {
+    "ele": "2938",
+    "name": "Mount Smuts",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421265,
+  "lat": 50.6813153,
+  "lon": -115.2167807,
+  "tags": {
+    "ele": "2850",
+    "name": "Mount Warspite",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421267,
+  "lat": 50.7864355,
+  "lon": -115.3599889,
+  "tags": {
+    "ele": "2822",
+    "name": "Pig's Tail",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421268,
+  "lat": 50.7493603,
+  "lon": -115.3296024,
+  "tags": {
+    "ele": "2760",
+    "name": "Piggy Plus",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421269,
+  "lat": 50.7397883,
+  "lon": -115.3037022,
+  "tags": {
+    "ele": "3185",
+    "name": "Prairie Lookout",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421270,
+  "lat": 50.7728000,
+  "lon": -115.3861000,
+  "tags": {
+    "ele": "2789",
+    "name": "Snow Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421271,
+  "lat": 50.8200000,
+  "lon": -115.3736000,
+  "tags": {
+    "ele": "2545",
+    "name": "Tent Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421273,
+  "lat": 50.8142539,
+  "lon": -115.3704970,
+  "tags": {
+    "ele": "2630",
+    "name": "The Fist",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421274,
+  "lat": 50.7474802,
+  "lon": -115.3495015,
+  "tags": {
+    "ele": "2940",
+    "name": "Whistling Rock Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687421275,
+  "lat": 50.7343995,
+  "lon": -115.3424414,
+  "tags": {
+    "ele": "2990",
+    "name": "Zeke's Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505231,
+  "lat": 50.8252587,
+  "lon": -115.5430011,
+  "tags": {
+    "ele": "2797",
+    "name": "Aurora Mountain",
+    "natural": "peak",
+    "wikidata": "Q4822574"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505236,
+  "lat": 50.8409949,
+  "lon": -115.6430800,
+  "tags": {
+    "ele": "3243",
+    "name": "Aye Mountain",
+    "natural": "peak",
+    "wikidata": "Q4831125",
+    "wikipedia": "en:Aye Mountain"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505240,
+  "lat": 50.9182043,
+  "lon": -115.5768818,
+  "tags": {
+    "ele": "2880",
+    "name": "Cascade Rock",
+    "natural": "peak",
+    "wikidata": "Q22448078"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505243,
+  "lat": 50.8529112,
+  "lon": -115.7048716,
+  "tags": {
+    "ele": "2790",
+    "name": "Centurion Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505248,
+  "lat": 50.8941066,
+  "lon": -115.5636203,
+  "tags": {
+    "ele": "2830",
+    "name": "Ely's Dome",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505253,
+  "lat": 50.8348755,
+  "lon": -115.6251161,
+  "tags": {
+    "ele": "3310",
+    "name": "Eon Mountain",
+    "natural": "peak",
+    "wikidata": "Q5381817",
+    "wikipedia": "en:Eon Mountain"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505257,
+  "lat": 50.9119586,
+  "lon": -115.5673225,
+  "tags": {
+    "ele": "2870",
+    "name": "Gibralter Rock",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505260,
+  "lat": 50.6801107,
+  "lon": -115.4401893,
+  "tags": {
+    "ele": "2880",
+    "name": "Lockwood Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505264,
+  "lat": 50.8659327,
+  "lon": -115.6492693,
+  "tags": {
+    "ele": "3428",
+    "name": "Lunette Peak",
+    "natural": "peak",
+    "wikidata": "Q6704232",
+    "wikipedia": "en:Lunette Peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505267,
+  "lat": 50.8597222,
+  "lon": -115.5513889,
+  "tags": {
+    "ele": "2650",
+    "name": "Marvel Peak",
+    "natural": "peak",
+    "source:location": "CGNDB key IAJKM",
+    "wikidata": "Q22622768",
+    "wikipedia": "en:Marvel Peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505271,
+  "lat": 50.8013002,
+  "lon": -115.6081354,
+  "tags": {
+    "ele": "3029",
+    "name": "Mount Alcantara",
+    "natural": "peak",
+    "wikidata": "Q22412858",
+    "wikipedia": "en:Mount Alcantara"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505274,
+  "lat": 50.8700193,
+  "lon": -115.6513468,
+  "tags": {
+    "alt_name": "Assiniboine Mountain",
+    "ele": "3618",
+    "name": "Mount Assiniboine",
+    "natural": "peak",
+    "prominence": "2079",
+    "source:prominence": "3618-1539 (Howse Pass)",
+    "wikidata": "Q1818436",
+    "wikipedia": "en:Mount Assiniboine"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505278,
+  "lat": 50.6967000,
+  "lon": -115.4122000,
+  "tags": {
+    "ele": "3009",
+    "name": "Mount Back",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505282,
+  "lat": 50.7811232,
+  "lon": -115.6077516,
+  "tags": {
+    "ele": "3013",
+    "name": "Mount Brussilof",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505285,
+  "lat": 50.8292753,
+  "lon": -115.5266022,
+  "tags": {
+    "ele": "2940",
+    "name": "Mount Byng",
+    "natural": "peak",
+    "wikidata": "Q22419987",
+    "wikipedia": "en:Mount Byng"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505288,
+  "lat": 50.9078461,
+  "lon": -115.5721785,
+  "tags": {
+    "ele": "2880",
+    "name": "Mount Cautley",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505292,
+  "lat": 50.6772000,
+  "lon": -115.4011000,
+  "tags": {
+    "ele": "3030",
+    "name": "Mount Cradock",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505295,
+  "lat": 50.8029644,
+  "lon": -115.4925095,
+  "tags": {
+    "ele": "2810",
+    "name": "Mount Currie",
+    "natural": "peak",
+    "wikidata": "Q22424487"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505296,
+  "lat": 50.8460853,
+  "lon": -115.6072408,
+  "tags": {
+    "ele": "2877",
+    "name": "Mount Gloria SE1",
+    "natural": "peak",
+    "wikidata": "Q6920924",
+    "wikipedia": "en:Mount Gloria"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505297,
+  "lat": 50.7119000,
+  "lon": -115.4147000,
+  "tags": {
+    "ele": "2987",
+    "name": "Mount King Albert",
+    "natural": "peak",
+    "wikidata": "Q6921668",
+    "wikipedia": "en:Mount King Albert"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505298,
+  "lat": 50.7340799,
+  "lon": -115.4137376,
+  "tags": {
+    "ele": "2730",
+    "name": "Mount Leman",
+    "natural": "peak",
+    "wikidata": "Q6921808"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505299,
+  "lat": 50.7561000,
+  "lon": -115.4369000,
+  "tags": {
+    "ele": "2713",
+    "name": "Mount Leval",
+    "natural": "peak",
+    "wikidata": "Q6921820"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505300,
+  "lat": 50.8784206,
+  "lon": -115.6355129,
+  "tags": {
+    "ele": "3095",
+    "name": "Mount Magog",
+    "natural": "peak",
+    "wikidata": "Q6921968",
+    "wikipedia": "en:Mount Magog"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505301,
+  "lat": 50.8378000,
+  "lon": -115.4792000,
+  "tags": {
+    "ele": "2896",
+    "name": "Mount Morrison",
+    "natural": "peak",
+    "wikidata": "Q22548504",
+    "wikipedia": "en:Mount Morrison (Alberta)"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505303,
+  "lat": 50.7057135,
+  "lon": -115.5331238,
+  "tags": {
+    "ele": "2950",
+    "name": "Mount Soderholm",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505304,
+  "lat": 50.8819000,
+  "lon": -115.6658000,
+  "tags": {
+    "ele": "3023",
+    "name": "Mount Strom",
+    "natural": "peak",
+    "wikidata": "Q22555133"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505305,
+  "lat": 50.8678037,
+  "lon": -115.6644483,
+  "tags": {
+    "ele": "3155",
+    "name": "Mount Sturdee",
+    "natural": "peak",
+    "wikidata": "Q22555187"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505306,
+  "lat": 50.6811000,
+  "lon": -115.4133000,
+  "tags": {
+    "ele": "2960",
+    "name": "Mount Tipperary",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505307,
+  "lat": 50.8541529,
+  "lon": -115.4772950,
+  "tags": {
+    "ele": "2813",
+    "name": "Mount Turner",
+    "natural": "peak",
+    "wikidata": "Q22556316",
+    "wikipedia": "en:Mount Turner (Alberta)"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505308,
+  "lat": 50.7683000,
+  "lon": -115.4508000,
+  "tags": {
+    "ele": "2835",
+    "name": "Mount Vavasour",
+    "natural": "peak",
+    "wikidata": "Q22556638"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505309,
+  "lat": 50.7794000,
+  "lon": -115.4569000,
+  "tags": {
+    "ele": "2743",
+    "name": "Mount Warre",
+    "natural": "peak",
+    "wikidata": "Q22557149"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505310,
+  "lat": 50.8900000,
+  "lon": -115.7136000,
+  "tags": {
+    "ele": "2970",
+    "name": "Mount Watson",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505311,
+  "lat": 50.7181000,
+  "lon": -115.3642000,
+  "tags": {
+    "ele": "2730",
+    "name": "Mount Williams",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505312,
+  "lat": 50.8947630,
+  "lon": -115.6173194,
+  "tags": {
+    "ele": "2720",
+    "name": "Naiset Point",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505314,
+  "lat": 50.9050000,
+  "lon": -115.6542000,
+  "tags": {
+    "ele": "2830",
+    "name": "Sunburst Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505315,
+  "lat": 50.7073947,
+  "lon": -115.5094545,
+  "tags": {
+    "ele": "2874",
+    "name": "Talon Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505317,
+  "lat": 50.8804281,
+  "lon": -115.6173087,
+  "tags": {
+    "ele": "2954",
+    "name": "Terrapin Mountain",
+    "natural": "peak",
+    "wikidata": "Q7703297",
+    "wikipedia": "en:Terrapin Mountain"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505320,
+  "lat": 50.8796010,
+  "lon": -115.6948791,
+  "tags": {
+    "ele": "3190",
+    "name": "The Marshall",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505326,
+  "lat": 50.8869954,
+  "lon": -115.6020386,
+  "tags": {
+    "ele": "2846",
+    "name": "The Towers",
+    "natural": "peak",
+    "wikidata": "Q7769756",
+    "wikipedia": "en:The Towers (Canada)"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505327,
+  "lat": 50.8890889,
+  "lon": -115.6599465,
+  "tags": {
+    "ele": "3030",
+    "name": "Wedgwood Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505328,
+  "lat": 50.7558000,
+  "lon": -115.4819000,
+  "tags": {
+    "ele": "2977",
+    "name": "White Man Mountain",
+    "natural": "peak",
+    "wikidata": "Q8530759",
+    "wikipedia": "en:White Man Mountain"
+  }
+},
+{
+  "type": "node",
+  "id": 2687505329,
+  "lat": 50.8907718,
+  "lon": -115.5721947,
+  "tags": {
+    "ele": "2852",
+    "name": "Wonder Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647394,
+  "lat": 50.9611051,
+  "lon": -115.5298375,
+  "tags": {
+    "ele": "3054",
+    "name": "Beersheba Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647397,
+  "lat": 50.9400000,
+  "lon": -115.5975000,
+  "tags": {
+    "ele": "2651",
+    "name": "Cave Mountain",
+    "natural": "peak",
+    "wikidata": "Q5054912"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647401,
+  "lat": 51.0166137,
+  "lon": -115.7187178,
+  "tags": {
+    "ele": "2610",
+    "name": "Citadel Peak",
+    "natural": "peak",
+    "wikidata": "Q5122382",
+    "wikipedia": "en:Citadel Peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647405,
+  "lat": 50.8905943,
+  "lon": -115.4633691,
+  "tags": {
+    "ele": "2910",
+    "name": "Cone Mountain",
+    "natural": "peak",
+    "wikidata": "Q22532474",
+    "wikipedia": "en:Cone Mountain"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647411,
+  "lat": 51.0975221,
+  "lon": -115.7449906,
+  "tags": {
+    "ele": "2820",
+    "name": "Eagle Mountain",
+    "natural": "peak",
+    "wikidata": "Q22611330"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647415,
+  "lat": 51.0283000,
+  "lon": -115.6928000,
+  "tags": {
+    "ele": "2959",
+    "name": "Fatigue Mountain",
+    "natural": "peak",
+    "wikidata": "Q5437775"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647420,
+  "lat": 51.0232596,
+  "lon": -115.4444479,
+  "tags": {
+    "ele": "2804",
+    "name": "Goatview Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647424,
+  "lat": 50.9987611,
+  "lon": -115.6703401,
+  "tags": {
+    "ele": "2911",
+    "name": "Golden Mountain",
+    "natural": "peak",
+    "wikidata": "Q8530741",
+    "wikipedia": "en:Golden Mountain (Canada)"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647433,
+  "lat": 51.0810667,
+  "lon": -115.7426000,
+  "tags": {
+    "ele": "2730",
+    "name": "Lookout Mountain",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647437,
+  "lat": 50.9399154,
+  "lon": -115.5330838,
+  "tags": {
+    "ele": "2995",
+    "name": "Mount Allenby",
+    "natural": "peak",
+    "wikidata": "Q22413249"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647444,
+  "lat": 50.8921436,
+  "lon": -115.4123537,
+  "tags": {
+    "ele": "2332",
+    "name": "Mount Fortune",
+    "natural": "peak",
+    "wikidata": "Q22430693"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647449,
+  "lat": 51.0855867,
+  "lon": -115.7352109,
+  "tags": {
+    "ele": "2877",
+    "name": "Mount Howard Douglas",
+    "natural": "peak",
+    "wikidata": "Q22437321"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647453,
+  "lat": 50.9236352,
+  "lon": -115.5196871,
+  "tags": {
+    "ele": "2970",
+    "name": "Mount Mercer",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647457,
+  "lat": 50.9287539,
+  "lon": -115.3640690,
+  "tags": {
+    "ele": "2972",
+    "name": "Mount Nestor",
+    "natural": "peak",
+    "source": "NRCan-CanVec-10.0",
+    "wikidata": "Q22549093",
+    "wikipedia": "en:Mount Nestor (Alberta)"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647471,
+  "lat": 50.9325907,
+  "lon": -115.4583333,
+  "tags": {
+    "ele": "2850",
+    "name": "Mount Turbulent",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647475,
+  "lat": 50.9987905,
+  "lon": -115.6517072,
+  "tags": {
+    "ele": "3042",
+    "name": "Nasswald Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647479,
+  "lat": 50.9444000,
+  "lon": -115.7094000,
+  "tags": {
+    "ele": "2972",
+    "name": "Nestor Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647483,
+  "lat": 50.9306871,
+  "lon": -115.6578675,
+  "tags": {
+    "ele": "2755",
+    "name": "Nub Peak",
+    "natural": "peak",
+    "wikidata": "Q22401689"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647488,
+  "lat": 50.9594000,
+  "lon": -115.6125000,
+  "tags": {
+    "ele": "2874",
+    "name": "Og Mountain",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647498,
+  "lat": 50.9449768,
+  "lon": -115.3718948,
+  "tags": {
+    "ele": "3120",
+    "name": "Old Goat Mountain",
+    "natural": "peak",
+    "wikidata": "Q60755844",
+    "wikipedia": "en:Old Goat Mountain"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647507,
+  "lat": 51.1517715,
+  "lon": -115.5831812,
+  "tags": {
+    "ele": "2256",
+    "name": "Sanson Peak",
+    "natural": "peak",
+    "wikidata": "Q22421554"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647511,
+  "lat": 50.9547000,
+  "lon": -115.7236000,
+  "tags": {
+    "ele": "2874",
+    "name": "Simpson Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647516,
+  "lat": 51.1236232,
+  "lon": -115.5550275,
+  "tags": {
+    "ele": "2451",
+    "name": "Sulphur Mountain",
+    "natural": "peak",
+    "wikidata": "Q842987",
+    "wikipedia": "en:Sulphur Mountain (Alberta)"
+  }
+},
+{
+  "type": "node",
+  "id": 2687647520,
+  "lat": 51.0842000,
+  "lon": -115.6094000,
+  "tags": {
+    "ele": "2902",
+    "name": "Sundance Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2689804397,
+  "lat": 50.6837081,
+  "lon": -115.6402015,
+  "tags": {
+    "ele": "2766",
+    "name": "Millstone NW1",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2689804398,
+  "lat": 50.6926345,
+  "lon": -115.6467247,
+  "tags": {
+    "ele": "2812",
+    "name": "Millstone NW2",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2689804399,
+  "lat": 50.7048225,
+  "lon": -115.6595993,
+  "tags": {
+    "ele": "2761",
+    "name": "Millstone NW4",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2689804400,
+  "lat": 50.6734085,
+  "lon": -115.6316184,
+  "tags": {
+    "ele": "2823",
+    "name": "Millstone Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2689804401,
+  "lat": 50.6646537,
+  "lon": -115.6350517,
+  "tags": {
+    "ele": "2682",
+    "name": "Millstone S1",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2689804402,
+  "lat": 50.6425094,
+  "lon": -115.6065559,
+  "tags": {
+    "ele": "2684",
+    "name": "Tangle E3",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2689804404,
+  "lat": 50.6385612,
+  "lon": -115.6355667,
+  "tags": {
+    "ele": "2649",
+    "name": "Tangle SE2",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2689813079,
+  "lat": 50.6210467,
+  "lon": -115.4197813,
+  "tags": {
+    "ele": "3227",
+    "name": "Mount Prince Henry",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2689813083,
+  "lat": 50.6387490,
+  "lon": -115.4367937,
+  "tags": {
+    "ele": "3236",
+    "name": "Mount Prince John",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2689813090,
+  "lat": 50.6420600,
+  "lon": -115.4447606,
+  "tags": {
+    "ele": "3245",
+    "name": "Mount Queen Mary",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2689813094,
+  "lat": 50.6579589,
+  "lon": -115.4731750,
+  "tags": {
+    "ele": "2518",
+    "name": "Queen Mary NW3",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2689813097,
+  "lat": 50.6571006,
+  "lon": -115.4930877,
+  "tags": {
+    "ele": "2559",
+    "name": "Queen Mary NW4",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2689813101,
+  "lat": 50.6361579,
+  "lon": -115.4706001,
+  "tags": {
+    "ele": "2676",
+    "name": "Queen Mary W2",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2689813105,
+  "lat": 50.6373596,
+  "lon": -115.4822731,
+  "tags": {
+    "ele": "2663",
+    "name": "Queen Mary W3",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2689813108,
+  "lat": 50.6560707,
+  "lon": -115.5037307,
+  "tags": {
+    "ele": "2538",
+    "name": "Queen Mary W5",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2689829802,
+  "lat": 50.6256523,
+  "lon": -115.3049235,
+  "tags": {
+    "ele": "2888",
+    "name": "Mount McHarg",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2689829811,
+  "lat": 50.6265897,
+  "lon": -115.2973198,
+  "tags": {
+    "ele": "2972",
+    "name": "Mount Worthington",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2701639407,
+  "lat": 51.1790580,
+  "lon": -115.1021780,
+  "tags": {
+    "ele": "1932",
+    "name": "Association Hill",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2701965690,
+  "lat": 51.1433110,
+  "lon": -115.3220750,
+  "tags": {
+    "ele": "2776",
+    "name": "Mount Charles Stewart South",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2701991937,
+  "lat": 51.1240200,
+  "lon": -115.2587090,
+  "tags": {
+    "ele": "2644",
+    "name": "Cougar Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2702023549,
+  "lat": 50.6795830,
+  "lon": -115.0580280,
+  "tags": {
+    "ele": "2500.000000",
+    "name": "Elpoca Creek Hill",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2702043330,
+  "lat": 51.0486670,
+  "lon": -115.3601110,
+  "tags": {
+    "ele": "2174",
+    "name": "Grassi Knob",
+    "natural": "peak",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2702117897,
+  "lat": 50.7708290,
+  "lon": -115.2216299,
+  "tags": {
+    "ele": "2914",
+    "name": "Kent Ridge North",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2702119656,
+  "lat": 50.7107210,
+  "lon": -115.1751400,
+  "tags": {
+    "ele": "2365.000000",
+    "name": "Kent South Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2702132090,
+  "lat": 50.9620063,
+  "lon": -115.2913381,
+  "tags": {
+    "ele": "2483",
+    "name": "Little Lougheed",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2702169994,
+  "lat": 51.1382749,
+  "lon": -115.1702901,
+  "tags": {
+    "ele": "2528",
+    "name": "Morrowmount",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2703265023,
+  "lat": 51.1333290,
+  "lon": -115.2278090,
+  "tags": {
+    "ele": "2614",
+    "name": "Little Mythic",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2703309203,
+  "lat": 50.8206050,
+  "lon": -115.1442520,
+  "tags": {
+    "ele": "2482.7",
+    "name": "Opal North Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2704276583,
+  "lat": 50.9370220,
+  "lon": -115.2825380,
+  "tags": {
+    "ele": "2657",
+    "name": "Read's Tower",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2704278442,
+  "lat": 50.9046390,
+  "lon": -115.2737780,
+  "tags": {
+    "ele": "2779",
+    "name": "Red Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2704347063,
+  "lat": 50.8007030,
+  "lon": -115.3992150,
+  "tags": {
+    "ele": "2692.800049",
+    "name": "Smutwood Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2704358397,
+  "lat": 50.7267870,
+  "lon": -115.1507960,
+  "tags": {
+    "ele": "2386",
+    "name": "Little Lawson Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2704706094,
+  "lat": 51.1475279,
+  "lon": -115.1336425,
+  "tags": {
+    "ele": "2291",
+    "name": "Wendell East Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2704753849,
+  "lat": 50.8980655,
+  "lon": -115.5561138,
+  "tags": {
+    "ele": "2754",
+    "name": "Subpeak 2",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2705926421,
+  "lat": 50.7859041,
+  "lon": -115.2416082,
+  "tags": {
+    "ele": "2829",
+    "name": "Mount Chesmill",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3058542905,
+  "lat": 50.6672920,
+  "lon": -115.1922329,
+  "tags": {
+    "ele": "2678",
+    "name": "Mount Invincible",
+    "natural": "peak",
+    "source": "NRCan-CanVec-10.0"
+  }
+},
+{
+  "type": "node",
+  "id": 3058542906,
+  "lat": 50.7336810,
+  "lon": -115.1919422,
+  "tags": {
+    "ele": "2544",
+    "name": "Mount Kent",
+    "natural": "peak",
+    "source": "NRCan-CanVec-10.0"
+  }
+},
+{
+  "type": "node",
+  "id": 3069598444,
+  "lat": 50.7318819,
+  "lon": -115.2896426,
+  "tags": {
+    "ele": "3155",
+    "name": "Mount Smith-Dorrien",
+    "natural": "peak",
+    "source": "NRCan-CanVec-10.0"
+  }
+},
+{
+  "type": "node",
+  "id": 3069645129,
+  "lat": 50.7125895,
+  "lon": -115.4052903,
+  "tags": {
+    "ele": "2850",
+    "name": "Mount Queen Elizabeth",
+    "natural": "peak",
+    "source": "NRCan-CanVec-10.0",
+    "wikidata": "Q6923105"
+  }
+},
+{
+  "type": "node",
+  "id": 3232200177,
+  "lat": 50.7927690,
+  "lon": -115.3379330,
+  "tags": {
+    "ele": "2578",
+    "name": "Commonwealth Ridge",
+    "natural": "peak",
+    "source": "Brendan Clark"
+  }
+},
+{
+  "type": "node",
+  "id": 3232256985,
+  "lat": 50.9490120,
+  "lon": -115.1013840,
+  "tags": {
+    "ele": "2305",
+    "name": "Wasootch Peak North",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3232281994,
+  "lat": 50.6337770,
+  "lon": -115.0526730,
+  "tags": {
+    "ele": "2373",
+    "name": "Mount Roberta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3236586397,
+  "lat": 51.0062190,
+  "lon": -115.3273080,
+  "tags": {
+    "ele": "2614",
+    "name": "The Orphan",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3355112927,
+  "lat": 50.9543221,
+  "lon": -115.2454738,
+  "tags": {
+    "ele": "3153",
+    "name": "Wind Mountain",
+    "natural": "peak",
+    "source": "NRCan-CanVec-10.0",
+    "wikidata": "Q22624262",
+    "wikipedia": "en:Wind Mountain"
+  }
+},
+{
+  "type": "node",
+  "id": 3391429888,
+  "lat": 51.0613659,
+  "lon": -114.9611557,
+  "tags": {
+    "ele": "1804",
+    "name": "Cliffside Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3391447667,
+  "lat": 51.0092026,
+  "lon": -114.9689632,
+  "tags": {
+    "ele": "2082",
+    "name": "Lusk Ridge South",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3391447668,
+  "lat": 51.0330874,
+  "lon": -114.9816348,
+  "tags": {
+    "ele": "1855",
+    "name": "Lusk Ridge West",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3391566907,
+  "lat": 50.7202238,
+  "lon": -115.2397459,
+  "tags": {
+    "ele": "2331",
+    "name": "Blacksmith Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3391620561,
+  "lat": 50.8404462,
+  "lon": -115.3094203,
+  "tags": {
+    "ele": "2428",
+    "name": "Rummel Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3538695781,
+  "lat": 50.6500396,
+  "lon": -115.6525666,
+  "tags": {
+    "ele": "2764",
+    "name": "Tangle Peak",
+    "natural": "peak",
+    "source": "NRCan-CanVec-10.0"
+  }
+},
+{
+  "type": "node",
+  "id": 3557310599,
+  "lat": 50.9633429,
+  "lon": -115.6190911,
+  "tags": {
+    "ele": "2688",
+    "name": "Windy Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3559825130,
+  "lat": 50.7571990,
+  "lon": -115.7344957,
+  "tags": {
+    "ele": "2804",
+    "name": "Mount Docking",
+    "natural": "peak",
+    "source": "NRCan-CanVec-10.0"
+  }
+},
+{
+  "type": "node",
+  "id": 3609977390,
+  "lat": 50.9195795,
+  "lon": -115.6713081,
+  "tags": {
+    "ele": "2297",
+    "name": "Chucks Ridge",
+    "natural": "peak",
+    "source": "NRCan-CanVec-10.0"
+  }
+},
+{
+  "type": "node",
+  "id": 3609977391,
+  "lat": 50.9237850,
+  "lon": -115.6636800,
+  "tags": {
+    "ele": "2480",
+    "name": "Chucks Ridge",
+    "natural": "peak",
+    "source": "NRCan-CanVec-10.0"
+  }
+},
+{
+  "type": "node",
+  "id": 3609978395,
+  "lat": 50.9210538,
+  "lon": -115.6497151,
+  "tags": {
+    "ele": "2537",
+    "name": "The Nublet",
+    "natural": "peak",
+    "source": "NRCan-CanVec-10.0",
+    "wikidata": "Q22401851"
+  }
+},
+{
+  "type": "node",
+  "id": 3610041867,
+  "lat": 50.9685472,
+  "lon": -115.7371660,
+  "tags": {
+    "ele": "2831",
+    "name": "Simpson Ridge",
+    "natural": "peak",
+    "source": "NRCan-CanVec-10.0"
+  }
+},
+{
+  "type": "node",
+  "id": 3762641555,
+  "lat": 50.6578717,
+  "lon": -115.1644161,
+  "tags": {
+    "ele": "2540",
+    "name": "Mt Indefatigable East Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3762641556,
+  "lat": 50.6463700,
+  "lon": -115.1663800,
+  "tags": {
+    "ele": "2650",
+    "name": "Mount Indefatigable South Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3773329554,
+  "lat": 51.0806383,
+  "lon": -115.4240925,
+  "tags": {
+    "ele": "2575",
+    "name": "Rundle 8",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3778819121,
+  "lat": 50.8513524,
+  "lon": -115.1195583,
+  "tags": {
+    "ele": "2394",
+    "name": "Mount Mackay",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3785319738,
+  "lat": 50.9246918,
+  "lon": -115.2389927,
+  "tags": {
+    "ele": "2251",
+    "name": "Bogart Tower",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3807435077,
+  "lat": 50.9474269,
+  "lon": -115.0135053,
+  "tags": {
+    "ele": "2263",
+    "name": "Crown Peak East",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3807435078,
+  "lat": 50.9450749,
+  "lon": -115.0186019,
+  "tags": {
+    "ele": "2272",
+    "name": "Crown Peak West",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3807435079,
+  "lat": 50.9492837,
+  "lon": -115.0302319,
+  "tags": {
+    "ele": "2120",
+    "name": "Porcupine Tower",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3882686045,
+  "lat": 51.1450636,
+  "lon": -115.1499475,
+  "tags": {
+    "ele": "2336",
+    "name": "Mount Wendell",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3927628860,
+  "lat": 50.8236360,
+  "lon": -115.2921272,
+  "tags": {
+    "ele": "2653",
+    "name": "Little Galatea",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3942246129,
+  "lat": 51.0593120,
+  "lon": -115.3942400,
+  "tags": {
+    "ele": "2450",
+    "name": "Miner's Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3948672981,
+  "lat": 50.7491223,
+  "lon": -115.3756625,
+  "tags": {
+    "ele": "2551",
+    "name": "Burstall Pass Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4110683455,
+  "lat": 51.1523728,
+  "lon": -115.5015087,
+  "tags": {
+    "ele": "2766",
+    "name": "Mount Rundle",
+    "natural": "peak",
+    "source": "NRCan-CanVec-10.0"
+  }
+},
+{
+  "type": "node",
+  "id": 4111926965,
+  "lat": 51.0212533,
+  "lon": -115.1139934,
+  "tags": {
+    "ele": "2315",
+    "name": "Twin Towers (West)",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4149769985,
+  "lat": 51.0445122,
+  "lon": -115.3789630,
+  "tags": {
+    "ele": "2636",
+    "name": "Ship's Prow Mountain",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4259796070,
+  "lat": 50.8004505,
+  "lon": -115.3519401,
+  "tags": {
+    "ele": "2359",
+    "name": "Pig's Back",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4424385910,
+  "lat": 51.0790491,
+  "lon": -115.1921680,
+  "tags": {
+    "ele": "1910",
+    "name": "Bluemat Hill",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4424385932,
+  "lat": 51.0814847,
+  "lon": -115.2045208,
+  "tags": {
+    "ele": "2131",
+    "name": "Anklebiter Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4466534398,
+  "lat": 50.9156547,
+  "lon": -115.6481632,
+  "tags": {
+    "ele": "2382",
+    "name": "The Niblet",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4554773405,
+  "lat": 51.0596537,
+  "lon": -114.9709648,
+  "tags": {
+    "ele": "1827",
+    "name": "Valleyside Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4775081775,
+  "lat": 51.1564393,
+  "lon": -115.1919985,
+  "tags": {
+    "ele": "2560",
+    "name": "Cross Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5252946421,
+  "lat": 50.7032246,
+  "lon": -115.0853017,
+  "tags": {
+    "ele": "2464",
+    "name": "Mount Wintour North",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5253120876,
+  "lat": 50.8857461,
+  "lon": -115.2867455,
+  "tags": {
+    "ele": "2650",
+    "name": "Buller Pass Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5278888943,
+  "lat": 50.7331674,
+  "lon": -115.2615126,
+  "tags": {
+    "ele": "2428",
+    "name": "Hero's Knob",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5397459580,
+  "lat": 50.8519616,
+  "lon": -115.5600390,
+  "tags": {
+    "ele": "2488",
+    "name": "Little Marvel",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5452217396,
+  "lat": 50.9711807,
+  "lon": -115.0067676,
+  "tags": {
+    "ele": "2126",
+    "name": "Boundary Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5732934512,
+  "lat": 50.8581293,
+  "lon": -115.1474745,
+  "tags": {
+    "ele": "2263",
+    "name": "Limestone Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5732956964,
+  "lat": 50.9185072,
+  "lon": -114.9581583,
+  "tags": {
+    "ele": "2251",
+    "name": "Bryant Ridge Peak 1",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5732956965,
+  "lat": 50.9317279,
+  "lon": -114.9701131,
+  "tags": {
+    "ele": "2309",
+    "name": "Bryant Ridge Peak 2",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5732956966,
+  "lat": 50.9352138,
+  "lon": -114.9917055,
+  "tags": {
+    "ele": "2450",
+    "name": "Bryant Ridge Peak 3",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5732956967,
+  "lat": 50.9272627,
+  "lon": -114.9953472,
+  "tags": {
+    "ele": "2511",
+    "name": "Bryant Ridge Peak 4",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5732956968,
+  "lat": 50.9105580,
+  "lon": -115.0147157,
+  "tags": {
+    "ele": "2548",
+    "name": "Bryant Ridge Peak 5",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5732956969,
+  "lat": 50.8987898,
+  "lon": -115.0174712,
+  "tags": {
+    "ele": "2591",
+    "name": "Bryant Ridge Peak 6",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5732956970,
+  "lat": 50.8968267,
+  "lon": -115.0076448,
+  "tags": {
+    "ele": "2552",
+    "name": "Bryant Ridge Peak 7",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5732987844,
+  "lat": 50.8773019,
+  "lon": -115.2430945,
+  "tags": {
+    "ele": "2617",
+    "name": "Guinn's Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5733007712,
+  "lat": 51.1975032,
+  "lon": -115.7158353,
+  "tags": {
+    "ele": "2181",
+    "name": "Muleshoe Ridge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 6813244639,
+  "lat": 50.9485671,
+  "lon": -115.1083224,
+  "tags": {
+    "ele": "2133",
+    "name": "Delta Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 7041969426,
+  "lat": 50.7507064,
+  "lon": -115.1115943,
+  "tags": {
+    "ele": "2253",
+    "name": "Packenham Junior",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 7045576708,
+  "lat": 51.1460587,
+  "lon": -115.2322429,
+  "tags": {
+    "ele": "2652",
+    "name": "Epic Tower",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 7045576709,
+  "lat": 51.1395632,
+  "lon": -115.2288955,
+  "tags": {
+    "ele": "2580",
+    "name": "Mythic Tower",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 7147780483,
+  "lat": 50.9521803,
+  "lon": -115.0910273,
+  "tags": {
+    "ele": "2007",
+    "name": "Wasootch Tower",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 7373956525,
+  "lat": 50.8859490,
+  "lon": -115.3338236,
+  "tags": {
+    "ele": "2505",
+    "name": "Mount Buller West Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 7755333081,
+  "lat": 50.8231002,
+  "lon": -115.2353489,
+  "tags": {
+    "ele": "2692",
+    "name": "Fortress Southern Outlier",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 9444659171,
+  "lat": 50.6954136,
+  "lon": -115.0302348,
+  "tags": {
+    "ele": "2584",
+    "mountain_pass": "yes",
+    "name": "Piper Pass",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 10616252680,
+  "lat": 50.8768459,
+  "lon": -115.2688026,
+  "tags": {
+    "ele": "2880",
+    "name": "Lillian Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 10616252681,
+  "lat": 50.8019710,
+  "lon": -115.2701268,
+  "tags": {
+    "ele": "2640",
+    "name": "Little Chester",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 10616252682,
+  "lat": 50.8042809,
+  "lon": -115.2339663,
+  "tags": {
+    "ele": "3020",
+    "name": "Headwall Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 10616252689,
+  "lat": 51.0488050,
+  "lon": -115.7067350,
+  "tags": {
+    "ele": "2920",
+    "name": "Little Fatigue",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 10616252690,
+  "lat": 51.0601440,
+  "lon": -115.7421260,
+  "tags": {
+    "ele": "2440",
+    "name": "Sunshine Landing",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12076266550,
+  "lat": 50.8666319,
+  "lon": -115.0317853,
+  "tags": {
+    "description": "Perdition Peak, southeast of Mount McDougall",
+    "ele": "2770",
+    "name": "Perdition Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12076278382,
+  "lat": 50.8783159,
+  "lon": -115.0470247,
+  "tags": {
+    "description": "Ascended Unnamed Peak while traversing to Perdition Peak to the southeast - named it Purgatory Peak and corrected route information in David Jones' Rockies South guidebook",
+    "ele": "2765",
+    "name": "Purgatory Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12228745588,
+  "lat": 51.1041067,
+  "lon": -115.2593796,
+  "tags": {
+    "ele": "2620",
+    "name": "Grotto Mountain N1.9",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12228745589,
+  "lat": 51.0979835,
+  "lon": -115.2578684,
+  "tags": {
+    "ele": "2645",
+    "name": "Grotto Mountain N1.4",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12244949796,
+  "lat": 51.1439759,
+  "lon": -115.5748230,
+  "tags": {
+    "name": "2240",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12244949797,
+  "lat": 51.1470590,
+  "lon": -115.5783596,
+  "tags": {
+    "name": "2260",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12256114891,
+  "lat": 50.9144336,
+  "lon": -115.1720614,
+  "tags": {
+    "ele": "2100",
+    "name": "Mount Kidd Lookout",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12329787440,
+  "lat": 50.7661890,
+  "lon": -115.0350186,
+  "tags": {
+    "ele": "2665",
+    "name": "Little Evan Peak",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12329789840,
+  "lat": 50.8538383,
+  "lon": -115.0084322,
+  "tags": {
+    "ele": "2670",
+    "name": "Mount Howard West",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12329789841,
+  "lat": 50.8644282,
+  "lon": -115.0442357,
+  "tags": {
+    "ele": "2720",
+    "name": "Perdition Peak West",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12329803213,
+  "lat": 50.7969650,
+  "lon": -115.1075012,
+  "tags": {
+    "ele": "2915",
+    "name": "Rocky Peak",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12329803214,
+  "lat": 50.8376411,
+  "lon": -115.0952496,
+  "tags": {
+    "name": "Mackay Hills East",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12329803215,
+  "lat": 50.8427121,
+  "lon": -115.1051246,
+  "tags": {
+    "name": "Mackay Hills West",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12329803216,
+  "lat": 50.7084758,
+  "lon": -114.9538426,
+  "tags": {
+    "ele": "2850",
+    "name": "Outlaw Peak SW2",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12329803217,
+  "lat": 50.7142872,
+  "lon": -114.9545147,
+  "tags": {
+    "ele": "2850",
+    "name": "Outlaw Peak SW1",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12329826811,
+  "lat": 50.7860294,
+  "lon": -115.1018428,
+  "tags": {
+    "ele": "2980",
+    "name": "Mount Denny South",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12329826910,
+  "lat": 50.7859542,
+  "lon": -115.1371456,
+  "tags": {
+    "ele": "2575",
+    "name": "Opal Ridge South",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12330022468,
+  "lat": 50.7201823,
+  "lon": -115.0692503,
+  "tags": {
+    "ele": "2900",
+    "name": "Mount Barham",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12330046572,
+  "lat": 50.6948926,
+  "lon": -115.0319520,
+  "tags": {
+    "ele": "2600",
+    "name": "Piper Pass Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12330054656,
+  "lat": 50.6938270,
+  "lon": -115.0153536,
+  "tags": {
+    "ele": "2950",
+    "name": "Tombstone Towers",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12330054657,
+  "lat": 50.6991214,
+  "lon": -115.0178023,
+  "tags": {
+    "ele": "3035",
+    "name": "Tombstone Mountain",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12330054658,
+  "lat": 50.7266197,
+  "lon": -115.0228189,
+  "tags": {
+    "ele": "2810",
+    "name": "Janelea Mountain",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12330054659,
+  "lat": 50.6484378,
+  "lon": -115.0194930,
+  "tags": {
+    "ele": "2822",
+    "name": "Elpoca Mountain South",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12330054660,
+  "lat": 50.6684678,
+  "lon": -115.0192798,
+  "tags": {
+    "ele": "2700",
+    "name": "Elpoca Tower",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12330054661,
+  "lat": 50.6761257,
+  "lon": -115.0360316,
+  "tags": {
+    "ele": "2800",
+    "name": "South Schlee",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12330054662,
+  "lat": 50.6964961,
+  "lon": -115.0410493,
+  "tags": {
+    "ele": "2950",
+    "name": "Cat's Ears",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12330287090,
+  "lat": 50.6756547,
+  "lon": -115.0659899,
+  "tags": {
+    "ele": "2460",
+    "name": "Opaca Peak",
+    "natural": "peak",
+    "source": "Peakery"
+  }
+},
+{
+  "type": "node",
+  "id": 12331287349,
+  "lat": 50.6228975,
+  "lon": -114.9624317,
+  "tags": {
+    "ele": "3150",
+    "name": "Mount Rae E1",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12331287351,
+  "lat": 50.6260183,
+  "lon": -114.9977516,
+  "tags": {
+    "ele": "2850",
+    "name": "Mount Rae W 1.7",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12331287353,
+  "lat": 50.6388054,
+  "lon": -114.9811863,
+  "tags": {
+    "ele": "2847",
+    "name": "Mount Rae N 1.8",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12331287354,
+  "lat": 50.6471873,
+  "lon": -114.9810635,
+  "tags": {
+    "ele": "2866",
+    "name": "Mount Rae N 2.7",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12331287355,
+  "lat": 50.6561075,
+  "lon": -114.9875247,
+  "tags": {
+    "ele": "2835",
+    "name": "Mount Rae N 3.8",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12332349887,
+  "lat": 50.8161580,
+  "lon": -115.4016566,
+  "tags": {
+    "ele": "2743",
+    "name": "Mount Marushka",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12332632386,
+  "lat": 50.6890298,
+  "lon": -115.2141512,
+  "tags": {
+    "ele": "2550",
+    "name": "Warspite Ridge",
+    "natural": "peak",
+    "source": "Peakery"
+  }
+},
+{
+  "type": "node",
+  "id": 12332642824,
+  "lat": 50.6693710,
+  "lon": -115.2789994,
+  "tags": {
+    "ele": "2670",
+    "name": "Beatty Bump",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12332642825,
+  "lat": 50.6438008,
+  "lon": -115.2742915,
+  "tags": {
+    "ele": "2898",
+    "name": "Surprise Station",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12332642826,
+  "lat": 50.6633075,
+  "lon": -115.2742863,
+  "tags": {
+    "ele": "2818",
+    "name": "Razor Flakes",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12332642827,
+  "lat": 50.6484267,
+  "lon": -115.2754905,
+  "tags": {
+    "ele": "2907",
+    "name": "Three Isle Peak",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12332642828,
+  "lat": 50.6606309,
+  "lon": -115.2234165,
+  "tags": {
+    "ele": "2862",
+    "name": "Forks Peak",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12332642829,
+  "lat": 50.6719384,
+  "lon": -115.2281282,
+  "tags": {
+    "ele": "2800",
+    "name": "Mount Warspite SW 1.3",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12332643033,
+  "lat": 50.7113622,
+  "lon": -115.3117222,
+  "tags": {
+    "ele": "2808",
+    "name": "Haig Ridge Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12332643053,
+  "lat": 50.7118808,
+  "lon": -115.2556272,
+  "tags": {
+    "name": "Leaning Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12333484204,
+  "lat": 50.6201248,
+  "lon": -115.2368978,
+  "tags": {
+    "ele": "2684",
+    "name": "Mount Lyautey NW2",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12333484210,
+  "lat": 50.6373919,
+  "lon": -115.3137973,
+  "tags": {
+    "ele": "2780",
+    "name": "South Kan Pass Peak",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925115,
+  "lat": 50.7930624,
+  "lon": -115.5094001,
+  "tags": {
+    "name": "Cross Ridge",
+    "natural": "peak",
+    "source": "Peakery"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925374,
+  "lat": 50.9562111,
+  "lon": -115.5830668,
+  "tags": {
+    "ele": "2930",
+    "name": "Og Mountain East",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925704,
+  "lat": 50.8505729,
+  "lon": -115.4995675,
+  "tags": {
+    "ele": "2750",
+    "name": "Mount Morrison NW2",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925705,
+  "lat": 50.8335214,
+  "lon": -115.5049992,
+  "tags": {
+    "ele": "2870",
+    "name": "Owl Mountain",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925706,
+  "lat": 50.8273129,
+  "lon": -115.5613652,
+  "tags": {
+    "ele": "2631",
+    "name": "Aurora Mountain West",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925707,
+  "lat": 50.8279516,
+  "lon": -115.5487620,
+  "tags": {
+    "ele": "2756",
+    "name": "Aurora Mountain Centre",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925708,
+  "lat": 50.8110990,
+  "lon": -115.5705094,
+  "tags": {
+    "ele": "2802",
+    "name": "Mount Alcantara NE2.9",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925709,
+  "lat": 50.8112859,
+  "lon": -115.5616923,
+  "tags": {
+    "ele": "2808",
+    "name": "Mount Alcantara NE3.5",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925710,
+  "lat": 50.8155467,
+  "lon": -115.5670844,
+  "tags": {
+    "ele": "2872",
+    "name": "Mount Alcantara NE3.3",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925711,
+  "lat": 50.7966782,
+  "lon": -115.5405113,
+  "tags": {
+    "ele": "2754",
+    "name": "Red Man Mountain NW1.1",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925712,
+  "lat": 50.7956272,
+  "lon": -115.5466621,
+  "tags": {
+    "ele": "2808",
+    "name": "Red Man Mountain NW1.3",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925713,
+  "lat": 50.7807625,
+  "lon": -115.5168815,
+  "tags": {
+    "ele": "2690",
+    "name": "Red Man Mountain SE1.4",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925714,
+  "lat": 50.7657027,
+  "lon": -115.5235904,
+  "tags": {
+    "ele": "2626",
+    "name": "Red Man Mountain S2.6",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925715,
+  "lat": 50.7767470,
+  "lon": -115.6257326,
+  "tags": {
+    "ele": "2973",
+    "name": "Mount Brussilof W1",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925716,
+  "lat": 50.7735349,
+  "lon": -115.6412753,
+  "tags": {
+    "ele": "2669",
+    "name": "Mount Brussilof W2",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925717,
+  "lat": 50.7518760,
+  "lon": -115.6152864,
+  "tags": {
+    "ele": "2781",
+    "name": "Mount Brussilof S3.4",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925718,
+  "lat": 50.8374475,
+  "lon": -115.5962337,
+  "tags": {
+    "ele": "2769",
+    "name": "Mount Gloria SE2",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925719,
+  "lat": 50.8508269,
+  "lon": -115.6093720,
+  "tags": {
+    "ele": "2889",
+    "name": "Mount Gloria",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925720,
+  "lat": 50.8400880,
+  "lon": -115.6507086,
+  "tags": {
+    "ele": "3090",
+    "name": "Aye Mountain West",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12333925721,
+  "lat": 50.8862219,
+  "lon": -115.6142104,
+  "tags": {
+    "ele": "2809",
+    "name": "Naiset Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12338737471,
+  "lat": 50.6753551,
+  "lon": -115.3694554,
+  "tags": {
+    "ele": "2663",
+    "name": "Mount Cradock E2.2",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12338737478,
+  "lat": 50.7232019,
+  "lon": -115.4778179,
+  "tags": {
+    "ele": "2695",
+    "name": "Talus Peak",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12338737479,
+  "lat": 50.7057593,
+  "lon": -115.4845061,
+  "tags": {
+    "ele": "2770",
+    "name": "Mount Soderholm E3.5",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12338737480,
+  "lat": 50.7089851,
+  "lon": -115.5013859,
+  "tags": {
+    "ele": "2696",
+    "name": "Mount Soderholm NE2.2",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12338737481,
+  "lat": 50.7190465,
+  "lon": -115.5154129,
+  "tags": {
+    "ele": "2741",
+    "name": "Mount Soderholm NE1.9",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12338737482,
+  "lat": 50.6848245,
+  "lon": -115.5289371,
+  "tags": {
+    "ele": "2787",
+    "name": "Pyramid Peak",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12338737483,
+  "lat": 50.6787318,
+  "lon": -115.5415699,
+  "tags": {
+    "ele": "2679",
+    "name": "Mount Soderholm S3",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12338737484,
+  "lat": 50.6734112,
+  "lon": -115.5524684,
+  "tags": {
+    "ele": "2693",
+    "name": "Mount Soderholm SW4.1",
+    "natural": "peak",
+    "source": "Rockies South - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12368712089,
+  "lat": 51.1612260,
+  "lon": -115.2555642,
+  "tags": {
+    "ele": "2780",
+    "name": "Mount Townsend NW1.5",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12368712090,
+  "lat": 51.1651778,
+  "lon": -115.2699698,
+  "tags": {
+    "ele": "2750",
+    "name": "Stenton Peak S1",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12368736765,
+  "lat": 51.1119606,
+  "lon": -115.1448098,
+  "tags": {
+    "name": "Goat Mountain Peak 5",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12368736766,
+  "lat": 51.1168244,
+  "lon": -115.1345719,
+  "tags": {
+    "name": "Goat Mountain Peak 2",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12368736767,
+  "lat": 51.1067095,
+  "lon": -115.1496352,
+  "tags": {
+    "ele": "2300",
+    "name": "Goat Mountain SW1",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12368736768,
+  "lat": 51.1075155,
+  "lon": -115.1455935,
+  "tags": {
+    "ele": "2380",
+    "name": "Goat Mountain Peak 6",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12368736769,
+  "lat": 51.1215861,
+  "lon": -115.1530516,
+  "tags": {
+    "ele": "2330",
+    "name": "Goat Mountain NW1",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12368736770,
+  "lat": 51.1151478,
+  "lon": -115.1606035,
+  "tags": {
+    "ele": "2208",
+    "name": "Boatrock Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12368736771,
+  "lat": 51.1152048,
+  "lon": -115.1377472,
+  "tags": {
+    "name": "Goat Mountain Peak 3",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12368736772,
+  "lat": 51.1187207,
+  "lon": -115.1322471,
+  "tags": {
+    "name": "Goat Mountain Peak 1",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12368736985,
+  "lat": 51.1417828,
+  "lon": -115.1838035,
+  "tags": {
+    "ele": "2510",
+    "name": "Morrowcross Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12368760941,
+  "lat": 50.9539109,
+  "lon": -115.3844165,
+  "tags": {
+    "ele": "2860",
+    "name": "Old Goat Mountain NW1",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12368760942,
+  "lat": 50.9709143,
+  "lon": -115.3914477,
+  "tags": {
+    "ele": "2924",
+    "name": "Old Goat Mountain NW3",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12368760943,
+  "lat": 51.0132885,
+  "lon": -115.4366523,
+  "tags": {
+    "ele": "2740",
+    "name": "Goatview Peak SE1",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12368760944,
+  "lat": 51.0387753,
+  "lon": -115.4567661,
+  "tags": {
+    "ele": "2730",
+    "name": "Goatview Peak NW2",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12368775620,
+  "lat": 50.7483802,
+  "lon": -115.1714034,
+  "tags": {
+    "ele": "2685",
+    "name": "Mount Lawson SE2.3",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12368775621,
+  "lat": 50.8099945,
+  "lon": -115.2335048,
+  "tags": {
+    "ele": "2980",
+    "name": "Headwall Peak North Tower",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12368775622,
+  "lat": 50.7916811,
+  "lon": -115.2406519,
+  "tags": {
+    "ele": "2900",
+    "name": "Headwall South Peak",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12368775623,
+  "lat": 50.8164720,
+  "lon": -115.2506397,
+  "tags": {
+    "ele": "2900",
+    "name": "Mount Chester NE1.4",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12368775624,
+  "lat": 50.8130833,
+  "lon": -115.2556745,
+  "tags": {
+    "ele": "2900",
+    "name": "Mount Chester NE0.8",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12368775625,
+  "lat": 50.8301446,
+  "lon": -115.2830994,
+  "tags": {
+    "ele": "2980",
+    "name": "Galatea SW1.3",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12368775650,
+  "lat": 51.0122512,
+  "lon": -115.1186118,
+  "tags": {
+    "ele": "2295",
+    "name": "Catherine Barclay's Mountain",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12368775651,
+  "lat": 51.0118734,
+  "lon": -115.1528169,
+  "tags": {
+    "ele": "2628",
+    "name": "Mount Skogan North Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12446853033,
+  "lat": 50.9410467,
+  "lon": -115.5140651,
+  "tags": {
+    "ele": "3001",
+    "name": "Mount Allenby True Summit",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12446853034,
+  "lat": 50.9663067,
+  "lon": -115.5584362,
+  "tags": {
+    "ele": "2955",
+    "name": "Allenby Pass Peak",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12446853035,
+  "lat": 50.9874152,
+  "lon": -115.6091740,
+  "tags": {
+    "ele": "2869",
+    "name": "Nasswald Peak SE3.2",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12446853036,
+  "lat": 50.9807737,
+  "lon": -115.6288371,
+  "tags": {
+    "ele": "2885",
+    "name": "Nasswald Peak SE2.5",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12446853037,
+  "lat": 51.0077355,
+  "lon": -115.6309023,
+  "tags": {
+    "ele": "2834",
+    "name": "Nasswald Peak NE1.8",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12446853038,
+  "lat": 50.9753387,
+  "lon": -115.5282142,
+  "tags": {
+    "ele": "2830",
+    "name": "Beersheba Peak N1.5",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12446853039,
+  "lat": 51.0154071,
+  "lon": -115.5371964,
+  "tags": {
+    "ele": "2820",
+    "name": "Sundance Ridge 7.5",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12446853040,
+  "lat": 51.0118328,
+  "lon": -115.5485801,
+  "tags": {
+    "ele": "2820",
+    "name": "Sundance Ridge 7",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12446853041,
+  "lat": 51.0250004,
+  "lon": -115.5607036,
+  "tags": {
+    "ele": "2690",
+    "name": "Sundance Ridge 6",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12446853042,
+  "lat": 51.0484163,
+  "lon": -115.5730642,
+  "tags": {
+    "ele": "2820",
+    "name": "Sundance Ridge 5",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12446853043,
+  "lat": 51.0590781,
+  "lon": -115.5878028,
+  "tags": {
+    "ele": "2740",
+    "name": "Sundance Ridge 4",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12446853044,
+  "lat": 51.0751521,
+  "lon": -115.6062040,
+  "tags": {
+    "ele": "2820",
+    "name": "Sundance Ridge 3",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+},
+{
+  "type": "node",
+  "id": 12446853045,
+  "lat": 51.0986011,
+  "lon": -115.6272988,
+  "tags": {
+    "ele": "2798",
+    "name": "Sundance Ridge 1",
+    "natural": "peak",
+    "source": "Rockies Central - David Jones"
+  }
+}
+
+  ]
+}
