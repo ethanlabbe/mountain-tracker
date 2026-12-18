@@ -41,6 +41,8 @@ def curated(i):
     for r in rows(f"lists/{i}.csv"):
         yield {**r, "lat": float(r["lat"]), "lon": float(r["lon"]), "ele": int(r["ele"]), "aliases": [a for a in r["aliases"].split("; ") if a]}
 
+# country and range, where they differ inside a list. The rest is said once per list in index.json.
+PLACES = {r["id"]: {k: r[k] for k in ("country", "range") if r[k]} for r in rows("lists/places.csv")}
 index, where = [], {}
 for l in json.loads((R / "tools/lists/index.json").read_text("utf8")):
     peaks = []
@@ -53,6 +55,7 @@ for l in json.loads((R / "tools/lists/index.json").read_text("utf8")):
         if p["gain"]: q["gain"] = int(p["gain"])
         for k in ("note", "aliases"):
             if p[k]: q[k] = p[k]
+        q |= PLACES.get(p["id"], {})
         peaks.append(q)
     assert len({p["id"] for p in peaks}) == len(peaks), l["id"]
     index.append({**l, "checked": CHECKED, "peaks": peaks})
@@ -64,4 +67,5 @@ gaz = sorted([e["tags"]["name"], round(e["lat"], 5), round(e["lon"], 5), ELE.get
 (R / "data/gazetteer.json").write_text(json.dumps(gaz, ensure_ascii=False, separators=(",", ":")), "utf8")
 if not (R / "data/progress.json").exists():
     (R / "data/progress.json").write_text('{\n "updated": null,\n "done": {}\n}\n', "utf8")
+assert PLACES.keys() <= where.keys(), PLACES.keys() - where.keys()
 print(len(where), "different mountains,", len(gaz), "gazetteer names")

@@ -32,7 +32,7 @@ with sync_playwright() as p:
 
     # the other default lists
     ok(len(lists) == 16 and all(q.get("art") and q["ele"] and q["area"] for l in lists for q in l["peaks"]), "16 default lists, every summit with a picture, a height and an area")
-    ok(g.locator("#lists optgroup").count() == 3 and g.locator("#lists optgroup option").count() == 16, "list menu is in three groups")
+    ok(g.locator("#lists optgroup").count() == 4 and g.locator("#lists optgroup option").count() == 18 and g.locator("#lists option").all_inner_texts()[:2] == ["My mountains climbed", "My mountains to climb"], "list menu is in four groups, with the two automatic lists on top")
     def inside(g): return g.evaluate("()=>{const b=document.querySelector('#map').getBoundingClientRect();return [...document.querySelectorAll('.pin')].every(e=>{const r=e.getBoundingClientRect();return r.left>b.left-6&&r.right<b.right+6&&r.top>b.top-6&&r.bottom<b.bottom+6})}")
     bad = []
     for l in lists[1:]:
@@ -98,6 +98,50 @@ with sync_playwright() as p:
     g.click("#open-share"); link = g.input_value("#url"); g.click("#dlg .x"); h = page(); h.goto(link); h.wait_for_selector("#banner:not([hidden])")
     ok(h.locator(".row").count() == 6 and h.locator("#n-done").inner_text() == "1" and not h.evaluate("window.pwn"), "share link opens the same list for someone else"); ok(not h.evaluate("(JSON.parse(localStorage['summit-ledger.v1']||'{}').lists||[]).length"), "shared list is not saved until asked")
     h.click("[data-b=save]"); ok(h.evaluate("JSON.parse(localStorage['summit-ledger.v1']).lists.length") == 1, "shared list can be saved"); h.context.close()
+
+    # a list that spans countries
+    heads = lambda h: [[x.locator(".go").inner_text().replace("\n", " "), "range" in x.get_attribute("class")] for x in h.locator("#rows .area").all()]
+    want = [["Canada 2/3", False], ["Canadian Rockies 1/2", True], ["Coast Mountains 1/1", True], ["Poland 1/1", False], ["Tatra Mountains 1/1", True], ["Tanzania 0/1", False], ["Other 0/1", False]]
+    h = page(); h.click("#open-import"); h.fill("#txt", "name,status,lat,lon,elevation,country,range\nRysy,done,49.1795,20.0881,2499,Poland,Tatra Mountains\nHa Ling Peak,done,,,,,\nKilimanjaro,,,,,,\nWest Lion,done,49.45785,-123.18622,1654,Canada,Coast Mountains\nSomewhere,,10,10,900,,\nMount Temple,,,,,,")
+    h.click("[data-a=go]"); h.click("[data-a=add]"); h.wait_for_timeout(500); ok(heads(h) == want, f"grouped by country, then range {heads(h)}")
+    ok(h.locator("#sort option").first.inner_text() == "By country", "and the sort menu says so")
+    h.select_option("#sort", "ele"); ok(h.locator("#rows .area").count() == 0, "other sorts have no headers"); h.select_option("#sort", "area")
+    fold = lambda n: h.locator("#rows .area", has_text=n).first.locator(".fold"); count = lambda: h.locator(".row").count()
+    def zoomed(n, *ids):
+        h.locator("#rows .area", has_text=n).first.locator(".go").click(); h.wait_for_timeout(2500)
+        return h.evaluate("()=>{const b=document.querySelector('#map').getBoundingClientRect();return [...__map.marks].filter(([,m])=>{const r=m.el.getBoundingClientRect(),x=r.x+r.width/2,y=r.bottom;return x>b.left&&x<b.right&&y>b.top&&y<b.bottom}).map(([k])=>k).sort()}") == sorted(ids)
+    h.wait_for_function("window.__map && __map.map.loaded()", timeout=60000)
+    ok(zoomed("Canada", "ha-ling-peak", "mount-temple", "west-lion"), "a country name zooms the map to it"); ok(zoomed("Coast Mountains", "west-lion") and h.locator(".row").count() == 6, "a range name too, without folding anything")
+    h.click("#view-wall"); ok(zoomed("Poland", "rysy") and h.locator("#wall").is_hidden(), "from the gallery it goes to the map first")
+    fold("Coast Mountains").click(); ok(count() == 5 and heads(h) == want and fold("Coast Mountains").get_attribute("aria-expanded") == "false", "a range folds away")
+    fold("Canada").click(); ok(count() == 3 and h.locator("#rows .range").count() == 1 and h.evaluate("document.activeElement.ariaLabel") == "Summits in Canada", "a country folds away with its ranges, and keeps the focus")
+    h.reload(); h.wait_for_selector(".row"); ok(count() == 3, "folds survive a reload")
+    h.fill("#q", "west lion"); ok(count() == 1, "search finds a summit in a folded group"); h.fill("#q", ""); ok(count() == 3, "and the folds come back")
+    h.locator("#skyline path[data-id=west-lion]").dispatch_event("click"); ok(count() == 6 and h.locator(".row.on").count() == 1, "picking a folded summit opens its group"); h.keyboard.press("Escape")
+    h.click("#open-share"); link = h.input_value("#url"); h.click("#dlg .x"); h.goto(URL + "#x"); h.goto(link); h.wait_for_selector("#banner:not([hidden])"); ok(heads(h) == want, "a share link keeps the groups")
+    h.select_option("#lists", "seven-summits"); ok(heads(h)[0] == ["Asia 0/1", False] and not any(r for _, r in heads(h)), "default world lists keep their continents")
+    h.select_option("#lists", "featured"); ok(heads(h)[0] == ["Canmore North 0/6", False] and h.locator("#sort option").first.inner_text() == "By area", "one-country lists keep their areas"); h.context.close()
+
+    # all climbed and all to climb, gathered from a person's own lists
+    h = page(); names = lambda: sorted(h.locator(".row b").all_inner_texts()); go = lambda n: h.select_option("#lists", label=n); tick = lambda n: h.locator(".row", has_text=n).locator(".tick").click()
+    def add(name, text):
+        h.click("#open-import"); h.fill("#txt", "name,status,date,lat,lon\n" + text); h.click("[data-a=go]"); h.fill("#lname", name); h.click("[data-a=add]"); h.wait_for_timeout(300)
+    go("My mountains climbed"); ok(names() == [] and "Nothing climbed yet" in h.locator("#rows").inner_text(), "a new visitor finds it empty, with a hint")
+    add("One", "Ha Ling Peak,done,2026-07-18,,\nMy hill,,,51.05,-115.3\nBlack Mountain,,,49.394,-123.219"); add("Two", "Ha Ling Peak,done,2026-07-18,,\nMy hill,,,51.051,-115.3\nBlack Mountain,done,,35.1,-83.2\nMount Temple,,,,")
+    go("My mountains climbed"); ok(names() == ["Black Mountain", "Ha Ling Peak"], f"all climbed, each mountain once {names()}")
+    go("My mountains to climb"); ok(names() == ["Black Mountain", "Mount Temple", "My hill"], f"all to climb, and a namesake elsewhere stays apart {names()}")
+    ok(h.locator("#foot [data-f=delete]").count() == 0 and h.locator("#foot [data-f=csv]").count() == 1, "it cannot be renamed or deleted")
+    h.wait_for_function("window.__map && __map.map.loaded()", timeout=60000)
+    tick("My hill"); ok(names() == ["Black Mountain", "Mount Temple"] and h.locator(".pin").count() == 2, "a tick moves a summit off the to climb list and its map")
+    state = lambda: h.evaluate("JSON.parse(localStorage['summit-ledger.v1']).lists.map(l=>l.peaks.filter(p=>p.done).map(p=>p.name).sort())")
+    ok(state() == [["Ha Ling Peak", "My hill"], ["Black Mountain", "Ha Ling Peak", "My hill"]], "and ticks it on every list that has it")
+    h.click("#toast button"); ok(len(names()) == 3 and state()[0] == ["Ha Ling Peak"], "with an undo"); tick("My hill")
+    h.reload(); h.wait_for_selector(".row"); ok(h.locator("#cart-title").inner_text() == "My mountains to climb" and len(names()) == 2, "it opens again after a reload")
+    go("One"); tick("My hill"); go("Two"); ok(h.locator(".row", has_text="My hill").locator(".tick").get_attribute("aria-checked") == "false", "own summits stay in step between lists"); go("My mountains to climb"); ok("My hill" in names(), "and go back to the to climb list")
+    h.locator(".row", has_text="Mount Temple").locator("[data-open]").click(); h.fill("#card [data-note]", "bring rope"); h.locator("#card [data-note]").blur(); ok("bring rope" in h.evaluate("localStorage['summit-ledger.v1']") and h.locator("#card [data-del]").count() == 0, "notes are kept on the list behind it")
+    h.click("#card [data-done]"); ok(h.locator("#card").is_hidden(), "the card closes when its summit moves on"); go("My mountains climbed"); h.locator(".row", has_text="Mount Temple").locator("[data-open]").click(); ok(h.input_value("#card [data-note]") == "bring rope", "the note comes along")
+    h.fill("#card [data-date]", "2026-08-14"); ok(h.evaluate("JSON.parse(localStorage['summit-ledger.v1']).lists[1].peaks.find(p=>p.name=='Mount Temple').date") == "2026-08-14", "and so does a date")
+    go("Two"); h.click("#foot [data-f=delete]"); go("My mountains climbed"); ok(names() == ["Ha Ling Peak"], f"a deleted list takes its summits with it {names()}"); h.context.close()
 
     # owner: tracks, publish
     g = page("#edit"); g.click("#open-sync"); hl = peaks["ha-ling-peak"]; track = gpx([(hl["lat"] - .02, hl["lon"]), (hl["lat"] - .001, hl["lon"] - .0008), (hl["lat"] + .001, hl["lon"] + .0008)])

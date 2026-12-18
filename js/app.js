@@ -27,8 +27,40 @@ function presetList(id) {
   return { id: l.id, name: l.name, from: l.id, preset: true, peaks: l.peaks.map((p) => ({ ...p, done: p.id in done, date: done[p.id] || '', note: notes[p.id] ?? '', tip: p.note })) };
 }
 
+// Two lists nobody has to keep: everything climbed and everything left to climb on a person's own lists.
+// They are worked out from those lists each time, so they are never out of date. `src` holds the summits behind an entry.
+const AUTO = { 'all-climbed': 'My mountains climbed', 'all-todo': 'My mountains to climb' };
+/** the same mountain on two lists: the same id on default summits, else the same name in the same place */
+const sameHill = (p, q) => (p.art && q.art ? p.id === q.id : norm(p.name) === norm(q.name) && (p.lat == null || q.lat == null ? p.lat == q.lat : Math.hypot(p.lat - q.lat, (p.lon - q.lon) * Math.cos((p.lat * Math.PI) / 180)) < 0.009));   // about 1 km
+function autoList(id) {
+  const hills = [], at = new Map(), ids = new Set();
+  for (const p of store.data.lists.flatMap((l) => l.peaks)) {
+    const keys = [norm(p.name), ...(p.art ? [`id ${p.id}`] : [])];
+    let h = keys.flatMap((k) => at.get(k) ?? []).find((x) => x.some((q) => sameHill(p, q)));
+    if (h) h.push(p); else hills.push(h = [p]);
+    for (const k of keys) { if (!at.has(k)) at.set(k, []); if (!at.get(k).includes(h)) at.get(k).push(h); }
+    if (p.art) ids.add(p.id);
+  }
+  const peaks = hills.map((src) => {
+    const best = src.find((q) => q.art) ?? src[0], noteOf = src.find((q) => q.note) ?? src[0]; let key = best.id;
+    if (!best.art) { for (let n = 2; ids.has(key); n++) key = `${best.id}-${n}`; ids.add(key); }
+    return { ...best, id: key, done: src.some((q) => q.done), date: src.find((q) => q.done && q.date)?.date ?? '', note: noteOf.note ?? '', noteOf, src };
+  });
+  return { id, name: AUTO[id], auto: true, peaks: peaks.filter((p) => p.done === (id === 'all-climbed')) };
+}
+/** brings an open automatic list up to date. Answers whether summits came or went. */
+function regather() {
+  if (!cur.auto) return false;
+  const ids = () => cur.peaks.map((p) => p.id).join(), was = ids(); cur = autoList(cur.id);
+  if (sel && !peak(sel)) { sel = null; map?.select(null); }
+  return ids() !== was;
+}
+const listOf = (id) => (AUTO[id] ? autoList(id) : store.data.lists.find((l) => l.id === id) ?? presetList(id));
+/** a list this person made, so one that can be added to, renamed and deleted */
+const isOwn = () => !cur.preset && !cur.auto && cur.id !== 'shared';
+
 function openList(id, { fit = true } = {}) {
-  cur = store.data.lists.find((l) => l.id === id) ?? presetList(id); sel = cameFrom = null; $('card').hidden = true;
+  cur = listOf(id); sel = cameFrom = null; $('card').hidden = true;
   store.data.active = cur.id; store.save(); if (/^#(s|list)=/.test(location.hash)) history.replaceState(null, '', location.pathname);
   renderAll(fit); $('ledger').scrollTop = $('rows').scrollTop = $('wall').scrollTop = 0;
 }
@@ -57,11 +89,15 @@ function canEdit(then) {
   });
 }
 
-// The same mountain has the same id on every default list, so a climb counts on all the lists a person owns.
-const mirror = (p) => { if (p.art && !cur.preset) for (const l of store.data.lists) for (const q of l === cur ? [] : l.peaks) if (q.art && q.id === p.id) { q.date = p.date || (p.done ? q.date : ''); q.done = p.done; } };
+// A climb counts on all the lists a person owns.
+const mirror = (p) => {
+  if (p.src) for (const q of p.src) { q.done = p.done; q.date = p.date; }
+  else if (!cur.preset) for (const l of store.data.lists) for (const q of l === cur ? [] : l.peaks) if (sameHill(p, q)) { q.date = p.date || (p.done ? q.date : ''); q.done = p.done; }
+};
 const blankCopy = ({ note, ...p }) => { const t = store.data.lists.flatMap((l) => l.peaks).find((q) => q.art && q.id === p.id && q.done); return { ...p, tip: note, done: !!t, date: t?.date || '', note: '' }; };
 /** the default list an own list was copied from. Copies made before there were several lists did not write it down. */
 const source = (l) => {
+  if (l.auto) return undefined;
   if (l.from) return preset(l.from);
   const have = new Set(l.peaks.map((p) => p.id)), n = featured.peaks.filter((p) => have.has(p.id)).length;
   return l.copied || (n >= 50 && n > l.peaks.length * 0.8) ? featured : undefined;
@@ -76,8 +112,10 @@ function newSummits(l) {
 // `then` runs after the open list may have been swapped for a copy, so always look peaks up by id
 const peak = (id) => cur.peaks.find((p) => p.id === id);
 const setDone = (id, done) => canEdit(() => {
-  const p = peak(id); if (!p) return; p.done = done; if (!done) p.date = '';
-  mirror(p); persist(); refresh(); if (done) toast(`${p.name} climbed. ${cur.peaks.filter((x) => x.done).length} of ${cur.peaks.length}.`);
+  const p = peak(id); if (!p) return; const was = p.src?.map((q) => [q, q.done, q.date]); p.done = done; if (!done) p.date = '';
+  mirror(p); persist(); refresh();
+  if (was) toast(`${p.name} moved to "${AUTO[done ? 'all-climbed' : 'all-todo']}".`, 'Undo', () => { for (const [q, d, t] of was) { q.done = d; q.date = t; } persist(); refresh(); });
+  else if (done) toast(`${p.name} climbed. ${cur.peaks.filter((x) => x.done).length} of ${cur.peaks.length}.`);
 });
 
 // ---- pictures ------------------------------------------------------------------
@@ -94,19 +132,56 @@ const facts = (p) => [p.ele && `${p.ele.toLocaleString('en-CA')} m`, p.km && `${
 
 function shown() {
   const q = norm($('q').value), f = $('show').value, s = $('sort').value;
-  const out = cur.peaks.filter((p) => (f === 'all' || (f === 'done') === !!p.done) && (!q || [p.name, p.area, ...(p.aliases ?? [])].some((t) => norm(t ?? '').includes(q))));
+  const out = cur.peaks.filter((p) => (f === 'all' || (f === 'done') === !!p.done) && (!q || [p.name, p.area, ...Object.values(place(p)), ...(p.aliases ?? [])].some((t) => norm(t ?? '').includes(q))));
+  if (s === 'area' && worldwide()) return byPlace(out);
+  if (s === 'area') { const order = [...new Set(cur.peaks.map((p) => p.area))]; return out.sort((a, b) => order.indexOf(a.area) - order.indexOf(b.area)); }   // one header per area, whatever order summits were added in
   const by = { ele: (a, b) => (b.ele ?? 0) - (a.ele ?? 0), km: (a, b) => (a.km ?? 1e9) - (b.km ?? 1e9), name: (a, b) => a.name.localeCompare(b.name), date: (a, b) => (b.date || '').localeCompare(a.date || '') }[s];
   return by ? out.sort(by) : out;
 }
 
+// A list that spans several countries is grouped by country, then mountain range. Any other list is grouped by area.
+/** where a summit is. Lists saved or shared before this was stored get it from the default lists. */
+const known = new Map();   // id -> summit on a default list, filled at the start
+const place = (p) => { const k = p.art ? known.get(p.id) : null; return { country: p.country || k?.country || '', range: p.range || (p.country && p.country !== k?.country ? '' : k?.range) || '' }; };
+const countries = (peaks) => new Set(peaks.map((p) => place(p).country).filter(Boolean)).size;
+/** default lists that span countries, and copies of them, keep their own areas: one header per summit helps nobody */
+function worldwide() {
+  const from = cur.preset ? preset(cur.id) : cur.id === 'shared' ? null : source(cur);
+  return !(from && countries(from.peaks) > 1) && countries(cur.peaks) > 1;
+}
+/** most summits first, unknown places last */
+function byPlace(list) {
+  const n = {}, at = new Map(cur.peaks.map((p) => [p, place(p)])), key = (w) => `${w.country}|${w.range}`;
+  for (const w of at.values()) { n[w.country] = (n[w.country] ?? 0) + 1; n[key(w)] = (n[key(w)] ?? 0) + 1; }
+  return list.sort((a, b) => { const x = at.get(a), y = at.get(b);
+    return !x.country - !y.country || n[y.country] - n[x.country] || x.country.localeCompare(y.country) || !x.range - !y.range || n[key(y)] - n[key(x)] || x.range.localeCompare(y.range); });
+}
+
+// The +/- on a header folds its summits away, the name zooms the map to them. Folds are remembered per list in this browser.
+/** the folds a summit sits in, outermost first */
+const foldsOf = (p, world = worldwide()) => { const w = place(p); return (world ? [w.country, `${w.country}|${w.range}`] : [p.area ?? '']).map((k) => `${cur.id}/${k}`); };
+const setFolds = (f) => { store.data.folds = [...f]; store.save(); };
+
 function renderRows() {
-  const list = shown(), grouped = $('sort').value === 'area' && cur.peaks.some((p) => p.area); let html = '', area = null;
+  const list = shown(), world = worldwide(), sorted = $('sort').value === 'area', grouped = sorted && !world && cur.peaks.some((p) => p.area); let html = '', area = null, was = {};
+  const folds = new Set(store.data.folds), finding = !!norm($('q').value);   // a search looks inside folded groups too
+  const head = (key, name, all, cls = '') => `<div class="area${cls}"><button type="button" class="fold" data-fold="${esc(key)}" aria-expanded="${!folds.has(key)}" aria-label="Summits in ${esc(name || 'Other')}"${finding ? ' hidden' : ''}></button>
+    <button type="button" class="go" data-zoom="${esc(key)}" title="Zoom to ${esc(name || 'Other')}"><span>${esc(name || 'Other')}</span><span>${all.filter((x) => x.done).length}/${all.length}</span></button></div>`;
+  $('sort').options[0].textContent = world ? 'By country' : 'By area';
   for (const p of list) {
-    if (grouped && p.area !== area) { area = p.area; const all = cur.peaks.filter((x) => x.area === area); html += `<div class="area"><span>${esc(area ?? 'Other')}</span><span>${all.filter((x) => x.done).length}/${all.length}</span></div>`; }
+    const [outer, inner] = foldsOf(p, world);
+    if (grouped && p.area !== area) { area = p.area; html += head(outer, area, cur.peaks.filter((x) => x.area === area)); }
+    if (sorted && world) {
+      const w = place(p), all = w.country !== was.country || w.range !== was.range ? cur.peaks.filter((x) => place(x).country === w.country) : [];
+      if (w.country !== was.country) html += head(outer, w.country, all);
+      if (all.length && all.some((x) => place(x).range) && (finding || !folds.has(outer))) html += head(inner, w.range, all.filter((x) => place(x).range === w.range), ' range');
+      was = w;
+    }
+    if (!finding && (grouped || (sorted && world)) && (folds.has(outer) || folds.has(inner))) continue;
     html += `<div class="row${p.id === sel ? ' on' : ''}" data-id="${esc(p.id)}"><button type="button" class="open" data-open>${artTag(p)}<span><b>${esc(p.name)}</b><small>${esc(facts(p))}</small></span></button>
       <button type="button" class="tick" role="checkbox" aria-checked="${!!p.done}" aria-label="${esc(p.name)} climbed">${CHECK}</button></div>`;
   }
-  if (!list.length) html = cur.peaks.length ? `<div class="empty"><p>No summits match.</p><button type="button" data-clear>Clear search and filters</button></div>` : `<div class="empty"><p>This list is empty.</p><button type="button" class="hot" data-add>Add summits</button></div>`;
+  if (!list.length) html = cur.peaks.length ? `<div class="empty"><p>No summits match.</p><button type="button" data-clear>Clear search and filters</button></div>` : `<div class="empty"><p>${!cur.auto ? 'This list is empty.' : cur.id === 'all-climbed' ? 'Nothing climbed yet. Tick off a summit on any of your lists and it shows up here.' : store.data.lists.length ? 'Nothing left to climb on your lists.' : 'Nothing here yet. Summits you have not climbed on any of your lists show up here.'}</p><button type="button" class="hot" data-add>Add summits</button></div>`;
   const top = $('rows').scrollTop; $('rows').innerHTML = html; $('rows').scrollTop = top; paintIn($('rows'));
 }
 
@@ -136,13 +211,13 @@ function renderCard() {
   const safe = /^https?:\/\//i.test(p.url ?? '') ? p.url : '';
   el.hidden = false;
   el.innerHTML = `${artTag(p)}${p.done ? '<span class="stamp">Climbed</span>' : ''}<button type="button" class="x" data-x aria-label="Close">X</button><div class="card-in"><h2>${esc(p.name)}</h2>
-    <dl class="facts">${[['Height', p.ele && `${p.ele.toLocaleString('en-CA')} m`], ['Route', p.km && `${p.km} km`], ['Gain', p.gain && `${p.gain.toLocaleString('en-CA')} m`], ['Area', p.area]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    <dl class="facts">${[['Height', p.ele && `${p.ele.toLocaleString('en-CA')} m`], ['Route', p.km && `${p.km} km`], ['Gain', p.gain && `${p.gain.toLocaleString('en-CA')} m`], ['Area', p.area || Object.values(place(p)).reverse().filter(Boolean).join(', ')]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     ${p.tip ? `<p class="warn">${esc(p.tip)}</p>` : ''}
     <div class="row2"><button type="button" class="${p.done ? '' : 'hot'}" data-done>${p.done ? 'Mark as not climbed' : 'Mark as climbed'}</button>${safe ? `<a class="btn" href="${esc(safe)}" target="_blank" rel="noopener">${/alltrails\.com/.test(safe) ? 'AllTrails route' : 'More info'}</a>` : ''}</div>
     ${p.lat == null ? '<button type="button" data-place>Place it on the map</button>' : ''}
     ${p.done ? `<label>Date climbed<input type="date" data-date value="${esc(p.date)}"></label>` : ''}
     ${cur.id !== 'shared' && (!cur.preset || (cur.id === 'featured' && editing)) ? `<label>Notes (only in this browser)<textarea data-note>${esc(p.note)}</textarea></label>` : ''}
-    ${!cur.preset && cur.id !== 'shared' ? '<button type="button" data-del>Remove from this list</button>' : ''}</div>`;
+    ${isOwn() ? '<button type="button" data-del>Remove from this list</button>' : ''}</div>`;
   paintIn(el);
 }
 
@@ -158,7 +233,7 @@ function renderBanner() {
 
 function renderLists() {
   const opt = (l) => `<option value="${esc(l.id)}">${esc(l.name)}</option>`, group = (name, ls) => `<optgroup label="${esc(name)}">${ls.map(opt).join('')}</optgroup>`;
-  $('lists').innerHTML = (cur.id === 'shared' ? `<option value="shared">${esc(cur.name)} (shared)</option>` : '') + (store.data.lists.length ? group('Your lists', store.data.lists) : '')
+  $('lists').innerHTML = (cur.id === 'shared' ? `<option value="shared">${esc(cur.name)} (shared)</option>` : '') + group('Your lists', [...Object.entries(AUTO).map(([id, name]) => ({ id, name })), ...store.data.lists])
     + [...new Set(lists.map((l) => l.group))].map((g) => group(g, lists.filter((l) => l.group === g))).join('') + '<option value="+">Add a new list...</option>';
   $('lists').value = cur.id;
   const l = cur.preset && preset(cur.id), link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
@@ -166,16 +241,17 @@ function renderLists() {
   const routes = l && l.peaks.filter((p) => /alltrails\.com/.test(p.url ?? '')).length;
   $('foot').innerHTML = l
     ? `${esc(l.about)} ${routes ? `${routes} of ${l.peaks.length} have a public AllTrails page, found by web search on ${niceDate(l.checked)}.` : 'No AllTrails pages were found for these, so the links go to Wikipedia.'} ${l.peaks.some((p) => p.km) ? 'Lengths are approximate.' : ''} ${l.check ? `Check ${link(...l.check)} before you go.` : ''} ${credit}`
-    : `Saved only in this browser. <a href="#" data-f="csv">Download as CSV</a>${cur.id !== 'shared' ? ' · <a href="#" data-f="rename">Rename</a> · <a href="#" data-f="delete">Delete list</a>' : ''}<br>${credit}`;
+    : `${cur.auto ? `Every summit you have ${cur.id === 'all-climbed' ? 'climbed' : 'not climbed yet'} on your own lists, kept up to date for you.` : 'Saved only in this browser.'} <a href="#" data-f="csv">Download as CSV</a>${isOwn() ? ' · <a href="#" data-f="rename">Rename</a> · <a href="#" data-f="delete">Delete list</a>' : ''}<br>${credit}`;
 }
 
-function refresh() { renderTally(); renderRows(); renderWall(); renderCard(); renderBanner(); map?.refresh(cur.peaks); }
-function renderAll(fit) { map?.setPeaks(cur.peaks, { fit }); renderLists(); refresh(); document.title = `${cur.name} | Summit Ledger`; }
+function refresh() { if (regather()) map?.setPeaks(cur.peaks, { fit: false }); renderTally(); renderRows(); renderWall(); renderCard(); renderBanner(); map?.refresh(cur.peaks); }
+function renderAll(fit) { regather(); map?.setPeaks(cur.peaks, { fit }); renderLists(); refresh(); document.title = `${cur.name} | Summit Ledger`; }
 
 function select(id, fly = true) {
   // on a phone the map covers the list: closing the card goes back to where you tapped the summit
   const back = !id && phone.matches && view === 'map' ? cameFrom : null; if (id && view !== 'map') { const was = view; setView('map'); cameFrom = was; }
   sel = id; let on;
+  if (id) { const folds = new Set(store.data.folds), n = folds.size; foldsOf(peak(id)).forEach((k) => folds.delete(k)); if (folds.size < n) { setFolds(folds); renderRows(); } }   // picked on the map: open its group
   document.querySelectorAll('.row').forEach((r) => { r.classList.toggle('on', r.dataset.id === id); if (r.dataset.id === id) on = r; });
   if (on && !phone.matches) on.scrollIntoView({ block: 'nearest' });
   renderCard(); map?.select(id, fly && !!id); if (back) setView(back);
@@ -206,7 +282,7 @@ function dropzone(el, then) {
 
 // ---- adding a list --------------------------------------------------------------------
 function importDialog(prefill = '') {
-  const own = cur.id !== 'shared' && !cur.preset;
+  const own = isOwn();
   dialog(`<h2>Add a list</h2>
     <div class="box" id="drop"><p>Drop a CSV, TXT or JSON file here, or choose one. In Excel or Google Sheets, save as CSV first.</p><div class="acts"><button type="button" data-a="file">Choose a file</button><button type="button" data-a="sample">Get a sample CSV</button></div></div>
     <label class="field">Or type or paste one summit per line<textarea id="txt" spellcheck="false" placeholder="Mount Temple, done, 2026-08-14&#10;Mount Assiniboine, to climb&#10;[x] Ha Ling Peak">${esc(prefill)}</textarea></label>
@@ -214,7 +290,7 @@ function importDialog(prefill = '') {
     <label class="field">Add them to<select id="into"><option value="new">a new list</option>${own ? `<option value="cur">${esc(cur.name)}</option>` : ''}</select></label>
     <div class="acts"><button type="button" class="hot" data-a="go">Find these summits</button></div>`, {
     file: () => askFiles('.csv,.txt,.tsv,.json,.md,text/plain,text/csv,application/json', false, readIn),
-    sample: () => download('summits-sample.csv', 'name,status,date,latitude,longitude,elevation\nHa Ling Peak,done,2026-07-18,,,\nMount Temple,to climb,,,,\nMy local hill,to climb,,51.05,-115.30,1650\n', 'text/csv'),
+    sample: () => download('summits-sample.csv', 'name,status,date,latitude,longitude,elevation,country,range\nHa Ling Peak,done,2026-07-18,,,,,\nMount Temple,to climb,,,,,,\nMy local hill,to climb,,51.05,-115.30,1650,Canada,Canadian Rockies\n', 'text/csv'),
     go: async () => {
       let rows; try { rows = parseList($('txt').value); } catch { return toast('That JSON could not be read. Check it, or use CSV.'); }
       if (!rows.length) return toast('Type or upload at least one summit first.');
@@ -232,10 +308,10 @@ async function readIn([f]) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function lookup(name) {
-  const u = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=10&extratags=1&q=${encodeURIComponent(name)}`;
+  const u = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=10&extratags=1&addressdetails=1&accept-language=en&q=${encodeURIComponent(name)}`;
   const hits = (await (await fetch(u)).json()).filter((h) => h.category === 'natural' && ['peak', 'volcano', 'ridge', 'hill', 'mountain_range', 'arete', 'rock'].includes(h.type));
   const h = hits.find((x) => x.type === 'peak' || x.type === 'volcano') ?? hits[0]; if (!h) return null;
-  return { name: h.name || name, lat: +(+h.lat).toFixed(5), lon: +(+h.lon).toFixed(5), ele: Math.round(parseFloat(h.extratags?.ele)) || null, where: h.display_name.split(', ').slice(1).filter((s) => !/^[A-Z0-9 -]*\d[A-Z0-9 -]*$/.test(s)).slice(-3).join(', ') };
+  return { name: h.name || name, lat: +(+h.lat).toFixed(5), lon: +(+h.lon).toFixed(5), ele: Math.round(parseFloat(h.extratags?.ele)) || null, country: h.address?.country ?? '', where: h.display_name.split(', ').slice(1).filter((s) => !/^[A-Z0-9 -]*\d[A-Z0-9 -]*$/.test(s)).slice(-3).join(', ') };
 }
 
 /** default lists first, then the bundled Rockies peaks, then OpenStreetMap search at one request a second */
@@ -249,7 +325,7 @@ async function locate(rows, btn) {
     const m = inLists.find((x) => x.find(r.name)), f = m?.find(r.name), g = f ? null : inGaz(r.name); let hit = null;
     if (r.lat != null) hit = { lat: r.lat, lon: r.lon, ele: r.ele, where: 'from your file' };
     else if (f) { const { note, ...rest } = f; hit = { ...rest, tip: note, where: [...new Set([f.area, m.l.region])].join(', ') }; }
-    else if (g) hit = { ...g, where: 'Canadian Rockies' };
+    else if (g) hit = { ...g, country: 'Canada', range: 'Canadian Rockies', where: 'Canadian Rockies' };
     else if (asked < 150) { if (asked++) await sleep(1100); try { hit = await lookup(r.name); } catch { /* offline or busy: leave unplaced */ } }
     if (!$('dlg').open) throw new Error('cancelled');
     out.push({ ...r, hit });
@@ -268,9 +344,10 @@ function reviewImport(found, assume, into) {
       const keep = [...$('dlg').querySelectorAll('[data-i]:checked')].map((c) => found[+c.dataset.i]), target = into === 'new' ? [] : cur.peaks, ids = new Set(target.map((p) => p.id)), known = matcher(target);
       for (const f of keep) {
         const { where, ...h } = f.hit ?? { lat: null, lon: null }, done = f.status ?? assume, old = known(f.name);
-        if (old) { if (done) { old.done = true; old.date = f.date || old.date; } continue; }
+        const spot = f.country || f.range ? { country: f.country ?? '', range: f.range ?? '' } : {};
+        if (old) { Object.assign(old, spot); if (done) { old.done = true; old.date = f.date || old.date; } continue; }
         const nm = h.art ? h.name : f.name; let id = h.art ? h.id : slug(nm); const base = id; for (let n = 2; ids.has(id); n++) id = `${base}-${n}`; ids.add(id);
-        target.push({ ...h, art: !!h.art && id === h.id, id, name: nm, ele: f.ele ?? h.ele ?? null, url: f.url || h.url || '', done: !!done, date: done ? f.date : '', note: f.note });
+        target.push({ ...h, ...spot, art: !!h.art && id === h.id, id, name: nm, ele: f.ele ?? h.ele ?? null, url: f.url || h.url || '', done: !!done, date: done ? f.date : '', note: f.note });
       }
       const label = $('lname')?.value; closeDialog();
       if (into === 'new') newList(label, target); else { persist(); renderAll(true); }
@@ -344,7 +421,7 @@ async function shareDialog() {
     copy: async () => { try { await navigator.clipboard.writeText(url); toast('Link copied.'); } catch { $('url').select(); toast('Press Ctrl+C to copy.'); } }, csv: saveCsv,
   }, () => $('url').select());
 }
-const saveCsv = () => download(`${slug(cur.name)}.csv`, toCsv(cur.peaks), 'text/csv');
+const saveCsv = () => download(`${slug(cur.name)}.csv`, toCsv(cur.peaks.map((p) => ({ ...p, ...place(p) }))), 'text/csv');
 
 function publish() {
   const now = doneMap(cur.peaks), lines = Object.entries(now).map(([id, d]) => (d ? `${id} ${d}` : id));
@@ -369,6 +446,17 @@ function wire() {
   $('rows').onclick = (e) => {
     if (e.target.closest('[data-clear]')) { $('q').value = ''; $('show').value = 'all'; renderRows(); return renderWall(); }
     if (e.target.closest('[data-add]')) return importDialog();
+    const key = e.target.closest('[data-fold]')?.dataset.fold;
+    if (key) {
+      const folds = new Set(store.data.folds); if (!folds.delete(key)) folds.add(key); setFolds(folds); renderRows();
+      const h = [...$('rows').querySelectorAll('[data-fold]')].find((x) => x.dataset.fold === key); h.focus({ preventScroll: true }); return h.parentNode.scrollIntoView({ block: 'nearest' });
+    }
+    const zoom = e.target.closest('[data-zoom]')?.dataset.zoom;
+    if (zoom) {
+      const world = worldwide(), there = cur.peaks.filter((p) => p.lat != null && foldsOf(p, world).includes(zoom));
+      if (!there.length) return toast('None of these summits are on the map yet.');
+      if (sel) select(null); if (view !== 'map') setView('map'); return map?.fit(there, 1300);
+    }
     const id = e.target.closest('.row')?.dataset.id; if (!id) return;
     if (e.target.closest('.tick')) setDone(id, !peak(id).done); else if (e.target.closest('[data-open]')) select(id);
   };
@@ -378,12 +466,12 @@ function wire() {
     const p = peak(sel); if (!p) return;
     if (e.target.closest('[data-x]')) select(null); else if (e.target.closest('[data-done]')) setDone(p.id, !p.done);
     else if (e.target.closest('[data-del]')) { const i = cur.peaks.indexOf(p); cur.peaks.splice(i, 1); (cur.skip ??= []).push(p.id); persist(); sel = null; renderAll(false); toast(`${p.name} removed.`, 'Undo', () => { cur.peaks.splice(i, 0, p); persist(); renderAll(false); }); }
-    else if (e.target.closest('[data-place]')) canEdit(async () => { if (!map) return; $('card').hidden = true; toast(`Click the map where ${p.name} is.`); Object.assign(p, await map.pick()); persist(); renderAll(false); select(p.id, false); });
+    else if (e.target.closest('[data-place]')) canEdit(async () => { if (!map) return; $('card').hidden = true; toast(`Click the map where ${p.name} is.`); const at = await map.pick(); for (const q of p.src ?? [p]) Object.assign(q, at); persist(); renderAll(false); select(p.id, false); });
   };
   $('card').onchange = (e) => {
     const p = peak(sel); if (!p) return;
     if (e.target.matches('[data-date]')) { const v = cleanDate(e.target.value); canEdit(() => { const q = peak(p.id); if (!q) return; q.done = true; q.date = v; mirror(q); persist(); refresh(); }); }
-    if (e.target.matches('[data-note]')) { p.note = e.target.value.slice(0, 500); persist(); }
+    if (e.target.matches('[data-note]')) { p.note = e.target.value.slice(0, 500); if (p.noteOf) p.noteOf.note = p.note; persist(); }
   };
   $('banner').onclick = (e) => {
     const b = e.target.closest('[data-b]')?.dataset.b;
@@ -408,13 +496,14 @@ async function openShared() {
     const { name, peaks } = await unpackList(location.hash.slice(3)), at = new Map(lists.flatMap((l) => l.peaks).map((p) => [`${p.lat},${p.lon}`, p])), ids = new Set();
     const rows = parseList(JSON.stringify(peaks.map((p) => ({ ...p, status: p.status ? 'done' : 'to climb' }))));   // same checks as an upload
     cur = { id: 'shared', name: name.slice(0, 60), peaks: rows.map((r) => { const f = at.get(`${r.lat},${r.lon}`); let id = f?.id ?? slug(r.name); while (ids.has(id)) id += '-b'; ids.add(id); const { note, ...base } = f ?? {}; return { ...base, ...r, art: !!f && id === f.id, tip: note, note: '', id, done: !!r.status }; }) };
+    store.data.folds = store.data.folds?.filter((k) => !k.startsWith('shared/'));
     sel = null; $('card').hidden = true; renderAll(true); return true;
   } catch { toast('That share link is damaged. Ask for a new one.'); return false; }
 }
 
 async function start() {
   store.load();
-  try { [cfg, lists, published, gazetteer] = await Promise.all(['config.json', 'data/lists.json', 'data/progress.json', 'data/gazetteer.json'].map(getJson)); featured = lists[0]; featured.id = 'featured'; }
+  try { [cfg, lists, published, gazetteer] = await Promise.all(['config.json', 'data/lists.json', 'data/progress.json', 'data/gazetteer.json'].map(getJson)); featured = lists[0]; featured.id = 'featured'; for (const l of lists) for (const p of l.peaks) { p.country ??= l.country; p.range ??= l.range ?? (l.country && p.area); if (!known.get(p.id)?.country) known.set(p.id, p); } }
   catch (e) { console.error(e); $('rows').innerHTML = '<div class="empty"><p>The summit list could not be loaded. Check your connection and reload.</p></div>'; return; }
   // earlier versions let a browser edit the default list in place: move that work to a list of its own
   if (store.data.owner !== undefined) {
@@ -428,7 +517,7 @@ async function start() {
   const mine = store.data.progress.featured;   // forget local edits once the public page has caught up
   if (mine && (same(mine.done, published.done) || (mine.sent === JSON.stringify(mine.done) && published.updated !== mine.base))) { delete store.data.progress.featured; store.save(); }
   wire(); setView('map');
-  cur = editing ? presetList('featured') : store.data.lists.find((l) => l.id === store.data.active) ?? presetList(store.data.active);
+  cur = editing ? presetList('featured') : listOf(store.data.active);
   if (!(await openShared())) renderAll(false);
   try {
     const { PeakMap } = await import('./map.js'); const fail = () => { $('map-fail').hidden = false; };

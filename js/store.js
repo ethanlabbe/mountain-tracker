@@ -35,10 +35,10 @@ const unb64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/'
 const pipe = async (u8, stream) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(stream)).arrayBuffer());
 
 export async function packList(name, peaks) {
-  const rows = peaks.map((p) => [p.name, p.lat, p.lon, p.ele ?? 0, p.done ? 1 : 0, p.date || 0, p.url || 0]);
+  const rows = peaks.map((p) => [p.name, p.lat, p.lon, p.ele ?? 0, p.done ? 1 : 0, p.date || 0, p.url || 0, ...(p.country || p.range ? [p.country || 0, p.range || 0] : [])]);
   return b64(await pipe(new TextEncoder().encode(JSON.stringify([name, rows])), new CompressionStream('deflate-raw')));
 }
 export async function unpackList(s) {
   const [name, rows] = JSON.parse(new TextDecoder().decode(await pipe(unb64(s), new DecompressionStream('deflate-raw'))));
-  return { name: String(name), peaks: rows.map(([n, lat, lon, ele, done, date, url]) => ({ name: n, lat, lon, ele: ele || null, status: !!done, date: date || '', url: url || '' })) };
+  return { name: String(name), peaks: rows.map(([n, lat, lon, ele, done, date, url, country, range]) => ({ name: n, lat, lon, ele: ele || null, status: !!done, date: date || '', url: url || '', country: country || '', range: range || '' })) };
 }

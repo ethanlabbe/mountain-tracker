@@ -52,6 +52,7 @@ const HEAD = {
   date: /^(date|date climbed|climbed on|completed on|date completed|when)$/,
   lat: /^(lat|latitude)$/, lon: /^(lon|lng|long|longitude)$/,
   ele: /^(ele|elevation|elevation m|height|altitude)$/, url: /^(url|link|alltrails|alltrails url)$/, note: /^(note|notes|comment|comments)$/,
+  country: /^country$/, range: /^(range|mountain range)$/,
 };
 
 const num = (v) => { const n = parseFloat(String(v ?? '').replace(/,(?=\d{3})/g, '')); return Number.isFinite(n) ? n : null; };
@@ -65,6 +66,7 @@ function entry(o) {
   return {
     name: String(o.name ?? '').trim().slice(0, 120), status: given ? (isDone(o.status) || !!asDate) : date ? true : null,
     date: date || asDate, lat: placed ? lat : null, lon: placed ? lon : null, ele: num(o.ele), url: safeUrl(o.url), note: String(o.note ?? '').slice(0, 500),
+    ...Object.fromEntries(['country', 'range'].map((k) => [k, String(o[k] ?? '').trim().slice(0, 60)]).filter(([, v]) => v)),
   };
 }
 
@@ -81,7 +83,7 @@ function textLine(raw) {
   return entry({ name: s.replace(/[,;:\s–—-]+$/, ''), status, date });
 }
 
-/** Text of an uploaded or pasted list -> [{name, status: true|false|null, date, lat, lon, ele, url, note}] */
+/** Text of an uploaded or pasted list -> [{name, status: true|false|null, date, lat, lon, ele, url, note, country?, range?}] */
 export function parseList(text) {
   text = text.replace(/^\uFEFF/, '').trim();
   if (!text) return [];
@@ -104,8 +106,8 @@ export function parseList(text) {
 
 export function toCsv(peaks) {
   const q = (v) => { let s = String(v ?? ''); if (/^[=+@]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-  return ['name,status,date,latitude,longitude,elevation,url,note',
-    ...peaks.map((p) => [p.name, p.done ? 'done' : 'to climb', p.date, p.lat, p.lon, p.ele, p.url, p.note].map(q).join(','))].join('\n') + '\n';
+  return ['name,status,date,latitude,longitude,elevation,country,range,url,note',
+    ...peaks.map((p) => [p.name, p.done ? 'done' : 'to climb', p.date, p.lat, p.lon, p.ele, p.country, p.range, p.url, p.note].map(q).join(','))].join('\n') + '\n';
 }
 
 /** Finds the peak an uploaded name refers to. candidates: [{name, aliases?}] */
