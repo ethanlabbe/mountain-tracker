@@ -1,5 +1,5 @@
 import { store, kv, packList, unpackList } from './store.js';
-import { parseList, parseTrack, summitsOn, matcher, toCsv, slug, cleanDate, norm } from './parse.js';
+import { decode, parseList, parseTrack, summitsOn, matcher, toCsv, slug, cleanDate, norm } from './parse.js';
 import { portrait } from './terrain.js';
 
 const $ = (id) => document.getElementById(id);
@@ -233,15 +233,15 @@ function renderBanner() {
 
 function renderLists() {
   const opt = (l) => `<option value="${esc(l.id)}">${esc(l.name)}</option>`, group = (name, ls) => `<optgroup label="${esc(name)}">${ls.map(opt).join('')}</optgroup>`;
-  $('lists').innerHTML = (cur.id === 'shared' ? `<option value="shared">${esc(cur.name)} (shared)</option>` : '') + group('Your lists', [...Object.entries(AUTO).map(([id, name]) => ({ id, name })), ...store.data.lists])
-    + [...new Set(lists.map((l) => l.group))].map((g) => group(g, lists.filter((l) => l.group === g))).join('') + '<option value="+">Add a new list...</option>';
+  $('lists').innerHTML = (cur.id === 'shared' ? `<option value="shared">${esc(cur.name)} (shared)</option>` : '') + group('Your lists', [...Object.entries(AUTO).map(([id, name]) => ({ id, name })), ...store.data.lists, { id: '+', name: 'Add a new list...' }, ...(store.data.lists.length ? [{ id: '-', name: 'Remove lists...' }] : [])])
+    + [...new Set(lists.map((l) => l.group))].map((g) => group(g, lists.filter((l) => l.group === g))).join('');
   $('lists').value = cur.id;
   const l = cur.preset && preset(cur.id), link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
   const credit = `Peaks &copy; ${link('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors')}. Pictures drawn from ${link('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} and ${link('https://registry.opendata.aws/copernicus-dem/', 'Copernicus DEM')} &copy; DLR, Airbus.`;
   const routes = l && l.peaks.filter((p) => /alltrails\.com/.test(p.url ?? '')).length;
   $('foot').innerHTML = l
     ? `${esc(l.about)} ${routes ? `${routes} of ${l.peaks.length} have a public AllTrails page, found by web search on ${niceDate(l.checked)}.` : 'No AllTrails pages were found for these, so the links go to Wikipedia.'} ${l.peaks.some((p) => p.km) ? 'Lengths are approximate.' : ''} ${l.check ? `Check ${link(...l.check)} before you go.` : ''} ${credit}`
-    : `${cur.auto ? `Every summit you have ${cur.id === 'all-climbed' ? 'climbed' : 'not climbed yet'} on your own lists, kept up to date for you.` : 'Saved only in this browser.'} <a href="#" data-f="csv">Download as CSV</a>${isOwn() ? ' · <a href="#" data-f="rename">Rename</a> · <a href="#" data-f="delete">Delete list</a>' : ''}<br>${credit}`;
+    : `${cur.auto ? `Every summit you have ${cur.id === 'all-climbed' ? 'climbed' : 'not climbed yet'} on your own lists, kept up to date for you.` : 'Saved only in this browser.'} <a href="#" data-f="csv">Download as CSV</a>${isOwn() ? ' · <a href="#" data-f="rename">Rename</a> · <a href="#" data-f="delete">Remove list</a>' : ''}<br>${credit}`;
 }
 
 function refresh() { if (regather()) map?.setPeaks(cur.peaks, { fit: false }); renderTally(); renderRows(); renderWall(); renderCard(); renderBanner(); map?.refresh(cur.peaks); }
@@ -274,10 +274,27 @@ function dialog(html, acts = {}, ready) {
 const closeDialog = () => { if ($('dlg').open) $('dlg').close(); };
 let toastT; function toast(msg, act, fn) { const t = $('toast'); t.textContent = msg; if (act) { const b = document.createElement('button'); b.type = 'button'; b.textContent = act; b.onclick = () => { t.classList.remove('show'); fn(); }; t.append(b); } t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), act ? 12000 : 4200); }
 const askFiles = (accept, multiple, then) => { const f = $('file'); f.accept = accept; f.multiple = multiple; f.value = ''; f.onchange = () => f.files.length && then([...f.files]); f.click(); };
-function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([type === 'text/csv' ? '\ufeff' : '', text], { type }));   // the mark tells Excel it is UTF-8, or it garbles accents
+  a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 function dropzone(el, then) {
   el.ondragover = (e) => { e.preventDefault(); el.classList.add('over'); }; el.ondragleave = () => el.classList.remove('over');
   el.ondrop = (e) => { e.preventDefault(); el.classList.remove('over'); if (e.dataTransfer.files.length) then([...e.dataTransfer.files]); };
+}
+
+// ---- removing lists -------------------------------------------------------------------
+function removeLists(gone) {
+  const at = gone.map((l) => [store.data.lists.indexOf(l), l]).sort((a, b) => a[0] - b[0]), was = cur.id, what = gone.length === 1 ? `"${gone[0].name}"` : `${gone.length} lists`;
+  store.data.lists = store.data.lists.filter((l) => !gone.includes(l)); persist();
+  if (gone.includes(cur)) openList('featured'); else renderAll(false);
+  toast(`${what} removed.`, 'Undo', () => { for (const [i, l] of at) store.data.lists.splice(i, 0, l); persist(); if (gone.some((l) => l.id === was)) openList(was); else renderAll(false); });
+}
+function removeDialog() {
+  const mine = store.data.lists;
+  dialog(`<h2>Remove lists</h2><p>Tick the lists you want to remove from this browser. Climbs that are on no other list of yours go with them.</p>
+    <div class="found">${mine.map((l, i) => `<div><input type="checkbox" id="rm${i}" data-i="${i}"${l === cur ? ' checked' : ''}><label for="rm${i}">${esc(l.name)}</label><small>${l.peaks.filter((p) => p.done).length} of ${l.peaks.length} climbed</small></div>`).join('')}</div>
+    <div class="acts"><button type="button" class="hot" data-a="rm">Remove</button><button type="button" data-a="x">Cancel</button></div>`, {
+    rm: () => { const gone = [...$('dlg').querySelectorAll('[data-i]:checked')].map((c) => mine[+c.dataset.i]); if (!gone.length) return toast('Tick at least one list first.'); closeDialog(); removeLists(gone); },
+  });
 }
 
 // ---- adding a list --------------------------------------------------------------------
@@ -303,7 +320,9 @@ async function readIn([f]) {
   if (/\.(xlsx?|numbers)$/i.test(f.name)) return toast('That is a spreadsheet file. Save it as CSV and upload the CSV.');
   if (/\.(gpx|tcx|kml)$/i.test(f.name)) return readTracks([f]);
   if (f.size > 2e6) return toast('That file is over 2 MB, too big for a list of summits.');
-  $('txt').value = await f.text(); $('txt').dataset.name = f.name.replace(/\.\w+$/, ''); toast(`${f.name} loaded. Check it, then find the summits.`);
+  const text = decode(await f.arrayBuffer()); $('txt').value = text; $('txt').dataset.name = f.name.replace(/\.\w+$/, '');
+  if (text.includes('\ufffd')) toast('Some accented letters were already lost in this file. Fix the names marked \ufffd below, or save it again as "CSV UTF-8".', 'OK', () => {});
+  else toast(`${f.name} loaded. Check it, then find the summits.`);
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -432,7 +451,7 @@ function publish() {
 
 // ---- events ----------------------------------------------------------------------------------------
 function wire() {
-  $('lists').onchange = (e) => { const v = e.target.value; if (v === '+') { e.target.value = cur.id; importDialog(); } else if (v !== 'shared') openList(v); };
+  $('lists').onchange = (e) => { const v = e.target.value; if (v === '+') { e.target.value = cur.id; importDialog(); } else if (v === '-') { e.target.value = cur.id; removeDialog(); } else if (v !== 'shared') openList(v); };
   $('open-import').onclick = () => importDialog(); $('open-sync').onclick = syncDialog; $('open-share').onclick = shareDialog;
   $('view-map').onclick = () => setView('map'); $('view-list').onclick = () => setView('list'); $('view-wall').onclick = () => setView('wall');
   $('menu').onclick = () => menu(!$('tools').classList.contains('open'));
@@ -483,7 +502,7 @@ function wire() {
   $('foot').onclick = (e) => {
     const f = e.target.closest('[data-f]')?.dataset.f; if (!f) return; e.preventDefault(); if (f === 'csv') saveCsv();
     if (f === 'rename') dialog(`<h2>Rename list</h2><label class="field">Name<input type="text" id="lname" maxlength="60" value="${esc(cur.name)}"></label><div class="acts"><button type="button" class="hot" data-a="ok">Rename</button></div>`, { ok: () => { cur.name = $('lname').value.trim() || cur.name; closeDialog(); persist(); renderAll(false); } });
-    if (f === 'delete') { const l = cur, i = store.data.lists.indexOf(l); store.data.lists.splice(i, 1); openList('featured'); toast(`"${l.name}" deleted.`, 'Undo', () => { store.data.lists.splice(i, 0, l); openList(l.id); }); }
+    if (f === 'delete') removeLists([cur]);
   };
   document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || $('dlg').open) return; if ($('tools').classList.contains('open')) { menu(false); $('menu').focus(); } else if (sel) select(null); });
   window.addEventListener('hashchange', openShared);

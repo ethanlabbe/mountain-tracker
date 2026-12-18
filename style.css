@@ -126,7 +126,7 @@ dialog::backdrop { background: rgb(20 10 8 / .62); }
 .dlg .box { border: 2px dashed var(--ink); padding: 14px; display: grid; gap: 10px; justify-items: start; } .dlg .box.over { background: var(--paper-2); }
 .dlg .field { display: grid; gap: 4px; } .dlg code { background: var(--paper-2); padding: 0 4px; }
 .found { max-height: 320px; overflow: auto; border: 2px solid var(--ink); } .found div { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 8px; padding: 5px 10px; border-bottom: 2px dotted var(--line); align-items: center; }
-.found input { width: 20px; height: 20px; min-height: 0; accent-color: var(--accent); margin: 0; } .found small { font-size: 17px; color: var(--muted); } .found .bad { color: var(--accent); }
+.found input { width: 20px; height: 20px; min-height: 0; accent-color: var(--accent); margin: 0; } .found label { cursor: pointer; padding: 6px 0; overflow-wrap: anywhere; } .found small { font-size: 17px; color: var(--muted); } .found .bad { color: var(--accent); }
 .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 120px); background: var(--ink); color: var(--paper); padding: 10px 16px; border: 2px solid var(--paper); z-index: 40; display: flex; gap: 14px; align-items: center; max-width: calc(100vw - 32px); visibility: hidden; transition: transform .2s steps(5), visibility .2s; }
 .toast.show { transform: translate(-50%, 0); visibility: visible; } .toast button { background: transparent; border-color: currentColor; box-shadow: none; }
 

@@ -32,7 +32,7 @@ with sync_playwright() as p:
 
     # the other default lists
     ok(len(lists) == 16 and all(q.get("art") and q["ele"] and q["area"] for l in lists for q in l["peaks"]), "16 default lists, every summit with a picture, a height and an area")
-    ok(g.locator("#lists optgroup").count() == 4 and g.locator("#lists optgroup option").count() == 18 and g.locator("#lists option").all_inner_texts()[:2] == ["My mountains climbed", "My mountains to climb"], "list menu is in four groups, with the two automatic lists on top")
+    ok(g.locator("#lists optgroup").count() == 4 and g.locator("#lists optgroup option").count() == 19 and g.locator("#lists optgroup").first.locator("option").all_inner_texts() == ["My mountains climbed", "My mountains to climb", "Add a new list..."], "list menu is in four groups, with the automatic lists on top and adding a list below them")
     def inside(g): return g.evaluate("()=>{const b=document.querySelector('#map').getBoundingClientRect();return [...document.querySelectorAll('.pin')].every(e=>{const r=e.getBoundingClientRect();return r.left>b.left-6&&r.right<b.right+6&&r.top>b.top-6&&r.bottom<b.bottom+6})}")
     bad = []
     for l in lists[1:]:
@@ -68,6 +68,20 @@ with sync_playwright() as p:
     ok([(x["name"], x["status"], x["date"]) for x in r[0]] == [("Ha Ling Peak", True, ""), ("Mt Temple", True, "2026-08-01"), ("Mount X", False, ""), ("Big Sister", None, ""), ("Lady Mac", True, ""), ("Snow Peak via Burstall Pass Trail", True, "2025-07-04")], "text list parsing")
     ok([(x["name"], x["status"], x["date"], x["lat"]) for x in r[1]] == [("A; B", True, "", 51.2), ("C", True, "2026-01-02", None), ("D", False, "", None)], "CSV parsing (quotes, semicolons, date-as-status, bad coordinates)")
     ok([(x["name"], x["status"]) for x in r[2]] == [("J", True), ("K", None)] and len(r[3]) == 2, "JSON and plain names"); ok("'=cmd" in r[4], "CSV export neutralises formulas")
+
+    # accents, whatever program saved the file
+    def load(h, data):
+        h.click("#open-import")
+        with h.expect_file_chooser() as fc: h.click("[data-a=file]")
+        fc.value.set_files({"name": "a.csv", "mimeType": "text/csv", "buffer": data}); h.wait_for_function("document.querySelector('#txt').value.length>3"); return h.input_value("#txt")
+    h = page(); lines = "name,status,lat,lon\nKriški rob,done,46.4,13.8\nMonte Café,done,46.5,13.8\n"
+    got = []
+    for enc in ("utf-8", "utf-8-sig", "cp1252", "utf-16"): got.append(load(h, lines.encode(enc)) == lines); h.click("#dlg .x")
+    ok(all(got), f"accents survive UTF-8, Windows-1252 and UTF-16 files {got}")
+    load(h, "name,status\nKri\ufffdki,done\n".encode()); ok("already lost" in h.locator("#toast").inner_text(), "a file with lost letters gets a warning")
+    h.fill("#txt", lines); h.click("[data-a=go]"); h.click("[data-a=add]"); h.wait_for_timeout(300)
+    with h.expect_download() as d: h.click("#foot [data-f=csv]")
+    raw = open(d.value.path(), "rb").read(); ok(raw.startswith(b"\xef\xbb\xbf") and "Kriški rob" in raw.decode("utf-8-sig"), "downloaded CSV opens with its accents in Excel"); h.context.close()
 
     # visitor: first tick makes a private copy
     g.locator(".tick").first.click(); ok("Start your own list" in g.locator("#dlg h2").inner_text() and g.locator("#dlg .acts button").count() == 1, "changing the default list only offers to start your own")
@@ -141,7 +155,19 @@ with sync_playwright() as p:
     h.locator(".row", has_text="Mount Temple").locator("[data-open]").click(); h.fill("#card [data-note]", "bring rope"); h.locator("#card [data-note]").blur(); ok("bring rope" in h.evaluate("localStorage['summit-ledger.v1']") and h.locator("#card [data-del]").count() == 0, "notes are kept on the list behind it")
     h.click("#card [data-done]"); ok(h.locator("#card").is_hidden(), "the card closes when its summit moves on"); go("My mountains climbed"); h.locator(".row", has_text="Mount Temple").locator("[data-open]").click(); ok(h.input_value("#card [data-note]") == "bring rope", "the note comes along")
     h.fill("#card [data-date]", "2026-08-14"); ok(h.evaluate("JSON.parse(localStorage['summit-ledger.v1']).lists[1].peaks.find(p=>p.name=='Mount Temple').date") == "2026-08-14", "and so does a date")
-    go("Two"); h.click("#foot [data-f=delete]"); go("My mountains climbed"); ok(names() == ["Ha Ling Peak"], f"a deleted list takes its summits with it {names()}"); h.context.close()
+    go("Two"); h.click("#foot [data-f=delete]"); go("My mountains climbed"); ok(names() == ["Ha Ling Peak"], f"a deleted list takes its summits with it {names()}")
+
+    # removing lists from the menu
+    mine = lambda: h.evaluate("JSON.parse(localStorage['summit-ledger.v1']).lists.map(l=>l.name)"); title = lambda: h.locator("#cart-title").inner_text(); pick = lambda: h.select_option("#lists", "-")
+    add("Three", "Mount Temple,done,,,"); add("Four", "Mount Rundle,,,,")
+    ok(h.locator("#lists optgroup").first.locator("option").all_inner_texts()[2:] == ["One", "Three", "Four", "Add a new list...", "Remove lists..."], "adding and removing sit below your own lists"); pick()
+    ok(h.locator(".found input").count() == 3 and h.locator(".found input:checked").count() == 1 and "Four" == h.locator(".found div:has(input:checked) label").inner_text() and title() == "Four", "the open list starts ticked")
+    h.click("[data-a=x] >> nth=-1"); ok(mine() == ["One", "Three", "Four"], "cancel removes nothing")
+    pick(); h.locator(".found label", has_text="One").click(); h.screenshot(path=f"{OUT}/t-remove.png"); h.click("[data-a=rm]"); ok(mine() == ["Three"] and title() == "Canmore and Spray Lakes", "several lists go at once")
+    h.click("#toast button"); ok(mine() == ["One", "Three", "Four"] and title() == "Four", "and undo puts them back in order")
+    go("My mountains climbed"); pick(); ok(h.locator(".found input:checked").count() == 0, "nothing starts ticked on an automatic list"); h.click("[data-a=rm]"); ok(h.locator("#dlg").is_visible() and len(mine()) == 3, "nothing ticked, nothing removed")
+    h.locator(".found label", has_text="Three").click(); h.click("[data-a=rm]"); ok(names() == ["Ha Ling Peak"] and title() == "My mountains climbed", "the automatic lists follow at once")
+    pick(); [x.click() for x in h.locator(".found label").all()]; h.click("[data-a=rm]"); ok(mine() == [] and h.locator("#lists option[value='-']").count() == 0, "with no lists left the option goes away"); h.reload(); h.wait_for_selector("#rows .empty"); ok(mine() == [], "and they stay gone"); h.context.close()
 
     # owner: tracks, publish
     g = page("#edit"); g.click("#open-sync"); hl = peaks["ha-ling-peak"]; track = gpx([(hl["lat"] - .02, hl["lon"]), (hl["lat"] - .001, hl["lon"] - .0008), (hl["lat"] + .001, hl["lon"] + .0008)])

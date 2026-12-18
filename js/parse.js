@@ -46,6 +46,13 @@ export function csvRows(text) {
   return rows.filter((r) => r.some(Boolean));
 }
 
+/** Bytes of a text file -> text. Excel's plain "CSV" is Windows-1252 and its "Unicode text" is UTF-16, not UTF-8. */
+export function decode(buffer) {
+  const [a, b] = new Uint8Array(buffer);
+  if (a === 0xff && b === 0xfe) return new TextDecoder('utf-16le').decode(buffer);
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(buffer); } catch { return new TextDecoder('windows-1252').decode(buffer); }
+}
+
 const HEAD = {
   name: /^(name|mountain|mountains|peak|peaks|summit|trail|trail name|title|hike)$/,
   status: /^(status|done|climbed|complete|completed|summited|state)$/,
