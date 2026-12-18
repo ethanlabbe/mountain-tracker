@@ -42,7 +42,7 @@ button:disabled { opacity: .5; cursor: default; }
 .tools { display: flex; gap: 10px; flex-wrap: wrap; }
 .seg { display: flex; } .seg button + button { border-left: 0; } .seg [aria-pressed='true'], .mapkeys [aria-pressed='true'] { background: var(--ink); color: var(--paper); }
 .banner { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 8px 14px; background: var(--paper-2); border-bottom: 2px dashed var(--ink); }
-.banner p { flex: 1 1 260px; }
+.banner p { flex: 1 1 260px; } .banner .x { width: 36px; padding: 0; }
 
 #menu, #view-list { display: none; }
 .sheet[data-view='wall'] .chart { display: none; }
@@ -144,6 +144,7 @@ dialog::backdrop { background: rgb(20 10 8 / .62); }
   .seg button, .seg button + button { flex: 1 1 0; min-height: 0; border: 0; box-shadow: none; font-size: 21px; } .seg button + button { border-left: 2px solid var(--ink); } .seg button:active { transform: none; }
   #view-list { display: inline-flex; } #view-list small { font-size: 17px; opacity: .8; }
   .banner { padding: 8px 10px; gap: 8px; } .banner p { flex-basis: 100%; }
+  .banner.slim { flex-wrap: nowrap; padding: 4px 4px 4px 10px; border-bottom-width: 1px; } .banner.slim p { flex: 1 1 0; line-height: 1.1; } .banner.slim button { min-height: 44px; box-shadow: none; white-space: nowrap; } .banner.slim [data-b='home'] { display: none; } .banner.slim .x { width: 44px; border: 0; background: transparent; }
 
   .body { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); } .chart { border: 0; } .wall { border: 0; }
   .sheet:not([data-view='map']) .chart, .sheet:not([data-view='list']) .ledger { display: none; }

@@ -222,8 +222,8 @@ function renderCard() {
 }
 
 function renderBanner() {
-  const b = $('banner'); b.hidden = true;
-  if (cur.id === 'shared') { b.hidden = false; b.innerHTML = `<p>You are viewing a shared list. It is not saved yet.</p><button type="button" class="hot" data-b="save">Save a copy</button><button type="button" data-b="home">Back to ${esc(featured.name)}</button>`; }
+  const b = $('banner'); b.hidden = true; b.classList.toggle('slim', cur.id === 'shared');
+  if (cur.id === 'shared') { b.hidden = !!cur.hush; b.innerHTML = `<p>Shared list, not saved yet.</p><button type="button" class="hot" data-b="save">Save a copy</button><button type="button" data-b="home">Back to ${esc(featured.name)}</button><button type="button" class="x" data-b="hush" aria-label="Close this message">X</button>`; }
   else if (newSummits(cur).length) { const n = newSummits(cur).length; b.hidden = false; b.innerHTML = `<p>${n} ${n === 1 ? 'summit has' : 'summits have'} been added to "${esc(source(cur).name)}" since you copied it.</p><button type="button" class="hot" data-b="grow">Add to my list</button><button type="button" data-b="skip">No thanks</button>`; }
   else if (cur.id === 'featured' && editing) {
     const now = doneMap(cur.peaks), dirty = !same(now, published.done), sent = dirty && store.data.progress.featured?.sent === JSON.stringify(now);
@@ -496,6 +496,7 @@ function wire() {
     const b = e.target.closest('[data-b]')?.dataset.b;
     if (b === 'grow') { const l = source(cur); cur.peaks.push(...newSummits(cur).map(blankCopy)); cur.from = l.id; persist(); renderAll(true); }
     if (b === 'skip') { cur.skip = [...(cur.skip ?? []), ...newSummits(cur).map((p) => p.id)]; persist(); renderBanner(); }
+    if (b === 'hush') { cur.hush = true; renderBanner(); $('lists').focus(); }   // until the link is opened again. Ticking a summit still offers to save
     if (b === 'save') newList(cur.name, cur.peaks); if (b === 'home') openList('featured'); if (b === 'publish') publish();
     if (b === 'revert') { const was = store.data.progress.featured; delete store.data.progress.featured; store.save(); openList('featured', { fit: false }); toast('Changes discarded.', 'Undo', () => { store.data.progress.featured = was; store.save(); openList('featured', { fit: false }); }); }
   };

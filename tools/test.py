@@ -128,6 +128,8 @@ with sync_playwright() as p:
     # share link
     g.click("#open-share"); link = g.input_value("#url"); g.click("#dlg .x"); h = page(); h.goto(link); h.wait_for_selector("#banner:not([hidden])")
     ok(h.locator(".row").count() == 6 and h.locator("#n-done").inner_text() == "1" and not h.evaluate("window.pwn"), "share link opens the same list for someone else"); ok(not h.evaluate("(JSON.parse(localStorage['summit-ledger.v1']||'{}').lists||[]).length"), "shared list is not saved until asked")
+    h.click("[data-b=hush]"); ok(h.locator("#banner").is_hidden(), "shared list message can be closed"); h.locator(".row .tick").first.click(); ok(h.locator("#dlg [data-a=copy]").is_visible() and h.locator("#banner").is_hidden(), "ticking after closing it still offers to save"); h.click("#dlg .x")
+    h.set_viewport_size({"width": 360, "height": 740}); h.reload(); h.wait_for_selector("#banner:not([hidden])"); ok(h.locator("#banner").bounding_box()["height"] <= 56 and h.evaluate("document.documentElement.scrollWidth") <= 360, "shared list message is one slim line on a phone"); h.wait_for_timeout(2500); h.screenshot(path=f"{OUT}/t-shared-phone.png")
     h.click("[data-b=save]"); ok(h.evaluate("JSON.parse(localStorage['summit-ledger.v1']).lists.length") == 1, "shared list can be saved"); h.context.close()
 
     # a list that spans countries
