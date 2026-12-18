@@ -1,6 +1,6 @@
 // Everything a visitor saves stays in their own browser. The owner's progress is also published in data/progress.json.
 const KEY = 'summit-ledger.v1';
-const blank = () => ({ lists: [], progress: {}, active: 'featured', owner: false, theme: null });
+const blank = () => ({ lists: [], progress: {}, active: 'featured', theme: null });
 
 export const store = {
   data: blank(),

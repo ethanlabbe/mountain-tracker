@@ -75,7 +75,7 @@ def skyline(px, py, pz, az, dist):
     cz = max(ground + 70, pz - dist * 0.17)
     if ground > pz - 120: return -9, None
     look = az + math.pi
-    a = look + np.radians(np.linspace(-24, 24, 49)); d = np.arange(250, dist * 2.2, 40)
+    a = look + np.radians(np.linspace(-24, 24, 49)); d = np.arange(110, dist * 2.2, 35)
     X = cx + np.sin(a)[:, None] * d / M; Y = cy - np.cos(a)[:, None] * d / M
     ang = (samp(dem, X.ravel(), Y.ravel()).reshape(X.shape) - cz) / d
     vis = (pz - cz) / dist - ang[24, d < dist - 120].max()

@@ -29,7 +29,8 @@ for r in csv.DictReader((R / "tools/summits.csv").open(encoding="utf8")):
     assert len(hit) == 1, (name, len(hit))
     e = hit[0]; shown = RENAME.get(name, name)
     p = {"id": slug(shown), "name": shown, "lat": round(e["lat"], 5), "lon": round(e["lon"], 5), "ele": ELE.get(name) or ele(e["tags"]),
-         "area": r["area"], "url": "https://www.alltrails.com/trail/canada/alberta/" + r["slug"], "art": True}
+         "area": r["area"], "art": True}
+    if r["slug"]: p["url"] = r["slug"] if r["slug"].startswith("http") else "https://www.alltrails.com/trail/canada/alberta/" + r["slug"]
     if r["km"]: p["km"] = float(r["km"])
     if r["gain"]: p["gain"] = int(r["gain"])
     if r["note"]: p["note"] = r["note"]

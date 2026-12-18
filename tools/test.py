@@ -18,15 +18,15 @@ def gpx(pts, time=True, name="Ha Ling evening"):
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome", args=["--use-angle=d3d11", "--ignore-gpu-blocklist"])
     errs = []
-    def page(**k):
+    def page(at="", **k):
         c = b.new_context(viewport={"width": 1440, "height": 900}, color_scheme="dark", timezone_id="America/Edmonton", **k); g = c.new_page()
         g.on("pageerror", lambda e: errs.append(str(e))); g.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-        g.goto(URL); g.wait_for_selector(".row"); return g
+        g.goto(URL + at); g.wait_for_selector(".row"); return g
     g = page()
     peaks = {q["id"]: q for q in g.evaluate("fetch('data/spray-lakes.json').then(r=>r.json())")["peaks"]}
     ok("Ethan" not in g.locator("body").inner_text() + g.title() and g.locator("#cart-title").inner_text() == "Canmore and Spray Lakes", "title is right and carries no personal name")
-    ok(g.locator(".row").count() == len(peaks) == 62, "62 summits listed")
-    g.wait_for_function("window.__map && __map.map.loaded()", timeout=60000); ok(g.locator(".pin").count() == 62, "62 pins on the map")
+    ok(g.locator(".row").count() == len(peaks) == 75, "75 summits listed")
+    g.wait_for_function("window.__map && __map.map.loaded()", timeout=60000); ok(g.locator(".pin").count() == 75, "75 pins on the map")
     missing = g.evaluate("Promise.all([...document.querySelectorAll('.row img')].map(i=>fetch(i.src).then(r=>r.ok?0:i.src))).then(a=>a.filter(Boolean))"); ok(not missing, "every portrait exists")
 
     # unit checks on the parsers
@@ -39,15 +39,21 @@ with sync_playwright() as p:
     ok([(x["name"], x["status"]) for x in r[2]] == [("J", True), ("K", None)] and len(r[3]) == 2, "JSON and plain names"); ok("'=cmd" in r[4], "CSV export neutralises formulas")
 
     # visitor: first tick makes a private copy
-    g.locator(".tick").first.click(); ok("public tracker" in g.locator("#dlg h2").inner_text(), "visitor is asked before editing the public list")
+    g.locator(".tick").first.click(); ok("Start your own list" in g.locator("#dlg h2").inner_text() and g.locator("#dlg .acts button").count() == 1, "changing the default list only offers to start your own")
     g.click("[data-a=copy]"); ok(g.locator("#n-done").inner_text() == "1" and g.locator("#lists option:checked").inner_text().startswith("My "), "visitor gets own copy with the tick applied")
     g.reload(); g.wait_for_selector(".row"); ok(g.locator("#n-done").inner_text() == "1", "progress survives a reload")
     g.select_option("#lists", "featured"); ok(g.locator("#n-done").inner_text() == str(len(g.evaluate("fetch('data/progress.json').then(r=>r.json())")["done"])), "the public list is untouched")
 
+    # a copy made before summits were added, and a browser that still holds in-place edits from an older version
+    g.evaluate("""()=>{const k='summit-ledger.v1',d=JSON.parse(localStorage[k]);const l=d.lists[0];delete l.copied;l.peaks=l.peaks.filter(p=>p.area!=='Kananaskis Valley');d.active=l.id;localStorage[k]=JSON.stringify(d)}"""); g.reload(); g.wait_for_selector("[data-b=grow]"); g.click("[data-b=grow]")
+    ok(g.locator(".row").count() == 75 and g.locator("#n-done").inner_text() == "1", "an older copy can take the new summits and keeps its ticks")
+    h = page(); h.evaluate("""localStorage['summit-ledger.v1']=JSON.stringify({lists:[],owner:true,active:'featured',progress:{featured:{done:{'ha-ling-peak':'2026-07-18'},base:null},notes:{'ha-ling-peak':'windy'}}})"""); h.reload(); h.wait_for_selector(".row")
+    ok(h.locator("#n-done").inner_text() == "1" and h.locator("#lists option:checked").inner_text().startswith("My ") and "windy" in h.evaluate("localStorage['summit-ledger.v1']"), "old in-place edits move to a personal list"); h.context.close()
+
     # upload: local names, live OpenStreetMap lookup, coordinates, unknown
     g.click("#open-import"); g.set_input_files("#file", []) if False else None
     with g.expect_file_chooser() as fc: g.click("[data-a=file]")
-    fc.value.set_files({"name": "big goals.csv", "mimeType": "text/csv", "buffer": "name,status,date,lat,lon,elevation\nHa Ling,done,2026-07-18,,,\nMount Temple,to climb,,,,\nMount Kidd,to climb,,,,\nMy hill,to climb,,51.05,-115.3,1650\nZzqx Nonsense Peak,to climb,,,,\n<img src=x onerror=window.pwn=1>,to climb,,51,-115,\n".encode()})
+    fc.value.set_files({"name": "big goals.csv", "mimeType": "text/csv", "buffer": "name,status,date,lat,lon,elevation\nHa Ling,done,2026-07-18,,,\nMount Temple,to climb,,,,\nMount Yamnuska,to climb,,,,\nMy hill,to climb,,51.05,-115.3,1650\nZzqx Nonsense Peak,to climb,,,,\n<img src=x onerror=window.pwn=1>,to climb,,51,-115,\n".encode()})
     g.wait_for_function("document.querySelector('#txt').value.length>50"); g.click("[data-a=go]"); g.wait_for_selector(".found", timeout=60000)
     found = g.locator(".found").inner_text(); ok("Three Sisters" in found or "Canmore South" in found, "matched from the bundled list"); ok("Canadian Rockies" in found, "matched from the bundled Rockies peaks"); ok(found.count("not found") == 1, "unknown name reported as not found")
     g.screenshot(path=f"{OUT}/t-import.png"); g.click("[data-a=add]"); g.wait_for_timeout(2500)
@@ -62,13 +68,13 @@ with sync_playwright() as p:
     h.click("[data-b=save]"); ok(h.evaluate("JSON.parse(localStorage['summit-ledger.v1']).lists.length") == 1, "shared list can be saved"); h.context.close()
 
     # owner: tracks, publish
-    g = page(); g.click("#open-sync"); hl = peaks["ha-ling-peak"]; track = gpx([(hl["lat"] - .02, hl["lon"]), (hl["lat"] - .001, hl["lon"] - .0008), (hl["lat"] + .001, hl["lon"] + .0008)])
+    g = page("#edit"); g.click("#open-sync"); hl = peaks["ha-ling-peak"]; track = gpx([(hl["lat"] - .02, hl["lon"]), (hl["lat"] - .001, hl["lon"] - .0008), (hl["lat"] + .001, hl["lon"] + .0008)])
     g.screenshot(path=f"{OUT}/t-sync.png")
     with g.expect_file_chooser() as fc: g.click("[data-a=tracks]")
-    fc.value.set_files([{"name": "a.gpx", "mimeType": "application/gpx+xml", "buffer": track.encode()}, {"name": "plan.gpx", "mimeType": "x", "buffer": gpx([(peaks["big-sister"]["lat"], peaks["big-sister"]["lon"])], False, "Plan").encode()}, {"name": "bad.gpx", "mimeType": "x", "buffer": b"nope"}])
-    g.wait_for_selector(".found"); rows = g.locator(".found > div"); ok(rows.count() == 2 and rows.nth(0).locator("input").is_checked() and not rows.nth(1).locator("input").is_checked() and "bad.gpx" in g.locator("#dlg").inner_text(), "recorded hike is ticked, planned route is not, broken file is reported")
+    fc.value.set_files([{"name": "a.gpx", "mimeType": "application/gpx+xml", "buffer": track.encode()}, {"name": "plan.gpx", "mimeType": "x", "buffer": gpx([(peaks["big-sister"]["lat"], peaks["big-sister"]["lon"])], False, "Plan").encode()}, {"name": "near.gpx", "mimeType": "x", "buffer": gpx([(peaks["mount-bogart"]["lat"] + .0016, peaks["mount-bogart"]["lon"])], name="Short").encode()}, {"name": "bad.gpx", "mimeType": "x", "buffer": b"nope"}])
+    g.wait_for_selector(".found"); rows = g.locator(".found > div"); ok(rows.count() == 3 and "near miss" in rows.nth(2).inner_text() and not rows.nth(2).locator("input").is_checked() and rows.nth(0).locator("input").is_checked() and not rows.nth(1).locator("input").is_checked() and "bad.gpx" in g.locator("#dlg").inner_text(), "recorded hike is ticked, planned route and near miss are not, broken file is reported")
     ok("Jul" in rows.nth(0).inner_text() and "18" in rows.nth(0).inner_text(), "an evening UTC time becomes the right Alberta day")
-    g.click("[data-a=ok]"); g.click("[data-a=own]"); ok(g.locator("#n-done").inner_text() == "1", "owner's tracker ticked from a track")
+    g.click("[data-a=ok]"); ok(g.locator("#n-done").inner_text() == "1", "owner's tracker ticked from a track")
     g.evaluate("window.open=(u)=>{window.__u=u}"); g.click("[data-b=publish]"); u = urllib.parse.unquote(g.evaluate("window.__u")); ok("github.com/ethanlabbe/mountain-tracker/issues/new" in u and "ha-ling-peak 2026-07-18" in u, "publish opens a filled-in GitHub issue"); ok("Sent" in g.locator("#banner").inner_text(), "banner says it was sent")
 
     # linked folder, using the browser's private file system as a stand-in for a real folder

@@ -1,2 +1,6 @@
 __pycache__/
 _site/
+
+# personal GPS tracks: never publish these
+*gpx/
+*.gpx
