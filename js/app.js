@@ -17,7 +17,7 @@ const same = (a, b) => { const k = Object.keys(a); return k.length === Object.ke
 
 function featuredList() {
   const mine = store.data.owner ? store.data.progress.featured : null, done = mine?.done ?? published.done, notes = store.data.owner ? store.data.progress.notes ?? {} : {};
-  return { id: 'featured', name: `${cfg.person}'s ${featured.name}`, peaks: featured.peaks.map((p) => ({ ...p, done: p.id in done, date: done[p.id] || '', note: notes[p.id] ?? '', tip: p.note })) };
+  return { id: 'featured', name: featured.name, peaks: featured.peaks.map((p) => ({ ...p, done: p.id in done, date: done[p.id] || '', note: notes[p.id] ?? '', tip: p.note })) };
 }
 
 function openList(id, { fit = true } = {}) {
@@ -43,9 +43,9 @@ function newList(name, peaks) { const l = { id: uid(), name: name.trim() || 'My 
 function canEdit(then) {
   if (cur.id === 'shared') return dialog(`<h2>Save this list first</h2><p>You are looking at a list someone shared. Save a copy to change it.</p><div class="acts"><button type="button" class="hot" data-a="copy">Save a copy</button></div>`, { copy: () => { closeDialog(); newList(cur.name, cur.peaks); then(); } });
   if (cur.id !== 'featured' || store.data.owner) return then();
-  dialog(`<h2>This is ${esc(cfg.person)}'s tracker</h2><p>Start your own copy of these ${cur.peaks.length} summits, with nothing ticked. It is saved in this browser.</p>
-    <div class="acts"><button type="button" class="hot" data-a="copy">Start my own copy</button><button type="button" data-a="own">I am ${esc(cfg.person)}</button></div>
-    <p class="muted">Choosing "I am ${esc(cfg.person)}" lets you edit here. Publishing still needs ${esc(cfg.person)}'s GitHub login.</p>`, {
+  dialog(`<h2>This is the public tracker</h2><p>Start your own copy of these ${cur.peaks.length} summits, with nothing ticked. It is saved in this browser.</p>
+    <div class="acts"><button type="button" class="hot" data-a="copy">Start my own copy</button><button type="button" data-a="own">This is my page</button></div>
+    <p class="muted">Choosing "This is my page" lets you edit here. Publishing still needs the owner's GitHub login.</p>`, {
     copy: () => { closeDialog(); newList('My ' + featured.name, featured.peaks.map(({ note, ...p }) => ({ ...p, tip: note, done: false, date: '', note: '' }))); then(); },
     own: () => { closeDialog(); store.data.owner = true; store.save(); openList('featured', { fit: false }); then(); },
   });
@@ -122,7 +122,7 @@ function renderCard() {
 
 function renderBanner() {
   const b = $('banner'); b.hidden = true;
-  if (cur.id === 'shared') { b.hidden = false; b.innerHTML = `<p>You are viewing a shared list. It is not saved yet.</p><button type="button" class="hot" data-b="save">Save a copy</button><button type="button" data-b="home">Back to ${esc(cfg.person)}'s tracker</button>`; }
+  if (cur.id === 'shared') { b.hidden = false; b.innerHTML = `<p>You are viewing a shared list. It is not saved yet.</p><button type="button" class="hot" data-b="save">Save a copy</button><button type="button" data-b="home">Back to ${esc(featured.name)}</button>`; }
   else if (cur.id === 'featured' && store.data.owner) {
     const now = doneMap(cur.peaks), dirty = !same(now, published.done), sent = dirty && store.data.progress.featured?.sent === JSON.stringify(now);
     if (dirty) { b.hidden = false; b.innerHTML = `<p>${sent ? 'Sent to GitHub. The public page updates about a minute after you submit the issue.' : 'You have changes that only this browser can see.'}</p><button type="button" class="${sent ? '' : 'hot'}" data-b="publish">${sent ? 'Send again' : 'Publish to the public page'}</button><button type="button" data-b="revert">Discard changes</button>`; }
@@ -130,7 +130,7 @@ function renderBanner() {
 }
 
 function renderLists() {
-  $('lists').innerHTML = `<option value="featured">${esc(cfg.person)}'s ${esc(featured.name)}</option>${cur.id === 'shared' ? `<option value="shared">${esc(cur.name)} (shared)</option>` : ''}${store.data.lists.map((l) => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('')}<option value="+">Add a new list...</option>`;
+  $('lists').innerHTML = `<option value="featured">${esc(featured.name)}</option>${cur.id === 'shared' ? `<option value="shared">${esc(cur.name)} (shared)</option>` : ''}${store.data.lists.map((l) => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('')}<option value="+">Add a new list...</option>`;
   $('lists').value = cur.id;
   $('foot').innerHTML = cur.id === 'featured'
     ? `Every summit here has a public AllTrails route, found by web search on ${niceDate(featured.checked)}. Lengths are approximate. Check <a href="https://www.albertaparks.ca/parks/kananaskis/kananaskis-country/advisories-public-safety/" target="_blank" rel="noopener">closures and trail reports</a> before you go. Peaks &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.`

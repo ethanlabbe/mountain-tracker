@@ -24,6 +24,7 @@ with sync_playwright() as p:
         g.goto(URL); g.wait_for_selector(".row"); return g
     g = page()
     peaks = {q["id"]: q for q in g.evaluate("fetch('data/spray-lakes.json').then(r=>r.json())")["peaks"]}
+    ok("Ethan" not in g.locator("body").inner_text() + g.title() and g.locator("#cart-title").inner_text() == "Canmore and Spray Lakes", "title is right and carries no personal name")
     ok(g.locator(".row").count() == len(peaks) == 62, "62 summits listed")
     g.wait_for_function("window.__map && __map.map.loaded()", timeout=60000); ok(g.locator(".pin").count() == 62, "62 pins on the map")
     missing = g.evaluate("Promise.all([...document.querySelectorAll('.row img')].map(i=>fetch(i.src).then(r=>r.ok?0:i.src))).then(a=>a.filter(Boolean))"); ok(not missing, "every portrait exists")
@@ -38,10 +39,10 @@ with sync_playwright() as p:
     ok([(x["name"], x["status"]) for x in r[2]] == [("J", True), ("K", None)] and len(r[3]) == 2, "JSON and plain names"); ok("'=cmd" in r[4], "CSV export neutralises formulas")
 
     # visitor: first tick makes a private copy
-    g.locator(".tick").first.click(); ok("Ethan" in g.locator("#dlg h2").inner_text(), "visitor is asked before editing Ethan's list")
+    g.locator(".tick").first.click(); ok("public tracker" in g.locator("#dlg h2").inner_text(), "visitor is asked before editing the public list")
     g.click("[data-a=copy]"); ok(g.locator("#n-done").inner_text() == "1" and g.locator("#lists option:checked").inner_text().startswith("My "), "visitor gets own copy with the tick applied")
     g.reload(); g.wait_for_selector(".row"); ok(g.locator("#n-done").inner_text() == "1", "progress survives a reload")
-    g.select_option("#lists", "featured"); ok(g.locator("#n-done").inner_text() == str(len(g.evaluate("fetch('data/progress.json').then(r=>r.json())")["done"])), "Ethan's list is untouched")
+    g.select_option("#lists", "featured"); ok(g.locator("#n-done").inner_text() == str(len(g.evaluate("fetch('data/progress.json').then(r=>r.json())")["done"])), "the public list is untouched")
 
     # upload: local names, live OpenStreetMap lookup, coordinates, unknown
     g.click("#open-import"); g.set_input_files("#file", []) if False else None

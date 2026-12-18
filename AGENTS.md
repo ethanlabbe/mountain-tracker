@@ -7,7 +7,7 @@ Static site, no build step, no dependencies to install. GitHub Pages serves it f
 - `assets/art/`: portraits ray-cast from open elevation tiles: `uv run tools/build_art.py <tile-cache-dir> [peak-id ...]`.
 - `js/parse.js` list and track parsing, `js/store.js` browser storage and share links, `js/terrain.js` map surface and in-browser portraits, `js/map.js` MapLibre, `js/app.js` everything else.
 - Test: serve the folder, then `uv run tools/test.py <url> <screenshot-dir>` (drives real Chrome).
-- To run your own copy: fork, edit `config.json` (name and repo), turn on Pages with source "GitHub Actions".
+- To run your own copy: fork, edit `config.json` (your repo), turn on Pages with source "GitHub Actions".
 
 Decisions
 - AllTrails has no public API and its terms (section 4.1) forbid automated queries and scraping, so sync reads GPX files the user downloads. Strava's API has needed a paid subscription since June 2026.

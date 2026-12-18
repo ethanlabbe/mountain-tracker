@@ -37,7 +37,7 @@ for r in csv.DictReader((R / "tools/summits.csv").open(encoding="utf8")):
     if al: p["aliases"] = al
     peaks.append(p)
 assert len({p["id"] for p in peaks}) == len(peaks)
-(R / "data/spray-lakes.json").write_text(json.dumps({"id": "spray-lakes", "name": "Canmore & Spray Lakes",
+(R / "data/spray-lakes.json").write_text(json.dumps({"id": "spray-lakes", "name": "Canmore and Spray Lakes",
     "checked": "2026-12-18", "peaks": peaks}, ensure_ascii=False, indent=1), "utf8")
 gaz = sorted([e["tags"]["name"], round(e["lat"], 5), round(e["lon"], 5), ELE.get(e["tags"]["name"]) or ele(e["tags"])] for e in osm if not e["tags"]["name"].isdigit())
 (R / "data/gazetteer.json").write_text(json.dumps(gaz, ensure_ascii=False, separators=(",", ":")), "utf8")
