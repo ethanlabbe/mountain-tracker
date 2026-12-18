@@ -1,0 +1,101 @@
+id,name,area,lat,lon,ele,url,km,gain,note,aliases
+mount-akan-meakan,Mount Akan (Meakan),Hokkaido,43.38632,144.00879,1499,https://en.wikipedia.org/wiki/Akan_Volcanic_Complex,,,,阿寒岳; 雌阿寒岳
+daisetsuzan-asahidake,Daisetsuzan (Asahidake),Hokkaido,43.66359,142.85411,2291,https://www.alltrails.com/trail/japan/hokkaido/mount-asahidake,5.8,671,,大雪山; 旭岳
+mount-poroshiri,Mount Poroshiri,Hokkaido,42.71998,142.68273,2053,https://en.wikipedia.org/wiki/Mount_Poroshiri,,,,幌尻岳
+mount-rausu,Mount Rausu,Hokkaido,44.07592,145.12223,1661,https://en.wikipedia.org/wiki/Mount_Rausu,,,,羅臼岳
+mount-rishiri,Mount Rishiri,Hokkaido,45.18043,141.24138,1721,https://en.wikipedia.org/wiki/Mount_Rishiri,,,,利尻岳; 利尻山
+mount-shari,Mount Shari,Hokkaido,43.76573,144.71767,1547,https://en.wikipedia.org/wiki/Mount_Shari,,,,斜里岳
+mount-tokachi,Mount Tokachi,Hokkaido,43.41789,142.6863,2077,https://en.wikipedia.org/wiki/Mount_Tokachi_(Daisetsuzan),,,,十勝岳
+mount-tomuraushi,Mount Tomuraushi,Hokkaido,43.52714,142.84879,2141,https://en.wikipedia.org/wiki/Mount_Tomuraushi_(Daisetsuzan),,,,トムラウシ山
+mount-yotei,Mount Yotei,Hokkaido,42.82833,140.81117,1898,https://en.wikipedia.org/wiki/Mount_Y%C5%8Dtei,,,,羊蹄山
+mount-adatara,Mount Adatara,Tohoku,37.62111,140.28787,1700,https://en.wikipedia.org/wiki/Mount_Adatara,,,,安達太良山
+mount-aizu-komagatake,Mount Aizu-Komagatake,Tohoku,37.04759,139.35375,2133,https://en.wikipedia.org/wiki/Mount_Aizu-Komagatake,,,,会津駒ヶ岳
+mount-asahi,Mount Asahi,Tohoku,38.26055,139.92233,1871,https://en.wikipedia.org/wiki/Mount_Asahi_(Yamagata),,,,朝日岳; 大朝日岳
+mount-azuma-nishi-azuma,Mount Azuma (Nishi-Azuma),Tohoku,37.73819,140.14041,2035,https://ja.wikipedia.org/wiki/%E8%A5%BF%E5%90%BE%E5%A6%BB%E5%B1%B1,,,,吾妻山; 西吾妻山
+mount-bandai,Mount Bandai,Tohoku,37.60098,140.07224,1816,https://en.wikipedia.org/wiki/Mount_Bandai,,,,磐梯山
+mount-chokai,Mount Chokai,Tohoku,39.09925,140.05035,2236,https://en.wikipedia.org/wiki/Mount_Ch%C5%8Dkai,,,,鳥海山
+mount-gassan,Mount Gassan,Tohoku,38.54869,140.02684,1984,https://en.wikipedia.org/wiki/Mount_Gassan,,,,月山
+mount-hachimantai,Mount Hachimantai,Tohoku,39.95784,140.85417,1613,https://en.wikipedia.org/wiki/Mount_Hachimantai,,,,八幡平
+hakkoda-odake,Hakkoda (Odake),Tohoku,40.65889,140.87734,1584,https://en.wikipedia.org/wiki/Hakk%C5%8Dda_Mountains,,,,八甲田山; 大岳
+mount-hayachine,Mount Hayachine,Tohoku,39.55837,141.48902,1917,https://www.alltrails.com/trail/japan/iwate/mount-hayachine-odagoe-course,9.7,858,,早池峰山
+mount-hiuchigatake,Mount Hiuchigatake,Tohoku,36.95512,139.28536,2356,https://www.alltrails.com/trail/japan/fukushima--2/mount-hiuchigatake-miharashi-shindo-trail,7.9,907,,燧ヶ岳; 柴安嵓
+mount-iide,Mount Iide,Tohoku,37.85486,139.70712,2105,https://en.wikipedia.org/wiki/Mount_Iide,,,,飯豊山
+mount-iwaki,Mount Iwaki,Tohoku,40.65591,140.30307,1625,https://en.wikipedia.org/wiki/Mount_Iwaki,,,,岩木山
+mount-iwate,Mount Iwate,Tohoku,39.85015,141.00209,2038,https://en.wikipedia.org/wiki/Mount_Iwate,,,,岩手山
+mount-zao-kumano,Mount Zao (Kumano),Tohoku,38.14389,140.43976,1841,https://en.wikipedia.org/wiki/Mount_Za%C5%8D,,,,蔵王山; 熊野岳
+mount-akagi-kurobi,Mount Akagi (Kurobi),Kanto,36.56037,139.19329,1828,https://www.alltrails.com/trail/japan/gunma/mount-akagi-loop,15.1,1139,,赤城山; 黒檜山
+mount-asama,Mount Asama,Kanto,36.40655,138.52295,2568,https://en.wikipedia.org/wiki/Mount_Asama,,,,浅間山
+mount-azumaya,Mount Azumaya,Kanto,36.54166,138.4128,2354,https://en.wikipedia.org/wiki/Mount_Azumaya,,,,四阿山
+mount-hiragatake,Mount Hiragatake,Kanto,37.00223,139.17086,2141,https://en.wikipedia.org/wiki/Mount_Hiragatake,,,,平ヶ岳
+mount-hotaka-gunma,Mount Hotaka (Gunma),Kanto,36.80521,139.13259,2158,https://en.wikipedia.org/wiki/Mount_Hotaka_(Gunma),,,,武尊山
+mount-kumotori,Mount Kumotori,Kanto,35.85554,138.94393,2017,https://www.alltrails.com/trail/japan/yamanashi/two-day-to-kumatori,24.0,1543,,雲取山
+mount-kusatsu-shirane,Mount Kusatsu-Shirane,Kanto,36.64395,138.52774,2160,https://en.wikipedia.org/wiki/Mount_Kusatsu-Shirane,,,,草津白根山
+mount-nantai,Mount Nantai,Kanto,36.76515,139.49088,2484,https://en.wikipedia.org/wiki/Mount_Nantai,,,,男体山
+mount-nasu-chausu,Mount Nasu (Chausu),Kanto,37.12492,139.9629,1915,https://en.wikipedia.org/wiki/Mount_Nasu,,,,那須岳; 茶臼岳
+mount-nikko-shirane,Mount Nikko-Shirane,Kanto,36.79861,139.37592,2578,https://en.wikipedia.org/wiki/Mount_Nikk%C5%8D-Shirane,,,,日光白根山
+mount-ryokami,Mount Ryokami,Kanto,36.02342,138.8413,1723,https://en.wikipedia.org/wiki/Mount_Ry%C5%8Dkami,,,,両神山
+mount-shibutsu,Mount Shibutsu,Kanto,36.90345,139.17321,2228,https://en.wikipedia.org/wiki/Mount_Shibutsu,,,,至仏山
+mount-sukai,Mount Sukai,Kanto,36.68987,139.33698,2144,https://en.wikipedia.org/wiki/Mount_Sukai,,,,皇海山
+mount-tanigawa,Mount Tanigawa,Kanto,36.83711,138.93018,1977,https://www.alltrails.com/trail/japan/gunma/tenjindaira-mount-tanigawa,,,,谷川岳; 谷川岳 オキノ耳
+mount-tanzawa,Mount Tanzawa,Kanto,35.47436,139.16269,1567,https://en.wikipedia.org/wiki/Mount_Tanzawa,,,,丹沢山
+mount-tsukuba,Mount Tsukuba,Kanto,36.2254,140.10672,877,https://www.alltrails.com/trail/japan/ibaraki/mount-tsukuba-tsutsujigaoka,5.6,374,,筑波山
+mount-aino,Mount Aino,Chubu,35.64604,138.22835,3190,https://www.alltrails.com/trail/japan/yamanashi/shirane-three-mountains-traverse,26.4,,,間ノ岳
+mount-akaishi,Mount Akaishi,Chubu,35.46122,138.15735,3120,https://en.wikipedia.org/wiki/Mount_Akaishi,,,,赤石岳
+mount-amagi-banzaburo,Mount Amagi (Banzaburo),Chubu,34.8628,139.00185,1406,https://en.wikipedia.org/wiki/Mount_Amagi,,,,天城山; 万三郎岳
+mount-amakazari,Mount Amakazari,Chubu,36.90203,137.9626,1963,https://en.wikipedia.org/wiki/Mount_Amakazari,,,,雨飾山
+mount-daibosatsu,Mount Daibosatsu,Chubu,35.74872,138.84548,2057,https://en.wikipedia.org/wiki/Mount_Daibosatsu,,,,大菩薩岳; 大菩薩嶺
+mount-ena,Mount Ena,Chubu,35.44314,137.59783,2191,https://en.wikipedia.org/wiki/Mount_Ena,,,,恵那山
+mount-fuji,Mount Fuji,Chubu,35.36061,138.72743,3776,https://www.alltrails.com/poi/japan/shizuoka/fujinomiya/%E5%AF%8C%E5%A3%AB%E5%B1%B1,17.4,1554,Official season is July to early September. Figures are for the Yoshida Route.,富士山
+mount-goryu,Mount Goryu,Chubu,36.65843,137.75269,2814,https://en.wikipedia.org/wiki/Mount_Gory%C5%AB,,,,五竜岳
+mount-haku,Mount Haku,Chubu,36.15505,136.77147,2702,https://en.wikipedia.org/wiki/Mount_Haku,,,,白山
+mount-hijiri,Mount Hijiri,Chubu,35.42252,138.13964,3013,https://en.wikipedia.org/wiki/Mount_Hijiri,,,,聖岳
+mount-hiuchi,Mount Hiuchi,Chubu,36.92271,138.06811,2462,https://en.wikipedia.org/wiki/Mount_Hiuchi,,,,火打山
+mount-hoo-kannon,Mount Hoo (Kannon),Chubu,35.70174,138.30476,2841,https://en.wikipedia.org/wiki/Mount_H%C5%8D%C5%8D,,,,鳳凰山; 観音ヶ岳
+mount-hotaka-okuhotaka,Mount Hotaka (Okuhotaka),Chubu,36.28921,137.64798,3190,https://www.alltrails.com/poi/japan/nagano/matsumoto/%E5%A5%A5%E7%A9%82%E9%AB%98%E5%B2%B3,,,,穂高岳; 奥穂高岳
+mount-jonen,Mount Jonen,Chubu,36.32553,137.7276,2857,https://en.wikipedia.org/wiki/Mount_J%C5%8Dnen,,,,常念岳
+mount-kaikoma,Mount Kaikoma,Chubu,35.75794,138.23681,2967,https://www.alltrails.com/trail/japan/yamanashi/sensui-pass-mount-kai-komagatake-kitazawa-pass,,,,甲斐駒ヶ岳; 駒ヶ岳
+mount-kasa,Mount Kasa,Chubu,36.3156,137.5503,2898,https://en.wikipedia.org/wiki/Mount_Kasa,,,,笠ヶ岳
+mount-kashimayari,Mount Kashimayari,Chubu,36.62457,137.74705,2889,https://en.wikipedia.org/wiki/Mount_Kashimayari,,,,鹿島槍ヶ岳
+mount-kinpu,Mount Kinpu,Chubu,35.87166,138.62551,2599,https://en.wikipedia.org/wiki/Mount_Kinpu,,,,金峰山
+kirigamine-kuruma,Kirigamine (Kuruma),Chubu,36.10292,138.19662,1925,https://en.wikipedia.org/wiki/Mount_Kirigamine,,,,霧ヶ峰; 車山
+mount-kisokoma,Mount Kisokoma,Chubu,35.78955,137.80456,2956,https://en.wikipedia.org/wiki/Mount_Kisokoma,,,,木曾駒ヶ岳; 駒ヶ岳
+mount-kita,Mount Kita,Chubu,35.67432,138.23881,3193,https://www.alltrails.com/trail/japan/yamanashi/mount-kitadake-hirogawara,12.1,1676,,北岳
+mount-kobushi,Mount Kobushi,Chubu,35.90918,138.72887,2475,https://en.wikipedia.org/wiki/Mount_Kobushi,,,,甲武信ヶ岳
+mount-kurobegoro,Mount Kurobegoro,Chubu,36.39258,137.53994,2840,https://en.wikipedia.org/wiki/Mount_Kurobegor%C5%8D,,,,黒部五郎岳
+mount-makihata,Mount Makihata,Chubu,36.97859,138.96442,1967,https://en.wikipedia.org/wiki/Mount_Makihata,,,,巻機山
+mount-mizugaki,Mount Mizugaki,Chubu,35.89349,138.59199,2230,https://en.wikipedia.org/wiki/Mount_Mizugaki,,,,瑞牆山
+mount-myoko,Mount Myoko,Chubu,36.8913,138.11348,2454,https://en.wikipedia.org/wiki/Mount_My%C5%8Dk%C5%8D,,,,妙高山
+mount-naeba,Mount Naeba,Chubu,36.84594,138.69032,2145,https://en.wikipedia.org/wiki/Mount_Naeba,,,,苗場山
+mount-norikura,Mount Norikura,Chubu,36.1065,137.55363,3026,https://en.wikipedia.org/wiki/Mount_Norikura,,,,乗鞍岳; 剣ヶ峰
+mount-ontake,Mount Ontake,Chubu,35.89299,137.48041,3067,https://en.wikipedia.org/wiki/Mount_Ontake,,,,御嶽山
+mount-senjo,Mount Senjo,Chubu,35.72008,138.1836,3033,https://en.wikipedia.org/wiki/Mount_Senj%C5%8D_(Akaishi),,,,仙丈ヶ岳
+mount-shiomi,Mount Shiomi,Chubu,35.5738,138.18308,3047,https://en.wikipedia.org/wiki/Mount_Shiomi,,,,塩見岳; 塩見岳 西峰
+mount-shirouma,Mount Shirouma,Chubu,36.75849,137.75854,2932,https://www.alltrails.com/trail/japan/nagano/mount-shirouma,13.4,1602,,白馬岳
+mount-suisho,Mount Suisho,Chubu,36.42637,137.60281,2986,https://en.wikipedia.org/wiki/Mount_Suisho,,,,水晶岳
+mount-takatsuma,Mount Takatsuma,Chubu,36.8001,138.05193,2353,https://en.wikipedia.org/wiki/Mount_Takatsuma,,,,高妻山
+mount-tateshina,Mount Tateshina,Chubu,36.10373,138.29509,2531,https://en.wikipedia.org/wiki/Mount_Tateshina,,,,蓼科山
+mount-tate-onanji,Mount Tate (Onanji),Chubu,36.57597,137.61991,3015,https://en.wikipedia.org/wiki/Mount_Tate,,,,立山; 大汝山
+mount-tekari,Mount Tekari,Chubu,35.33819,138.08379,2592,https://en.wikipedia.org/wiki/Mount_Tekari,,,,光岳
+mount-tsurugi-toyama,Mount Tsurugi (Toyama),Chubu,36.62334,137.61716,2999,https://en.wikipedia.org/wiki/Mount_Tsurugi_(Toyama),,,,剱岳
+mount-echigo-komagatake,Mount Echigo-Komagatake,Chubu,37.12364,139.07525,2003,https://en.wikipedia.org/wiki/Mount_Echigo-Komagatake,,,,魚沼駒ヶ岳; 駒ヶ岳
+mount-utsugi,Mount Utsugi,Chubu,35.71899,137.8171,2864,https://en.wikipedia.org/wiki/Mount_Utsugi,,,,空木岳
+mount-warusawa,Mount Warusawa,Chubu,35.50076,138.18242,3141,https://en.wikipedia.org/wiki/Mount_Warusawa,,,,悪沢岳
+mount-washiba,Mount Washiba,Chubu,36.40302,137.60524,2924,https://en.wikipedia.org/wiki/Mount_Washiba,,,,鷲羽岳
+mount-yake,Mount Yake,Chubu,36.22889,137.58824,2455,https://en.wikipedia.org/wiki/Mount_Yake,,,,焼岳
+mount-yakushi,Mount Yakushi,Chubu,36.46886,137.54481,2926,https://en.wikipedia.org/wiki/Mount_Yakushi,,,,薬師岳
+mount-yari,Mount Yari,Chubu,36.34198,137.64763,3180,https://www.alltrails.com/trail/japan/nagano/yarigatake-takaho-kamikochi-alpinist-loop,,,,槍ヶ岳
+yatsugatake-akadake,Yatsugatake (Akadake),Chubu,35.97081,138.37007,2899,https://en.wikipedia.org/wiki/Southern_Yatsugatake_Volcanic_Group,,,,八ヶ岳; 赤岳
+utsukushigahara-ogato,Utsukushigahara (Ogato),Chubu,36.22583,138.10744,2034,https://ja.wikipedia.org/wiki/%E7%BE%8E%E3%83%B6%E5%8E%9F,,,,美ヶ原; 王ヶ頭
+mount-arashima,Mount Arashima,Chubu,35.93435,136.60126,1523,https://en.wikipedia.org/wiki/Mount_Arashima,,,,荒島岳
+mount-aso-takadake,Mount Aso (Takadake),Western Japan,32.88437,131.10391,1592,https://www.alltrails.com/poi/japan/kumamoto/aso/%E9%98%BF%E8%98%87%E5%B1%B1,7.6,,Closed when volcanic activity rises.,阿蘇山; 高岳
+mount-daisen,Mount Daisen,Western Japan,35.37126,133.54635,1729,https://www.alltrails.com/trail/japan/tottori/mount-daisen,6.1,902,,大山; 剣ヶ峰
+mount-ibuki,Mount Ibuki,Western Japan,35.41777,136.40626,1377,https://en.wikipedia.org/wiki/Mount_Ibuki,,,,伊吹山
+mount-ishizuchi,Mount Ishizuchi,Western Japan,33.76778,133.1151,1982,https://en.wikipedia.org/wiki/Mount_Ishizuchi,,,,石鎚山
+mount-kaimon,Mount Kaimon,Western Japan,31.17996,130.52844,924,https://en.wikipedia.org/wiki/Mount_Kaimon,,,,開聞岳
+mount-kirishima-karakuni,Mount Kirishima (Karakuni),Western Japan,31.93421,130.86156,1700,https://en.wikipedia.org/wiki/Mount_Kirishima,,,,霧島山; 韓国岳
+mount-kuju-nakadake,Mount Kuju (Nakadake),Western Japan,33.086,131.24907,1791,https://en.wikipedia.org/wiki/Mount_Kuj%C5%AB,,,,九重山; 中岳
+mount-miyanoura,Mount Miyanoura,Western Japan,30.33612,130.50421,1936,https://www.alltrails.com/poi/japan/kagoshima--2/kumage-district/%E5%AE%AE%E4%B9%8B%E6%B5%A6%E5%B2%B3,,,,宮之浦岳
+odaigahara-hinodegatake,Odaigahara (Hinodegatake),Western Japan,34.18521,136.10919,1695,https://en.wikipedia.org/wiki/Mount_%C5%8Cdaigahara,,,,大台ヶ原山; Mt. Hinodegatake
+mount-omine-hakkyo,Mount Omine (Hakkyo),Western Japan,34.17359,135.90755,1915,https://en.wikipedia.org/wiki/Mount_%C5%8Cmine,,,,大峰山; 八経ヶ岳
+mount-sobo,Mount Sobo,Western Japan,32.82816,131.34705,1756,https://en.wikipedia.org/wiki/Mount_Sobo,,,,祖母山
+mount-tsurugi-tokushima,Mount Tsurugi (Tokushima),Western Japan,33.85358,134.09429,1955,https://en.wikipedia.org/wiki/Mount_Tsurugi_(Tokushima),,,,剣山

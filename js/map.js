@@ -44,9 +44,11 @@ const PIN = '<svg viewBox="0 0 13 14" width="26" height="28" shape-rendering="cr
 export class PeakMap {
   constructor(el, { theme, onSelect, onFail }) {
     this.onSelect = onSelect; this.marks = new Map(); this.names = []; this.theme = theme; this.tilted = true;
-    const small = matchMedia('(max-width: 820px)').matches;
+    const small = matchMedia('(max-width: 820px), (max-height: 520px) and (pointer: coarse)').matches; this.small = small;
     this.map = new ml.Map({
-      container: el, style: style(theme), center: [-115.33, 50.92], zoom: small ? 9.2 : 10, pitch: 48, bearing: -14, maxPitch: 75, minZoom: 2,
+      container: el, style: style(theme), center: [-115.33, 50.92], zoom: small ? 9.2 : 10, pitch: 48, bearing: -14, maxPitch: 75, minZoom: -1,
+      // the usual limit fills the height of the window with the world, which on a phone cuts off half the Seven Summits
+      transformConstrain: (c, zoom) => ({ center: new ml.LngLat(c.lng, Math.max(-82, Math.min(82, c.lat))), zoom: Math.max(zoom, -0.5) }),
       pixelRatio: small ? 0.75 : 0.5, canvasContextAttributes: { antialias: false }, attributionControl: { compact: true }, fadeDuration: 0,
     });
     this.map.addControl(new ml.NavigationControl({ visualizePitch: true }), 'top-right');
@@ -85,15 +87,32 @@ export class PeakMap {
   fit(peaks, duration = 900) {
     const pts = peaks.filter((p) => p.lat != null); if (!pts.length) return;
     const b = new ml.LngLatBounds(); pts.forEach((p) => b.extend([p.lon, p.lat]));
-    const w = this.map.getContainer().clientWidth;
-    const cam = this.map.cameraForBounds(b, { padding: { top: w > 820 ? 110 : 80, bottom: w > 820 ? 40 : 70, left: 40, right: 50 }, pitch: this.tilted ? 48 : 0, bearing: this.tilted ? -14 : 0, maxZoom: 12.5 });
-    if (cam) this.map.easeTo({ ...cam, zoom: Math.min(12.5, cam.zoom + (this.tilted ? 0.25 : 0)), pitch: this.tilted ? 48 : 0, duration });
+    const map = this.map, { clientWidth: W, clientHeight: H } = map.getContainer(); if (!W || !H) { this.unfitted = peaks; return; }   // hidden: do it when shown
+    const wide = b.getEast() - b.getWest() > 10 || b.getNorth() - b.getSouth() > 8, tilt = this.tilted && !wide;   // a tilted view of half the world shows nothing
+    const pad = this.small ? { top: 50, bottom: 40, left: 26, right: 26 } : { top: 115, bottom: 50, left: 50, right: 70 }, pitch = tilt ? 48 : 0, bearing = tilt ? -14 : 0;
+    let cam = map.cameraForBounds(b, { padding: pad, bearing, maxZoom: 12.5 }); if (!cam) return;
+    cam = { center: cam.center, zoom: cam.zoom, pitch, bearing };
+    if (tilt) {                                                    // cameraForBounds ignores the tilt, so measure where the pins land and correct
+      const was = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() };
+      for (let k = 0; k < 5; k++) {
+        map.jumpTo(cam); const q = pts.map((p) => map.project([p.lon, p.lat])), xs = q.map((v) => v.x), ys = q.map((v) => v.y);
+        const l = Math.min(...xs), r = Math.max(...xs), t = Math.min(...ys), u = Math.max(...ys);
+        const grow = Math.min((W - pad.left - pad.right) / Math.max(r - l, 1), (H - pad.top - pad.bottom) / Math.max(u - t, 1));
+        const mid = map.unproject([(l + r) / 2 + (pad.right - pad.left) / 2, (t + u) / 2 + (pad.bottom - pad.top) / 2]);
+        cam = { ...cam, center: mid, zoom: Math.min(12.5, map.getZoom() + Math.max(-2, Math.min(1, Math.log2(grow) * 0.9))) };
+      }
+      if (duration) map.jumpTo(was);
+    }
+    map.easeTo({ ...cam, duration });
   }
+
+  /** the map was hidden and is on the page again */
+  shown() { this.map.resize(); if (this.unfitted) { const p = this.unfitted; this.unfitted = null; if (!this.selected) this.fit(p, 0); } }
 
   select(id, fly = true) {
     this.selected = id; for (const [k, m] of this.marks) m.el.classList.toggle('on', k === id);
-    const m = this.marks.get(id);
-    if (m && fly) this.map.easeTo({ center: [m.peak.lon, m.peak.lat], zoom: Math.max(this.map.getZoom(), 12), pitch: this.tilted ? 62 : 0, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1300 });
+    const m = this.marks.get(id), { clientWidth: W, clientHeight: H } = this.map.getContainer(), off = !this.small ? [0, 0] : W > H ? [-W * 0.22, 0] : [0, -H * 0.22];   // clear of the card
+    if (m && fly) this.map.easeTo({ center: [m.peak.lon, m.peak.lat], zoom: Math.max(this.map.getZoom(), 12), pitch: this.tilted ? 62 : 0, offset: off, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1300 });
     this.declutter();
   }
 

@@ -9,24 +9,28 @@ const theme = () => document.documentElement.dataset.theme;
 const getJson = async (u) => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); };
 const niceDate = (d) => (d ? new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'short', day: 'numeric' }) : '');
 
-// the default list is read-only. The repository owner opens the page with #edit to update it.
+const phone = matchMedia('(max-width: 820px), (max-height: 520px) and (pointer: coarse)');   // same test as in style.css
+
+// the default lists are read-only. The repository owner opens the page with #edit to update the progress on the first one.
 const editing = location.hash === '#edit';
-let cfg, featured, published, gazetteer = [], cur, map, sel = null, view = 'map';
+// lists: every default list. featured: the first of them, the only one with published progress (its id in storage is 'featured').
+let cfg, lists, featured, published, gazetteer = [], cur, map, sel = null, view = 'map', cameFrom = null;
+const preset = (id) => lists.find((l) => l.id === id);
 
 // ---- which list is open ------------------------------------------------------
 const doneMap = (peaks) => Object.fromEntries(peaks.filter((p) => p.done).map((p) => [p.id, p.date || '']).sort((a, b) => a[0].localeCompare(b[0])));
 const same = (a, b) => { const k = Object.keys(a); return k.length === Object.keys(b).length && k.every((i) => i in b && a[i] === b[i]); };
 
-function featuredList() {
-  const mine = editing ? store.data.progress.featured : null, done = mine?.done ?? published.done, notes = editing ? store.data.progress.notes ?? {} : {};
-  return { id: 'featured', name: featured.name, peaks: featured.peaks.map((p) => ({ ...p, done: p.id in done, date: done[p.id] || '', note: notes[p.id] ?? '', tip: p.note })) };
+function presetList(id) {
+  const l = preset(id) ?? featured, edit = editing && l === featured, mine = edit ? store.data.progress.featured : null;
+  const done = mine?.done ?? published.done, notes = edit ? store.data.progress.notes ?? {} : {};
+  return { id: l.id, name: l.name, from: l.id, preset: true, peaks: l.peaks.map((p) => ({ ...p, done: p.id in done, date: done[p.id] || '', note: notes[p.id] ?? '', tip: p.note })) };
 }
 
 function openList(id, { fit = true } = {}) {
-  const own = store.data.lists.find((l) => l.id === id);
-  cur = own ?? featuredList(); sel = null; $('card').hidden = true;
-  store.data.active = cur.id; store.save(); if (location.hash.startsWith('#s=')) history.replaceState(null, '', location.pathname);
-  renderAll(fit);
+  cur = store.data.lists.find((l) => l.id === id) ?? presetList(id); sel = cameFrom = null; $('card').hidden = true;
+  store.data.active = cur.id; store.save(); if (/^#(s|list)=/.test(location.hash)) history.replaceState(null, '', location.pathname);
+  renderAll(fit); $('ledger').scrollTop = $('rows').scrollTop = $('wall').scrollTop = 0;
 }
 
 function persist() {
@@ -39,29 +43,42 @@ function persist() {
 }
 
 const uid = () => 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-function newList(name, peaks) { const l = { id: uid(), name: name.trim() || 'My peaks', peaks }; store.data.lists.push(l); openList(l.id); persist(); return l; }
+function newList(name, peaks, from) { const l = { id: uid(), name: name.trim() || 'My peaks', peaks, ...(from && { from }) }; store.data.lists.push(l); openList(l.id); persist(); return l; }
 
-/** Nobody edits the default list: the first change asks you to start your own. */
+/** Nobody edits a default list: the first change asks you to start your own. */
 function canEdit(then) {
   if (cur.id === 'shared') return dialog(`<h2>Save this list first</h2><p>You are looking at a list someone shared. Save a copy to change it.</p><div class="acts"><button type="button" class="hot" data-a="copy">Save a copy</button></div>`, { copy: () => { closeDialog(); newList(cur.name, cur.peaks); then(); } });
-  if (cur.id !== 'featured' || editing) return then();
-  dialog(`<h2>Start your own list</h2><p>You get your own copy of these ${cur.peaks.length} summits, with nothing ticked yet except what you just changed. It is saved in this browser.</p>
+  if (!cur.preset || (cur.id === 'featured' && editing)) return then();
+  const from = preset(cur.id), mine = store.data.lists.find((l) => source(l) === from), n = from.peaks.map(blankCopy).filter((p) => p.done).length;
+  if (mine) return dialog(`<h2>Use your own list</h2><p>This is a default list, and you already have your own copy: "${esc(mine.name)}".</p><div class="acts"><button type="button" class="hot" data-a="open">Open my list</button></div>`, { open: () => { closeDialog(); openList(mine.id); then(); } });
+  dialog(`<h2>Start your own list</h2><p>You get your own copy of these ${from.peaks.length} summits. ${n ? `The ${n} you ticked on your other lists ${n === 1 ? 'is' : 'are'} already ticked.` : 'Nothing is ticked yet except what you just changed.'} It is saved in this browser.</p>
     <div class="acts"><button type="button" class="hot" data-a="copy">Start my list</button></div>`, {
-    copy: () => { closeDialog(); newList('My ' + featured.name, featured.peaks.map(blankCopy)).copied = true; then(); },
+    copy: () => { closeDialog(); newList(/^The /.test(from.name) ? from.name.replace(/^The/, 'My') : 'My ' + from.name, from.peaks.map(blankCopy), from.id); then(); },
   });
 }
 
-const blankCopy = ({ note, ...p }) => ({ ...p, tip: note, done: false, date: '', note: '' });
-/** summits added to the default list after someone made their copy of it */
+// The same mountain has the same id on every default list, so a climb counts on all the lists a person owns.
+const mirror = (p) => { if (p.art && !cur.preset) for (const l of store.data.lists) for (const q of l === cur ? [] : l.peaks) if (q.art && q.id === p.id) { q.date = p.date || (p.done ? q.date : ''); q.done = p.done; } };
+const blankCopy = ({ note, ...p }) => { const t = store.data.lists.flatMap((l) => l.peaks).find((q) => q.art && q.id === p.id && q.done); return { ...p, tip: note, done: !!t, date: t?.date || '', note: '' }; };
+/** the default list an own list was copied from. Copies made before there were several lists did not write it down. */
+const source = (l) => {
+  if (l.from) return preset(l.from);
+  const have = new Set(l.peaks.map((p) => p.id)), n = featured.peaks.filter((p) => have.has(p.id)).length;
+  return l.copied || (n >= 50 && n > l.peaks.length * 0.8) ? featured : undefined;
+};
+/** summits added to a default list after someone made their copy of it */
 function newSummits(l) {
-  if (l.id === 'featured' || l.id === 'shared') return [];
-  const have = new Set(l.peaks.map((p) => p.id)), copied = l.copied ?? featured.peaks.filter((p) => have.has(p.id)).length >= 50;
-  return copied ? featured.peaks.filter((p) => !have.has(p.id) && !l.skip?.includes(p.id)) : [];
+  if (l.preset || l.id === 'shared') return [];
+  const have = new Set(l.peaks.map((p) => p.id));
+  return (source(l)?.peaks ?? []).filter((p) => !have.has(p.id) && !l.skip?.includes(p.id));
 }
 
 // `then` runs after the open list may have been swapped for a copy, so always look peaks up by id
 const peak = (id) => cur.peaks.find((p) => p.id === id);
-const setDone = (id, done) => canEdit(() => { const p = peak(id); if (!p) return; p.done = done; if (!done) p.date = ''; persist(); refresh(); if (done) toast(`${p.name} climbed. ${cur.peaks.filter((x) => x.done).length} of ${cur.peaks.length}.`); });
+const setDone = (id, done) => canEdit(() => {
+  const p = peak(id); if (!p) return; p.done = done; if (!done) p.date = '';
+  mirror(p); persist(); refresh(); if (done) toast(`${p.name} climbed. ${cur.peaks.filter((x) => x.done).length} of ${cur.peaks.length}.`);
+});
 
 // ---- pictures ------------------------------------------------------------------
 const artSrc = (p) => (p.art ? `assets/art/${p.id}.png` : '');
@@ -95,7 +112,7 @@ function renderRows() {
 
 function renderTally() {
   const done = cur.peaks.filter((p) => p.done), m = done.reduce((s, p) => s + (p.ele ?? 0), 0), top = done.reduce((a, p) => ((p.ele ?? 0) > (a?.ele ?? 0) ? p : a), null);
-  $('n-done').textContent = done.length; $('n-all').textContent = cur.peaks.length;
+  $('n-done').textContent = done.length; $('n-all').textContent = cur.peaks.length; $('tab-count').textContent = `${done.length}/${cur.peaks.length}`;
   $('n-sub').textContent = top ? `Highest: ${top.name}, ${top.ele.toLocaleString('en-CA')} m` : cur.peaks.length ? 'Tick your first one off' : '';
   // every summit is a little mountain, as tall as its real height
   const n = cur.peaks.length || 1, es = cur.peaks.map((p) => p.ele ?? 0).filter(Boolean), lo = Math.min(...es, 9000) - 350, hi = Math.max(...es, 1), w = 380 / n;
@@ -109,7 +126,8 @@ function renderTally() {
 
 function renderWall() {
   if (view !== 'wall') return;
-  $('wall').innerHTML = `<img class="hero" alt="Pixel art view north over the Spray Lakes Reservoir" src="assets/art/hero-${theme()}.png">` + shown().map((p) => `<button type="button" class="print" data-id="${esc(p.id)}">${artTag(p)}${p.done ? '<span class="stamp">Climbed</span>' : ''}<b>${esc(p.name)}</b><span>${esc(facts(p))}</span></button>`).join('');
+  const from = cur.id === 'shared' ? featured : source(cur) ?? featured;
+  $('wall').innerHTML = `<img class="hero" alt="Pixel art view for the list ${esc(from.name)}" src="assets/art/hero-${from === featured ? '' : from.id + '-'}${theme()}.png">` + shown().map((p) => `<button type="button" class="print" data-id="${esc(p.id)}">${artTag(p)}${p.done ? '<span class="stamp">Climbed</span>' : ''}<b>${esc(p.name)}</b><span>${esc(facts(p))}</span></button>`).join('');
   paintIn($('wall'));
 }
 
@@ -123,15 +141,15 @@ function renderCard() {
     <div class="row2"><button type="button" class="${p.done ? '' : 'hot'}" data-done>${p.done ? 'Mark as not climbed' : 'Mark as climbed'}</button>${safe ? `<a class="btn" href="${esc(safe)}" target="_blank" rel="noopener">${/alltrails\.com/.test(safe) ? 'AllTrails route' : 'More info'}</a>` : ''}</div>
     ${p.lat == null ? '<button type="button" data-place>Place it on the map</button>' : ''}
     ${p.done ? `<label>Date climbed<input type="date" data-date value="${esc(p.date)}"></label>` : ''}
-    ${cur.id !== 'shared' && (cur.id !== 'featured' || editing) ? `<label>Notes (only in this browser)<textarea data-note>${esc(p.note)}</textarea></label>` : ''}
-    ${cur.id !== 'featured' && cur.id !== 'shared' ? '<button type="button" data-del>Remove from this list</button>' : ''}</div>`;
+    ${cur.id !== 'shared' && (!cur.preset || (cur.id === 'featured' && editing)) ? `<label>Notes (only in this browser)<textarea data-note>${esc(p.note)}</textarea></label>` : ''}
+    ${!cur.preset && cur.id !== 'shared' ? '<button type="button" data-del>Remove from this list</button>' : ''}</div>`;
   paintIn(el);
 }
 
 function renderBanner() {
   const b = $('banner'); b.hidden = true;
   if (cur.id === 'shared') { b.hidden = false; b.innerHTML = `<p>You are viewing a shared list. It is not saved yet.</p><button type="button" class="hot" data-b="save">Save a copy</button><button type="button" data-b="home">Back to ${esc(featured.name)}</button>`; }
-  else if (newSummits(cur).length) { const n = newSummits(cur).length; b.hidden = false; b.innerHTML = `<p>${n} ${n === 1 ? 'summit has' : 'summits have'} been added to the default list since you copied it.</p><button type="button" class="hot" data-b="grow">Add to my list</button><button type="button" data-b="skip">No thanks</button>`; }
+  else if (newSummits(cur).length) { const n = newSummits(cur).length; b.hidden = false; b.innerHTML = `<p>${n} ${n === 1 ? 'summit has' : 'summits have'} been added to "${esc(source(cur).name)}" since you copied it.</p><button type="button" class="hot" data-b="grow">Add to my list</button><button type="button" data-b="skip">No thanks</button>`; }
   else if (cur.id === 'featured' && editing) {
     const now = doneMap(cur.peaks), dirty = !same(now, published.done), sent = dirty && store.data.progress.featured?.sent === JSON.stringify(now);
     if (dirty) { b.hidden = false; b.innerHTML = `<p>${sent ? 'Sent to GitHub. The public page updates about a minute after you submit the issue.' : 'You have changes to the public list that only this browser can see.'}</p><button type="button" class="${sent ? '' : 'hot'}" data-b="publish">${sent ? 'Send again' : 'Publish to the public page'}</button><button type="button" data-b="revert">Discard changes</button>`; }
@@ -139,26 +157,36 @@ function renderBanner() {
 }
 
 function renderLists() {
-  $('lists').innerHTML = `<option value="featured">${esc(featured.name)}</option>${cur.id === 'shared' ? `<option value="shared">${esc(cur.name)} (shared)</option>` : ''}${store.data.lists.map((l) => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('')}<option value="+">Add a new list...</option>`;
+  const opt = (l) => `<option value="${esc(l.id)}">${esc(l.name)}</option>`, group = (name, ls) => `<optgroup label="${esc(name)}">${ls.map(opt).join('')}</optgroup>`;
+  $('lists').innerHTML = (cur.id === 'shared' ? `<option value="shared">${esc(cur.name)} (shared)</option>` : '') + (store.data.lists.length ? group('Your lists', store.data.lists) : '')
+    + [...new Set(lists.map((l) => l.group))].map((g) => group(g, lists.filter((l) => l.group === g))).join('') + '<option value="+">Add a new list...</option>';
   $('lists').value = cur.id;
-  $('foot').innerHTML = cur.id === 'featured'
-    ? `${featured.peaks.filter((p) => /alltrails\.com/.test(p.url ?? '')).length} of these ${featured.peaks.length} summits have a public AllTrails route, found by web search on ${niceDate(featured.checked)}. Lengths are approximate. Check <a href="https://www.albertaparks.ca/parks/kananaskis/kananaskis-country/advisories-public-safety/" target="_blank" rel="noopener">closures and trail reports</a> before you go. Peaks &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.`
-    : `Saved only in this browser. <a href="#" data-f="csv">Download as CSV</a>${cur.id !== 'shared' ? ' · <a href="#" data-f="rename">Rename</a> · <a href="#" data-f="delete">Delete list</a>' : ''}<br>Peaks &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.`;
+  const l = cur.preset && preset(cur.id), link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+  const credit = `Peaks &copy; ${link('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors')}. Pictures drawn from ${link('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} and ${link('https://registry.opendata.aws/copernicus-dem/', 'Copernicus DEM')} &copy; DLR, Airbus.`;
+  const routes = l && l.peaks.filter((p) => /alltrails\.com/.test(p.url ?? '')).length;
+  $('foot').innerHTML = l
+    ? `${esc(l.about)} ${routes ? `${routes} of ${l.peaks.length} have a public AllTrails page, found by web search on ${niceDate(l.checked)}.` : 'No AllTrails pages were found for these, so the links go to Wikipedia.'} ${l.peaks.some((p) => p.km) ? 'Lengths are approximate.' : ''} ${l.check ? `Check ${link(...l.check)} before you go.` : ''} ${credit}`
+    : `Saved only in this browser. <a href="#" data-f="csv">Download as CSV</a>${cur.id !== 'shared' ? ' · <a href="#" data-f="rename">Rename</a> · <a href="#" data-f="delete">Delete list</a>' : ''}<br>${credit}`;
 }
 
 function refresh() { renderTally(); renderRows(); renderWall(); renderCard(); renderBanner(); map?.refresh(cur.peaks); }
 function renderAll(fit) { map?.setPeaks(cur.peaks, { fit }); renderLists(); refresh(); document.title = `${cur.name} | Summit Ledger`; }
 
 function select(id, fly = true) {
-  sel = id; if (view === 'wall' && id) setView('map');
-  document.querySelectorAll('.row').forEach((r) => { r.classList.toggle('on', r.dataset.id === id); if (r.dataset.id === id && innerWidth > 820) r.scrollIntoView({ block: 'nearest' }); });
-  renderCard(); map?.select(id, fly && !!id);
-  if (id && innerWidth <= 820) document.querySelector('.chart').scrollIntoView({ block: 'start' });
+  // on a phone the map covers the list: closing the card goes back to where you tapped the summit
+  const back = !id && phone.matches && view === 'map' ? cameFrom : null; if (id && view !== 'map') { const was = view; setView('map'); cameFrom = was; }
+  sel = id; let on;
+  document.querySelectorAll('.row').forEach((r) => { r.classList.toggle('on', r.dataset.id === id); if (r.dataset.id === id) on = r; });
+  if (on && !phone.matches) on.scrollIntoView({ block: 'nearest' });
+  renderCard(); map?.select(id, fly && !!id); if (back) setView(back);
 }
+/** map, list or wall. The list tab only exists on phones: on a wide screen the list is always beside the map or the gallery. */
 function setView(v) {
-  view = v; $('wall').hidden = v !== 'wall'; document.querySelector('.chart').hidden = v === 'wall';
-  $('view-map').setAttribute('aria-pressed', v === 'map'); $('view-wall').setAttribute('aria-pressed', v === 'wall'); renderWall(); if (v === 'map') map?.map.resize();
+  view = v; cameFrom = null; document.querySelector('.sheet').dataset.view = v; $('wall').hidden = v !== 'wall';
+  for (const k of ['map', 'list', 'wall']) $('view-' + k).setAttribute('aria-pressed', v === k);
+  renderWall(); if (v === 'map') map?.shown();
 }
+const menu = (open) => { $('tools').classList.toggle('open', open); $('menu').setAttribute('aria-expanded', open); };
 
 // ---- dialogs and messages ----------------------------------------------------------
 function dialog(html, acts = {}, ready) {
@@ -178,7 +206,7 @@ function dropzone(el, then) {
 
 // ---- adding a list --------------------------------------------------------------------
 function importDialog(prefill = '') {
-  const own = cur.id !== 'shared' && (cur.id !== 'featured');
+  const own = cur.id !== 'shared' && !cur.preset;
   dialog(`<h2>Add a list</h2>
     <div class="box" id="drop"><p>Drop a CSV, TXT or JSON file here, or choose one. In Excel or Google Sheets, save as CSV first.</p><div class="acts"><button type="button" data-a="file">Choose a file</button><button type="button" data-a="sample">Get a sample CSV</button></div></div>
     <label class="field">Or type or paste one summit per line<textarea id="txt" spellcheck="false" placeholder="Mount Temple, done, 2026-08-14&#10;Mount Assiniboine, to climb&#10;[x] Ha Ling Peak">${esc(prefill)}</textarea></label>
@@ -210,15 +238,17 @@ async function lookup(name) {
   return { name: h.name || name, lat: +(+h.lat).toFixed(5), lon: +(+h.lon).toFixed(5), ele: Math.round(parseFloat(h.extratags?.ele)) || null, where: h.display_name.split(', ').slice(1).filter((s) => !/^[A-Z0-9 -]*\d[A-Z0-9 -]*$/.test(s)).slice(-3).join(', ') };
 }
 
-/** list on this page first, then the bundled Rockies peaks, then OpenStreetMap search at one request a second */
+/** default lists first, then the bundled Rockies peaks, then OpenStreetMap search at one request a second */
 async function locate(rows, btn) {
-  const inFeat = matcher(featured.peaks), inGaz = matcher(gazetteer.map(([name, lat, lon, ele]) => ({ name, lat, lon, ele }))), out = []; let asked = 0;
+  // names repeat around the world, so the default list that knows the most of them gets the first say
+  const inLists = lists.map((l) => { const find = matcher(l.peaks); return { l, find, n: rows.filter((r) => find(r.name)).length }; }).filter((m) => m.n).sort((a, b) => b.n - a.n);
+  const inGaz = matcher(gazetteer.map(([name, lat, lon, ele]) => ({ name, lat, lon, ele }))), out = []; let asked = 0;
   btn.disabled = true;
   for (const [i, r] of rows.entries()) {
     btn.textContent = `Finding ${i + 1} of ${rows.length}...`;
-    const f = inFeat(r.name), g = f ? null : inGaz(r.name); let hit = null;
+    const m = inLists.find((x) => x.find(r.name)), f = m?.find(r.name), g = f ? null : inGaz(r.name); let hit = null;
     if (r.lat != null) hit = { lat: r.lat, lon: r.lon, ele: r.ele, where: 'from your file' };
-    else if (f) { const { note, ...rest } = f; hit = { ...rest, tip: note, where: f.area + ', Alberta' }; }
+    else if (f) { const { note, ...rest } = f; hit = { ...rest, tip: note, where: [...new Set([f.area, m.l.region])].join(', ') }; }
     else if (g) hit = { ...g, where: 'Canadian Rockies' };
     else if (asked < 150) { if (asked++) await sleep(1100); try { hit = await lookup(r.name); } catch { /* offline or busy: leave unplaced */ } }
     if (!$('dlg').open) throw new Error('cancelled');
@@ -282,7 +312,7 @@ async function readTracks(files) {
   dialog(`<h2>${reached || 'No'} ${reached === 1 ? 'summit' : 'summits'} reached</h2>${skip}${list.length > reached ? '<p class="warn">Near misses are listed last and start unticked. Tick them only if you stood on top.</p>' : ''}${list.some((h) => !h.recorded) ? '<p class="warn">Files with no times may be planned routes, not hikes you recorded. Those start unticked.</p>' : ''}
     <div class="found">${list.map((h, i) => `<div><input type="checkbox" data-i="${i}" ${h.recorded && !h.near ? 'checked' : ''} aria-label="Tick off ${esc(h.peak.name)}"><span>${esc(h.peak.name)}<br><small>${esc(h.file)}, ${h.near ? `near miss, ${h.metres} m away` : `passed within ${h.metres} m`}</small></span><small>${h.peak.done ? 'already climbed' : esc(niceDate(h.date) || 'no date')}</small></div>`).join('')}</div>
     <div class="acts"><button type="button" class="hot" data-a="ok">Tick these off</button></div>`, {
-    ok: () => { const pick = [...$('dlg').querySelectorAll('[data-i]:checked')].map((c) => list[+c.dataset.i]); closeDialog(); if (pick.length) canEdit(() => { applyHits(cur.peaks, pick); persist(); refresh(); toast(`${pick.length} ticked off.`); }); },
+    ok: () => { const pick = [...$('dlg').querySelectorAll('[data-i]:checked')].map((c) => list[+c.dataset.i]); closeDialog(); if (pick.length) canEdit(() => { applyHits(cur.peaks, pick); pick.map((h) => peak(h.id)).filter(Boolean).forEach(mirror); persist(); refresh(); toast(`${pick.length} ticked off.`); }); },
   });
 }
 const applyHits = (peaks, hits) => hits.filter((h) => { const p = peaks.find((x) => x.id === h.id); if (!p || (p.done && p.date)) return false; p.done = true; p.date = h.date || p.date; return true; });
@@ -294,7 +324,7 @@ async function scanFolder(dir, loud) {
     try { const t = parseTrack(await f.text()); if (t.recorded) tracks.push(t); } catch { bad++; } seen.add(key); } } };
   try { await walk(dir, 0, ''); } catch { return loud && toast('That folder could not be read. Link it again.'); }
   // every list this person owns is kept up to date, not only the open one
-  const before = JSON.stringify([store.data.lists, store.data.progress]), feat = editing ? (cur.id === 'featured' ? cur : featuredList()) : null, names = new Set();
+  const before = JSON.stringify([store.data.lists, store.data.progress]), feat = editing ? (cur.id === 'featured' ? cur : presetList('featured')) : null, names = new Set();
   for (const l of [...store.data.lists, ...(feat ? [feat] : [])]) {
     const best = new Map(); for (const t of tracks) for (const h of summitsOn(t.points, l.peaks)) { const o = best.get(h.peak.id); if (!o || h.date < o.date) best.set(h.peak.id, { ...h, id: h.peak.id }); }
     applyHits(l.peaks, [...best.values()]).forEach((h) => names.add(h.peak.name));
@@ -307,9 +337,9 @@ async function scanFolder(dir, loud) {
 
 // ---- share and publish --------------------------------------------------------------------------
 async function shareDialog() {
-  const base = location.origin + location.pathname, isPublic = cur.id === 'featured' && same(doneMap(cur.peaks), published.done);
-  const url = isPublic ? base : `${base}#s=${await packList(cur.name, cur.peaks)}`;
-  dialog(`<h2>Share "${esc(cur.name)}"</h2><p>${isPublic ? 'This is the public page.' : 'The link holds a snapshot of the list: names, status and dates. Notes are left out. Send a new link after you climb more.'}</p>
+  const base = location.origin + location.pathname, isPublic = cur.preset && (cur.id !== 'featured' || same(doneMap(cur.peaks), published.done));
+  const url = isPublic ? base + (cur.id === 'featured' ? '' : `#list=${cur.id}`) :`${base}#s=${await packList(cur.name, cur.peaks)}`;
+  dialog(`<h2>Share "${esc(cur.name)}"</h2><p>${isPublic ? 'This link opens the default list.' : 'The link holds a snapshot of the list: names, status and dates. Notes are left out. Send a new link after you climb more.'}</p>
     <label class="field">Link<input type="text" id="url" readonly value="${esc(url)}"></label><div class="acts"><button type="button" class="hot" data-a="copy">Copy link</button><button type="button" data-a="csv">Download as CSV</button></div>`, {
     copy: async () => { try { await navigator.clipboard.writeText(url); toast('Link copied.'); } catch { $('url').select(); toast('Press Ctrl+C to copy.'); } }, csv: saveCsv,
   }, () => $('url').select());
@@ -327,7 +357,11 @@ function publish() {
 function wire() {
   $('lists').onchange = (e) => { const v = e.target.value; if (v === '+') { e.target.value = cur.id; importDialog(); } else if (v !== 'shared') openList(v); };
   $('open-import').onclick = () => importDialog(); $('open-sync').onclick = syncDialog; $('open-share').onclick = shareDialog;
-  $('view-map').onclick = () => setView('map'); $('view-wall').onclick = () => setView('wall');
+  $('view-map').onclick = () => setView('map'); $('view-list').onclick = () => setView('list'); $('view-wall').onclick = () => setView('wall');
+  $('menu').onclick = () => menu(!$('tools').classList.contains('open'));
+  document.addEventListener('click', (e) => { if (!e.target.closest('#menu')) menu(false); });
+  document.querySelector('.skip').onclick = () => phone.matches && setView('list');
+  phone.addEventListener('change', () => { if (!phone.matches && view === 'list') setView('map'); else map?.map.resize(); });
   $('fit').onclick = () => map?.fit(cur.peaks); $('tilt').onclick = (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); map?.tilt(on); };
   const label = () => { $('theme').textContent = theme() === 'day' ? 'Night' : 'Day'; }; label();
   $('theme').onclick = () => { const t = theme() === 'day' ? 'night' : 'day'; document.documentElement.dataset.theme = t; store.data.theme = t; store.save(); label(); map?.setTheme(t); renderWall(); };
@@ -348,12 +382,12 @@ function wire() {
   };
   $('card').onchange = (e) => {
     const p = peak(sel); if (!p) return;
-    if (e.target.matches('[data-date]')) { const v = cleanDate(e.target.value); canEdit(() => { const q = peak(p.id); if (!q) return; q.done = true; q.date = v; persist(); refresh(); }); }
+    if (e.target.matches('[data-date]')) { const v = cleanDate(e.target.value); canEdit(() => { const q = peak(p.id); if (!q) return; q.done = true; q.date = v; mirror(q); persist(); refresh(); }); }
     if (e.target.matches('[data-note]')) { p.note = e.target.value.slice(0, 500); persist(); }
   };
   $('banner').onclick = (e) => {
     const b = e.target.closest('[data-b]')?.dataset.b;
-    if (b === 'grow') { cur.peaks.push(...newSummits(cur).map(blankCopy)); cur.copied = true; persist(); renderAll(true); }
+    if (b === 'grow') { const l = source(cur); cur.peaks.push(...newSummits(cur).map(blankCopy)); cur.from = l.id; persist(); renderAll(true); }
     if (b === 'skip') { cur.skip = [...(cur.skip ?? []), ...newSummits(cur).map((p) => p.id)]; persist(); renderBanner(); }
     if (b === 'save') newList(cur.name, cur.peaks); if (b === 'home') openList('featured'); if (b === 'publish') publish();
     if (b === 'revert') { const was = store.data.progress.featured; delete store.data.progress.featured; store.save(); openList('featured', { fit: false }); toast('Changes discarded.', 'Undo', () => { store.data.progress.featured = was; store.save(); openList('featured', { fit: false }); }); }
@@ -363,14 +397,15 @@ function wire() {
     if (f === 'rename') dialog(`<h2>Rename list</h2><label class="field">Name<input type="text" id="lname" maxlength="60" value="${esc(cur.name)}"></label><div class="acts"><button type="button" class="hot" data-a="ok">Rename</button></div>`, { ok: () => { cur.name = $('lname').value.trim() || cur.name; closeDialog(); persist(); renderAll(false); } });
     if (f === 'delete') { const l = cur, i = store.data.lists.indexOf(l); store.data.lists.splice(i, 1); openList('featured'); toast(`"${l.name}" deleted.`, 'Undo', () => { store.data.lists.splice(i, 0, l); openList(l.id); }); }
   };
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sel && !$('dlg').open) select(null); });
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || $('dlg').open) return; if ($('tools').classList.contains('open')) { menu(false); $('menu').focus(); } else if (sel) select(null); });
   window.addEventListener('hashchange', openShared);
 }
 
 async function openShared() {
+  const direct = location.hash.match(/^#list=([a-z0-9-]+)$/)?.[1]; if (direct && preset(direct)) { openList(direct); return true; }
   if (!location.hash.startsWith('#s=')) return false;
   try {
-    const { name, peaks } = await unpackList(location.hash.slice(3)), at = new Map(featured.peaks.map((p) => [`${p.lat},${p.lon}`, p])), ids = new Set();
+    const { name, peaks } = await unpackList(location.hash.slice(3)), at = new Map(lists.flatMap((l) => l.peaks).map((p) => [`${p.lat},${p.lon}`, p])), ids = new Set();
     const rows = parseList(JSON.stringify(peaks.map((p) => ({ ...p, status: p.status ? 'done' : 'to climb' }))));   // same checks as an upload
     cur = { id: 'shared', name: name.slice(0, 60), peaks: rows.map((r) => { const f = at.get(`${r.lat},${r.lon}`); let id = f?.id ?? slug(r.name); while (ids.has(id)) id += '-b'; ids.add(id); const { note, ...base } = f ?? {}; return { ...base, ...r, art: !!f && id === f.id, tip: note, note: '', id, done: !!r.status }; }) };
     sel = null; $('card').hidden = true; renderAll(true); return true;
@@ -379,21 +414,21 @@ async function openShared() {
 
 async function start() {
   store.load();
-  try { [cfg, featured, published, gazetteer] = await Promise.all(['config.json', 'data/spray-lakes.json', 'data/progress.json', 'data/gazetteer.json'].map(getJson)); }
+  try { [cfg, lists, published, gazetteer] = await Promise.all(['config.json', 'data/lists.json', 'data/progress.json', 'data/gazetteer.json'].map(getJson)); featured = lists[0]; featured.id = 'featured'; }
   catch (e) { console.error(e); $('rows').innerHTML = '<div class="empty"><p>The summit list could not be loaded. Check your connection and reload.</p></div>'; return; }
   // earlier versions let a browser edit the default list in place: move that work to a list of its own
   if (store.data.owner !== undefined) {
     const { featured: f, notes = {} } = store.data.progress, was = store.data.owner; delete store.data.owner;
     if (was && ((f && !same(f.done, published.done)) || Object.keys(notes).length)) {
-      const done = f?.done ?? published.done, l = { id: uid(), name: 'My ' + featured.name, copied: true, peaks: featured.peaks.map((p) => ({ ...blankCopy(p), done: p.id in done, date: done[p.id] || '', note: notes[p.id] ?? '' })) };
+      const done = f?.done ?? published.done, l = { id: uid(), name: 'My ' + featured.name, from: 'featured', peaks: featured.peaks.map((p) => ({ ...blankCopy(p), done: p.id in done, date: done[p.id] || '', note: notes[p.id] ?? '' })) };
       store.data.lists.push(l); store.data.active = l.id; store.data.progress = {};
     }
     store.save();
   }
   const mine = store.data.progress.featured;   // forget local edits once the public page has caught up
   if (mine && (same(mine.done, published.done) || (mine.sent === JSON.stringify(mine.done) && published.updated !== mine.base))) { delete store.data.progress.featured; store.save(); }
-  wire();
-  const own = store.data.lists.find((l) => l.id === store.data.active); cur = (editing ? null : own) ?? featuredList();
+  wire(); setView('map');
+  cur = editing ? presetList('featured') : store.data.lists.find((l) => l.id === store.data.active) ?? presetList(store.data.active);
   if (!(await openShared())) renderAll(false);
   try {
     const { PeakMap } = await import('./map.js'); const fail = () => { $('map-fail').hidden = false; };

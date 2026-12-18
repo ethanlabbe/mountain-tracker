@@ -23,11 +23,42 @@ with sync_playwright() as p:
         g.on("pageerror", lambda e: errs.append(str(e))); g.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
         g.goto(URL + at); g.wait_for_selector(".row"); return g
     g = page()
-    peaks = {q["id"]: q for q in g.evaluate("fetch('data/spray-lakes.json').then(r=>r.json())")["peaks"]}
+    lists = g.evaluate("fetch('data/lists.json').then(r=>r.json())"); peaks = {q["id"]: q for q in lists[0]["peaks"]}
     ok("Ethan" not in g.locator("body").inner_text() + g.title() and g.locator("#cart-title").inner_text() == "Canmore and Spray Lakes", "title is right and carries no personal name")
     ok(g.locator(".row").count() == len(peaks) == 75, "75 summits listed")
     g.wait_for_function("window.__map && __map.map.loaded()", timeout=60000); ok(g.locator(".pin").count() == 75, "75 pins on the map")
-    missing = g.evaluate("Promise.all([...document.querySelectorAll('.row img')].map(i=>fetch(i.src).then(r=>r.ok?0:i.src))).then(a=>a.filter(Boolean))"); ok(not missing, "every portrait exists")
+    files = [f"assets/art/{i}.png" for i in {q["id"] for l in lists for q in l["peaks"]}] + [f"assets/art/hero{'' if i == 0 else '-' + l['id']}-{t}.png" for i, l in enumerate(lists) for t in ("day", "night")]
+    missing = g.evaluate("async(a)=>{const bad=[];for(let i=0;i<a.length;i+=40)await Promise.all(a.slice(i,i+40).map(u=>fetch(u).then(r=>{if(!r.ok)bad.push(u)})));return bad}", files); ok(not missing, f"all {len(files)} pictures exist {missing[:3]}")
+
+    # the other default lists
+    ok(len(lists) == 16 and all(q.get("art") and q["ele"] and q["area"] for l in lists for q in l["peaks"]), "16 default lists, every summit with a picture, a height and an area")
+    ok(g.locator("#lists optgroup").count() == 3 and g.locator("#lists optgroup option").count() == 16, "list menu is in three groups")
+    def inside(g): return g.evaluate("()=>{const b=document.querySelector('#map').getBoundingClientRect();return [...document.querySelectorAll('.pin')].every(e=>{const r=e.getBoundingClientRect();return r.left>b.left-6&&r.right<b.right+6&&r.top>b.top-6&&r.bottom<b.bottom+6})}")
+    bad = []
+    for l in lists[1:]:
+        g.select_option("#lists", l["id"]); g.wait_for_timeout(1500)
+        if g.locator(".row").count() != len(l["peaks"]) or g.locator(".pin").count() != len(l["peaks"]) or g.locator("#cart-title").inner_text() != l["name"] or not inside(g): bad.append(l["id"])
+    ok(not bad, "every list shows all its rows, with all its pins in view " + str(bad))
+    h = page("#list=alps-4000"); ok(h.locator(".row").count() == 82, "a link can open a default list")
+    h.click("#open-share"); ok(h.input_value("#url").endswith("#list=alps-4000"), "and Share gives that link"); h.click("#dlg .x")
+    h.locator(".row[data-id=mont-blanc] .tick").click(); h.click("[data-a=copy]"); ok(h.locator("#lists option:checked").inner_text() == "My Alps 4,000 m Peaks" and h.locator("#n-done").inner_text() == "1", "other lists also become your own on the first tick")
+    h.select_option("#lists", "seven-summits"); ok(h.locator("#n-done").inner_text() == "0", "the default list itself does not change")
+    h.locator(".row[data-id=kilimanjaro] .tick").click(); said = h.locator("#dlg").inner_text(); h.click("[data-a=copy]"); ok("already ticked" in said and h.locator("#n-done").inner_text() == "2", "a climb already ticked elsewhere comes along")
+    h.locator(".row[data-id=mont-blanc] .tick").click(); h.select_option("#lists", label="My Alps 4,000 m Peaks"); ok(h.locator("#n-done").inner_text() == "0", "the same mountain stays in step on all your lists")
+    h.reload(); h.wait_for_selector(".row"); ok(h.locator("#banner").is_hidden(), "a fresh copy is not told about new summits"); h.context.close()
+
+    # phone
+    c = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, color_scheme="light"); m = c.new_page(); m.on("pageerror", lambda e: errs.append(str(e)))
+    m.goto(URL); m.wait_for_selector(".pin", state="attached"); m.wait_for_timeout(1500); seen = lambda s: m.locator(s).is_visible()
+    ok(seen("#map") and not seen("#ledger") and not seen("#open-sync") and inside(m), "phone opens on the map, with the tools tucked away"); m.screenshot(path=f"{OUT}/m-map.png")
+    ok(m.evaluate("document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight"), "the page itself does not scroll")
+    m.click("#menu"); ok(all(seen("#" + i) for i in ("open-import", "open-sync", "open-share", "theme")), "the menu holds the tools"); m.click("#open-share"); ok(not seen("#open-sync") and seen("#dlg"), "and closes when one is picked"); m.click("#dlg .x")
+    m.click("#view-list"); ok(seen("#ledger") and not seen("#map"), "list tab"); m.evaluate("document.querySelector('#ledger').scrollTop=700"); m.wait_for_timeout(300); m.screenshot(path=f"{OUT}/m-list.png")
+    at = m.evaluate("document.querySelector('#ledger').scrollTop"); m.locator(".row[data-id=mount-kidd] [data-open]").click(); m.wait_for_timeout(2500); ok(seen("#card") and seen("#map"), "tapping a summit shows it on the map"); m.screenshot(path=f"{OUT}/m-card.png")
+    m.click("#card .x"); ok(seen("#ledger") and m.evaluate("document.querySelector('#ledger').scrollTop") > 0 and at > 0, "closing it goes back to the same place in the list")
+    small = m.evaluate("[...document.querySelectorAll('.seg button,#menu,.filters select,.filters input,.tick')].filter(e=>{const r=e.getBoundingClientRect();return r.height&&r.height<40}).length"); ok(small == 0, "touch targets are at least 40 px tall")
+    m.select_option("#lists", "seven-summits"); m.click("#view-map"); m.wait_for_timeout(1500); ok(inside(m), "a list chosen on another tab fits the map when you get there"); m.click("#view-wall"); m.wait_for_timeout(1200); m.screenshot(path=f"{OUT}/m-wall.png"); c.close()
+    g.select_option("#lists", "featured")
 
     # unit checks on the parsers
     r = g.evaluate("""async()=>{const m=await import('./js/parse.js');return [
@@ -53,14 +84,15 @@ with sync_playwright() as p:
     # upload: local names, live OpenStreetMap lookup, coordinates, unknown
     g.click("#open-import"); g.set_input_files("#file", []) if False else None
     with g.expect_file_chooser() as fc: g.click("[data-a=file]")
-    fc.value.set_files({"name": "big goals.csv", "mimeType": "text/csv", "buffer": "name,status,date,lat,lon,elevation\nHa Ling,done,2026-07-18,,,\nMount Temple,to climb,,,,\nMount Yamnuska,to climb,,,,\nMy hill,to climb,,51.05,-115.3,1650\nZzqx Nonsense Peak,to climb,,,,\n<img src=x onerror=window.pwn=1>,to climb,,51,-115,\n".encode()})
+    fc.value.set_files({"name": "big goals.csv", "mimeType": "text/csv", "buffer": "name,status,date,lat,lon,elevation\nHa Ling,done,2026-07-18,,,\nMount Temple,to climb,,,,\nMount Allenby,to climb,,,,\nMy hill,to climb,,51.05,-115.3,1650\nZzqx Nonsense Peak,to climb,,,,\n<img src=x onerror=window.pwn=1>,to climb,,51,-115,\n".encode()})
     g.wait_for_function("document.querySelector('#txt').value.length>50"); g.click("[data-a=go]"); g.wait_for_selector(".found", timeout=60000)
     found = g.locator(".found").inner_text(); ok("Three Sisters" in found or "Canmore South" in found, "matched from the bundled list"); ok("Canadian Rockies" in found, "matched from the bundled Rockies peaks"); ok(found.count("not found") == 1, "unknown name reported as not found")
     g.screenshot(path=f"{OUT}/t-import.png"); g.click("[data-a=add]"); g.wait_for_timeout(2500)
     ok(g.locator("#lists option:checked").inner_text() == "big goals" and g.locator(".row").count() == 6, "new list named after the file")
     t = g.evaluate("JSON.parse(localStorage['summit-ledger.v1']).lists.at(-1).peaks"); tm = next(x for x in t if x["name"] == "Mount Temple"); ok(tm["lat"] and abs(tm["lat"] - 51.351) < .02 and abs(tm["lon"] + 116.206) < .03, f"Mount Temple found at {tm['lat']}, {tm['lon']}, {tm['ele']} m")
     ok(not g.evaluate("window.pwn"), "HTML in an uploaded name is not executed")
-    g.locator(".row", has_text="Mount Temple").locator("[data-open]").click(); g.wait_for_function("document.querySelector('#card img').src.length>2000", timeout=60000); g.wait_for_timeout(3500); g.screenshot(path=f"{OUT}/t-temple.png"); ok(True, "portrait painted in the browser for an uploaded peak")
+    ok(tm["art"], "an uploaded name picks up the ready-made portrait of a default list")
+    g.locator(".row", has_text="My hill").locator("[data-open]").click(); g.wait_for_function("document.querySelector('#card img').src.length>2000", timeout=60000); g.wait_for_timeout(3500); g.screenshot(path=f"{OUT}/t-temple.png"); ok(True, "portrait painted in the browser for an uploaded peak")
 
     # share link
     g.click("#open-share"); link = g.input_value("#url"); g.click("#dlg .x"); h = page(); h.goto(link); h.wait_for_selector("#banner:not([hidden])")

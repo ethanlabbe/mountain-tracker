@@ -2,7 +2,7 @@
 import datetime, json, os, re, sys
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
-known = {p["id"] for p in json.loads((R / "data/spray-lakes.json").read_text("utf8"))["peaks"]}
+known = {p["id"] for p in json.loads((R / "data/lists.json").read_text("utf8"))[0]["peaks"]}
 block = re.search(r"```\s*\n(.*?)\n```", os.environ["BODY"].replace("\r", ""), re.S)
 if not block: sys.exit("no progress block in the issue")
 done = {}

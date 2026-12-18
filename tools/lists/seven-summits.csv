@@ -1,0 +1,10 @@
+id,name,area,lat,lon,ele,url,km,gain,note,aliases
+mount-everest,Mount Everest,Asia,27.98806,86.92521,8849,https://en.wikipedia.org/wiki/Mount_Everest,,,,
+aconcagua,Aconcagua,South America,-32.65315,-70.01196,6961,https://www.alltrails.com/trail/argentina/mendoza/cerro-aconcagua-sendero-largo,70.8,4349,An expedition of two to three weeks.,
+denali,Denali,North America,63.06911,-151.00624,6190,https://en.wikipedia.org/wiki/Denali,,,,
+kilimanjaro,Kilimanjaro,Africa,-3.07641,37.354,5895,https://www.alltrails.com/poi/tanzania/kilimanjaro/stella-punkt/uhuru-peak,61.0,5155,"Figures are for the Machame Route, 6 to 7 days.",Uhuru Peak
+mount-elbrus,Mount Elbrus,Europe,43.35241,42.43784,5642,https://en.wikipedia.org/wiki/Mount_Elbrus,,,,
+mont-blanc,Mont Blanc,Europe,45.83271,6.86517,4806,https://www.alltrails.com/trail/france/haute-savoie/mont-blanc-par-le-bellevue,,,Counts as Europe's highest on lists that leave out the Caucasus.,
+mount-vinson,Mount Vinson,Antarctica,-78.5254,-85.61739,4892,https://en.wikipedia.org/wiki/Vinson_Massif,,,,
+puncak-jaya,Puncak Jaya,Oceania,-4.0786,137.15861,4884,https://en.wikipedia.org/wiki/Puncak_Jaya,,,The choice on the Messner list.,Carstensz Pyramid
+mount-kosciuszko,Mount Kosciuszko,Oceania,-36.45583,148.26351,2228,https://www.alltrails.com/trail/australia/new-south-wales/eagles-nest-to-kosciusko-summit,12.9,,The choice on the Bass list. The route starts from the top of the chairlift.,

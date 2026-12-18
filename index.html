@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Summit Ledger: Canmore and Spray Lakes</title>
-<meta name="description" content="A pixel-art map and checklist of the summits around Canmore and Spray Lakes. Track your own peaks too.">
+<meta name="description" content="A pixel-art map and checklist of the summits around Canmore and Spray Lakes, with lists from the Rockies to the Himalaya. Track your own peaks too.">
 <meta property="og:title" content="Summit Ledger: Canmore and Spray Lakes">
 <meta property="og:description" content="A pixel-art map and checklist of summits. Track your own peaks too.">
 <meta property="og:image" content="https://ethanlabbe.github.io/mountain-tracker/assets/art/social.png">
@@ -23,10 +23,11 @@
 <a class="skip" href="#ledger">Skip to the summit list</a>
   <main class="sheet">
     <header class="bar">
-      <h1 class="brand"><svg viewBox="0 0 16 12" width="32" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 2h1v1h1v1h1v1h1V4h1V3h1v1h1v1h1v2h1v2h1v2h1v1H0v-1h1V9h1V7h1V5h1V3h1z"/></svg>Summit Ledger</h1>
+      <h1 class="brand"><svg viewBox="0 0 16 12" width="32" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 2h1v1h1v1h1v1h1V4h1V3h1v1h1v1h1v2h1v2h1v2h1v1H0v-1h1V9h1V7h1V5h1V3h1z"/></svg><span>Summit Ledger</span></h1>
       <label class="pick"><span class="sr">Choose a list</span><select id="lists"></select></label>
-      <nav class="tools" aria-label="Tools">
-        <div class="seg" role="group" aria-label="View"><button type="button" id="view-map" aria-pressed="true">Map</button><button type="button" id="view-wall" aria-pressed="false">Gallery</button></div>
+      <div class="seg" role="group" aria-label="View"><button type="button" id="view-map" aria-pressed="true">Map</button><button type="button" id="view-list" aria-pressed="false">List <small id="tab-count"></small></button><button type="button" id="view-wall" aria-pressed="false">Gallery</button></div>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="tools">Menu</button>
+      <nav class="tools" id="tools" aria-label="Tools">
         <button type="button" id="open-import">Add a list</button>
         <button type="button" id="open-sync">AllTrails sync</button>
         <button type="button" id="open-share">Share</button>

@@ -1,0 +1,9 @@
+id,name,area,lat,lon,ele,url,km,gain,note,aliases
+k2,K2,Asia,35.88165,76.51347,8611,https://en.wikipedia.org/wiki/K2,,,,
+ojos-del-salado,Ojos del Salado,South America,-27.10954,-68.54148,6893,https://en.wikipedia.org/wiki/Ojos_del_Salado,,,,
+mount-logan,Mount Logan,North America,60.56785,-140.40569,5959,https://en.wikipedia.org/wiki/Mount_Logan,,,,
+dykh-tau,Dykh-Tau,Europe,43.05222,43.13318,5205,https://en.wikipedia.org/wiki/Dykh-Tau,,,,
+mount-kenya,Mount Kenya,Africa,-0.15271,37.30921,5199,https://en.wikipedia.org/wiki/Mount_Kenya,,,"The highest point, Batian, is a rock climb.",Batian
+mount-tyree,Mount Tyree,Antarctica,-78.40967,-85.86467,4852,https://en.wikipedia.org/wiki/Mount_Tyree,,,,
+sumantri,Sumantri,Oceania,-4.05965,137.17477,4870,https://en.wikipedia.org/wiki/Sumantri,,,The choice when Oceania includes New Guinea.,
+mount-townsend-australia,Mount Townsend,Oceania,-36.42289,148.25864,2209,https://en.wikipedia.org/wiki/Mount_Townsend_(Snowy_Mountains),,,The choice when the continent is mainland Australia.,

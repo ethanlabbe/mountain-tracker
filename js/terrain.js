@@ -25,8 +25,12 @@ export function demTile(z, x, y) {
   return p;
 }
 
+// rough tree line by latitude, in metres. Colours and forests follow it, so the Himalaya is not one white sheet.
+const TREES = [[-90, -3000], [-62, -300], [-50, 1000], [-43, 1300], [-34, 2900], [-20, 4200], [0, 3900], [28, 4000], [36, 3300], [40, 3100], [44, 2400], [48, 2120], [52, 2120], [56, 1700], [62, 900], [70, 200], [90, -800]];
+const treeLine = (lat) => { const i = Math.max(1, TREES.findIndex(([a]) => a >= lat)), [a, p] = TREES[i - 1], [b, q] = TREES[i]; return p + ((q - p) * (lat - a)) / (b - a); };
+
 // ---- map surface ----------------------------------------------------------
-// Each band: from this height (m), shadow -> light.
+// Each band: from this height (m) where the tree line is 2,120 m, as in the Rockies. Shadow -> light.
 const SKIN = {
   day: {
     sea: hex('9fc3c6'), ink: hex('8a6f4d')[0],
@@ -44,23 +48,24 @@ export async function surfaceTile(theme, z, x, y) {
   const h = await demTile(z, x, y), S = SKIN[theme], img = new ImageData(256, 256), o = img.data;
   const m = (40075016.7 / 2 ** z / 256) * (1 / Math.cosh(Math.PI * (1 - (2 * (y + 0.5)) / 2 ** z)));
   const ex = z < 12 ? 1 + (12 - z) * 0.28 : 1, step = z >= 13 ? 100 : z >= 11 ? 200 : z >= 9 ? 500 : 0;
-  for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) {
-    const k = j * 256 + i, e = h[k], l = h[i ? k - 1 : k], r = h[i < 255 ? k + 1 : k], u = h[j ? k - 256 : k], d = h[j < 255 ? k + 256 : k];
+  const lat = (j) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + j / 256)) / 2 ** z))) * 180) / Math.PI;
+  for (let j = 0; j < 256; j++) for (let t = treeLine(lat(j)), spread = Math.max(0.6, Math.min(2, 1 + (t - 2120) / 1900)), i = 0; i < 256; i++) {
+    const k = j * 256 + i, e = h[k], w = 2120 + (h[k] - t) / spread, l = h[i ? k - 1 : k], r = h[i < 255 ? k + 1 : k], u = h[j ? k - 256 : k], d = h[j < 255 ? k + 256 : k];
     const gx = ((r - l) / ((i && i < 255 ? 2 : 1) * m)) * ex, gy = ((d - u) / ((j && j < 255 ? 2 : 1) * m)) * ex;
     const n = 1 / Math.sqrt(1 + gx * gx + gy * gy), lit = (gx * 0.56 + gy * 0.5) * n + 0.66 * n;   // light from the north-west
     const b = BAYER[(j & 3) * 4 + (i & 3)];
     let c;
     if (e <= 0 && z < 12) c = S.sea[0];
     else {
-      let q = 0; while (q < S.bands.length - 1 && e + b * 70 >= S.bands[q + 1][0]) q++;
+      let q = 0; while (q < S.bands.length - 1 && w + b * 70 >= S.bands[q + 1][0]) q++;
       const ramp = S.bands[q][1]; c = ramp[Math.max(0, Math.min(3, Math.round(lit * 3.5 - 0.35 + b * 0.9)))];
-      if (z >= 10 && e > S.forest[0] && e < S.forest[1] + b * 160 && n > 0.72) {           // little tree stamps
-        const a = i & 7, t = (j + (((i >> 3) & 1) << 2)) & 7;
-        if ((t === 2 && a === 3) || (t === 3 && a > 1 && a < 5) || (t === 4 && a > 0 && a < 6)) c = S.tree;
+      if (z >= 10 && w > S.forest[0] && w < S.forest[1] + b * 160 && n > 0.72) {           // little tree stamps
+        const a = i & 7, s = (j + (((i >> 3) & 1) << 2)) & 7;
+        if ((s === 2 && a === 3) || (s === 3 && a > 1 && a < 5) || (s === 4 && a > 0 && a < 6)) c = S.tree;
       }
       if (step && i < 255 && j < 255) {
         const s = Math.floor(e / step);
-        if ((s !== Math.floor(r / step) || s !== Math.floor(d / step)) && (i + j) % 3) c = c.map((v, w) => (v * 2 + S.ink[w] * 1.3) / 3.3);
+        if ((s !== Math.floor(r / step) || s !== Math.floor(d / step)) && (i + j) % 3) c = c.map((v, q) => (v * 2 + S.ink[q] * 1.3) / 3.3);
       }
     }
     o[k * 4] = c[0]; o[k * 4 + 1] = c[1]; o[k * 4 + 2] = c[2]; o[k * 4 + 3] = 255;
@@ -82,7 +87,7 @@ let queue = Promise.resolve();
 
 /** data URL of a 176x112 portrait. Rendered one at a time and remembered. */
 export function portrait(peak) {
-  const key = `art2:${peak.lat.toFixed(4)},${peak.lon.toFixed(4)}`;
+  const key = `art3:${peak.lat.toFixed(4)},${peak.lon.toFixed(4)}`;
   const job = queue.then(async () => (await kv.get(key)) ?? paint(peak, key));
   queue = job.catch(() => {});
   return job;
@@ -132,7 +137,7 @@ async function paint(peak, key) {
     const d = Math.hypot(x - W * (side < 0 ? 0.2 : 0.8), y - hor * 0.42); if (d < 8 || (d < 14 && bay(x, y) > 0.1)) put(x, y, P.sun);
   }
   for (let c = 0, r = seed; c < 4; c++) { r = Math.imul(r, 1103515245) + 12345; const x0 = (r >>> 16) % W, y0 = 4 + ((r >>> 8) % Math.round(hor * 0.5)), w = 14 + ((r >>> 4) % 18); [[5, 0.4], [2, 0.75], [0, 1]].forEach(([s, q], k) => { for (let x = 0; x < w * q; x++) put(x0 + s + x, y0 + k, P.sun); }); }
-  const la = cam.look + side * 1.19, L = [Math.sin(la) * 0.8, -Math.cos(la) * 0.8, 0.6], line = pz > 2300 ? 2180 : pz - 250;
+  const la = cam.look + side * 1.19, L = [Math.sin(la) * 0.8, -Math.cos(la) * 0.8, 0.6], tl = treeLine(peak.lat), line = pz > tl + 180 ? tl + 60 : pz - 250, snow = tl + 520 * Math.max(0.6, Math.min(2, 1 + (tl - 2120) / 1900));
   for (let x = 0; x < W; x++) {
     const t = (x - W / 2 + 0.5) / f, th = cam.look + Math.atan(t), sec = Math.hypot(1, t), sx = (Math.sin(th) * sec) / M, sy = (-Math.cos(th) * sec) / M;
     let top = H, last = 0;
@@ -142,7 +147,7 @@ async function paint(peak, key) {
       const gx = (at(X + 1, Y) - at(X - 1, Y)) / (2 * M), gy = (at(X, Y + 1) - at(X, Y - 1)) / (2 * M), n = 1 / Math.hypot(1, gx, gy);
       const grain = (Math.imul((X * 3) | 0, 73856093) ^ Math.imul((Y * 3) | 0, 19349663)) >>> 0, j = ((grain % 97) / 97 - 0.5) * 2;
       const lit = ((-gx * L[0] - gy * L[1] + L[2]) * n - 0.12) * 1.15, sl = Math.hypot(gx, gy);
-      const ramp = e > 2640 + sl * 260 && sl < 1.5 ? P.snow : e + j * 30 < line && sl < 1.15 ? P.tree : P.rock;
+      const ramp = e > snow + sl * 260 && sl < 1.5 ? P.snow : e + j * 30 < line && sl < 1.15 ? P.tree : P.rock;
       for (let yy = y; yy < top; yy++) {
         const b = bay(x, yy); let c = pick(ramp, lit + j * 0.06, b * 0.85);
         const q = Math.max(0, Math.min(0.75, Math.round((Math.max(0, (d - 4600) / 7500) + b * 0.16) * 4) / 4)); if (q) c = c.map((v, i) => v * (1 - q) + P.haze[i] * q);

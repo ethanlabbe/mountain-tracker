@@ -1,0 +1,8 @@
+id,name,area,lat,lon,ele,url,km,gain,note,aliases
+ojos-del-salado,Ojos del Salado,South America,-27.10954,-68.54148,6893,https://en.wikipedia.org/wiki/Ojos_del_Salado,,,,
+kilimanjaro,Kilimanjaro,Africa,-3.07641,37.354,5895,https://www.alltrails.com/poi/tanzania/kilimanjaro/stella-punkt/uhuru-peak,61.0,5155,"Figures are for the Machame Route, 6 to 7 days.",Uhuru Peak
+mount-elbrus,Mount Elbrus,Europe,43.35241,42.43784,5642,https://en.wikipedia.org/wiki/Mount_Elbrus,,,,
+pico-de-orizaba,Pico de Orizaba,North America,19.03033,-97.26982,5636,https://en.wikipedia.org/wiki/Pico_de_Orizaba,,,,
+mount-damavand,Mount Damavand,Asia,35.95437,52.11034,5610,https://en.wikipedia.org/wiki/Mount_Damavand,,,,
+mount-giluwe,Mount Giluwe,Oceania,-6.04318,143.88615,4367,https://en.wikipedia.org/wiki/Mount_Giluwe,,,,
+mount-sidley,Mount Sidley,Antarctica,-77.04107,-126.09035,4285,https://en.wikipedia.org/wiki/Mount_Sidley,,,,
