@@ -69,6 +69,23 @@ with sync_playwright() as p:
     ok([(x["name"], x["status"], x["date"], x["lat"]) for x in r[1]] == [("A; B", True, "", 51.2), ("C", True, "2026-01-02", None), ("D", False, "", None)], "CSV parsing (quotes, semicolons, date-as-status, bad coordinates)")
     ok([(x["name"], x["status"]) for x in r[2]] == [("J", True), ("K", None)] and len(r[3]) == 2, "JSON and plain names"); ok("'=cmd" in r[4], "CSV export neutralises formulas")
 
+    # the tilt follows the zoom
+    h = page("#list=seven-summits"); h.wait_for_function("window.__map && __map.map.loaded()", timeout=60000)
+    cam = lambda: h.evaluate("[__map.map.getZoom(), __map.map.getPitch()]")
+    def wheel(to):
+        for _ in range(80):
+            z = cam()[0]
+            if abs(z - to) < .5: break
+            h.mouse.move(450, 450); h.mouse.wheel(0, -240 if z < to else 240); h.wait_for_timeout(220)
+        h.wait_for_timeout(500); return cam()[1]
+    flat = cam()[1]; near = wheel(11); ok(flat == 0 and 46 < near < 50, f"scrolling in from the world tilts the map ({flat:.0f} to {near:.0f} degrees)")
+    h.evaluate("__map.map.jumpTo({zoom:5,pitch:0})")
+    for _ in range(16): h.mouse.move(450, 450); h.mouse.wheel(0, -240); h.wait_for_timeout(600)
+    slow = cam(); ok(slow[0] > 9.6 and 46 < slow[1] < 50, f"one slow scroll at a time does too ({slow[1]:.0f} at zoom {slow[0]:.1f})")
+    far = wheel(1.5); ok(far < 3, f"and scrolling out lays it flat again ({far:.0f})")
+    h.click("#tilt"); h.wait_for_timeout(1000); ok(wheel(11) == 0, "with 3D off it stays flat"); h.click("#tilt"); h.wait_for_timeout(1000); ok(round(cam()[1]) == 48, "and 3D tilts it at once")
+    h.evaluate("__map.map.jumpTo({pitch:20})"); ok(abs(wheel(12.4) - 20) < 1, "a tilt set by hand is kept"); h.context.close()
+
     # accents, whatever program saved the file
     def load(h, data):
         h.click("#open-import")

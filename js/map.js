@@ -41,6 +41,12 @@ const PIN = '<svg viewBox="0 0 13 14" width="26" height="28" shape-rendering="cr
   + '<path class="pin-ink" d="M6 4h1v1h1v1h1v2h1v1h1v2h1v1h1v2H0v-2h1v-1h1V9h1V8h1V6h1V5h1z"/><path class="pin-body" d="M6 5h1v1h1v2h1v1h1v2h1v1h1v1H1v-1h1v-1h1V9h1V8h1V6h1z"/>'
   + '<path class="pin-snow" d="M6 5h1v1h1v2H7v1H6V8H5V6h1z"/><g class="pin-flag"><path class="pin-ink" d="M6 0h6v4H7v2H6z"/><path class="pin-cloth" d="M7 1h4v2H7z"/></g></svg>';
 
+// The world has to be seen from straight above and a mountain from the side, so the tilt follows the zoom.
+const ramp = (z, from, to) => { const t = Math.max(0, Math.min(1, (z - from) / (to - from))); return t * t * (3 - 2 * t); };
+const least = (z) => 48 * ramp(z, 5.5, 9.5), most = (z) => 75 * ramp(z, 2, 6);
+/** the tilt after zooming from z0 to z with tilt p. It only ever moves by its share of the zoom, so a tilt someone chose by hand is kept. */
+export const lean = (p, z0, z) => (z > z0 ? Math.max(p, Math.min(least(z), p + least(z) - least(z0))) : z < z0 && p > most(z) ? (p * most(z)) / Math.max(most(z0), p) : p);
+
 export class PeakMap {
   constructor(el, { theme, onSelect, onFail }) {
     this.onSelect = onSelect; this.marks = new Map(); this.names = []; this.theme = theme; this.tilted = true;
@@ -50,7 +56,10 @@ export class PeakMap {
       // the usual limit fills the height of the window with the world, which on a phone cuts off half the Seven Summits
       transformConstrain: (c, zoom) => ({ center: new ml.LngLat(c.lng, Math.max(-82, Math.min(82, c.lat))), zoom: Math.max(zoom, -0.5) }),
       pixelRatio: small ? 0.75 : 0.5, canvasContextAttributes: { antialias: false }, attributionControl: { compact: true }, fadeDuration: 0,
+      transformCameraUpdate: (next) => (this.tilted && !this.driving ? { pitch: lean(next.pitch, this.z0 ?? next.zoom, next.zoom) } : {}),
     });
+    // during a move next.pitch stays what it was at the start, so z0 has to be the zoom at the start. movestart comes a frame too late for that.
+    this.map.on('moveend', () => { this.driving = false; this.z0 = this.map.getZoom(); });
     this.map.addControl(new ml.NavigationControl({ visualizePitch: true }), 'top-right');
     this.map.once('load', () => el.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'));
     this.map.on('moveend', () => this.declutter()); this.map.on('idle', () => { this.placeNames(); requestAnimationFrame(() => this.declutter()); });
@@ -59,6 +68,9 @@ export class PeakMap {
     this.map.on('webglcontextlost', () => onFail?.());
     this.map.getCanvas().setAttribute('aria-label', 'Map of summits. Every summit is also in the list.');
   }
+
+  /** moves the camera to exactly where the page wants it, without the tilt following along */
+  drive(how, cam) { this.map.stop(); this.driving = true; this.map[how](cam); }
 
   setTheme(theme) {
     if (theme === this.theme) return; this.theme = theme;
@@ -95,15 +107,15 @@ export class PeakMap {
     if (tilt) {                                                    // cameraForBounds ignores the tilt, so measure where the pins land and correct
       const was = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() };
       for (let k = 0; k < 5; k++) {
-        map.jumpTo(cam); const q = pts.map((p) => map.project([p.lon, p.lat])), xs = q.map((v) => v.x), ys = q.map((v) => v.y);
+        this.drive('jumpTo', cam); const q = pts.map((p) => map.project([p.lon, p.lat])), xs = q.map((v) => v.x), ys = q.map((v) => v.y);
         const l = Math.min(...xs), r = Math.max(...xs), t = Math.min(...ys), u = Math.max(...ys);
         const grow = Math.min((W - pad.left - pad.right) / Math.max(r - l, 1), (H - pad.top - pad.bottom) / Math.max(u - t, 1));
         const mid = map.unproject([(l + r) / 2 + (pad.right - pad.left) / 2, (t + u) / 2 + (pad.bottom - pad.top) / 2]);
         cam = { ...cam, center: mid, zoom: Math.min(12.5, map.getZoom() + Math.max(-2, Math.min(1, Math.log2(grow) * 0.9))) };
       }
-      if (duration) map.jumpTo(was);
+      if (duration) this.drive('jumpTo', was);
     }
-    map.easeTo({ ...cam, duration });
+    this.drive('easeTo', { ...cam, duration });
   }
 
   /** the map was hidden and is on the page again */
@@ -112,13 +124,13 @@ export class PeakMap {
   select(id, fly = true) {
     this.selected = id; for (const [k, m] of this.marks) m.el.classList.toggle('on', k === id);
     const m = this.marks.get(id), { clientWidth: W, clientHeight: H } = this.map.getContainer(), off = !this.small ? [0, 0] : W > H ? [-W * 0.22, 0] : [0, -H * 0.22];   // clear of the card
-    if (m && fly) this.map.easeTo({ center: [m.peak.lon, m.peak.lat], zoom: Math.max(this.map.getZoom(), 12), pitch: this.tilted ? 62 : 0, offset: off, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1300 });
+    if (m && fly) this.drive('easeTo', { center: [m.peak.lon, m.peak.lat], zoom: Math.max(this.map.getZoom(), 12), pitch: this.tilted ? 62 : 0, offset: off, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1300 });
     this.declutter();
   }
 
   tilt(on) {
     this.tilted = on; this.map.setTerrain(on ? { source: 'dem', exaggeration: 1.35 } : null);
-    this.map.easeTo({ pitch: on ? 48 : 0, bearing: on ? -14 : 0, duration: 700 });
+    this.drive('easeTo', { pitch: on ? Math.min(48, most(this.map.getZoom())) : 0, bearing: on ? -14 : 0, duration: 700 });
   }
 
   /** one-shot: the next click on the map answers with its position */

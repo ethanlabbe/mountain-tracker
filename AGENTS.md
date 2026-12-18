@@ -19,4 +19,5 @@ Decisions
 - The same mountain has one id on every default list, so ticking it on one personal list ticks it on the others. Summits people add themselves match by name within about 1 km.
 - "My mountains climbed" and "My mountains to climb" sit above each person's own lists. They are worked out from those lists in the browser and never stored, so deleting a list takes its summits out of them.
 - Phones (820 px wide or less, or a phone held sideways) show one thing at a time: Map, List and Gallery tabs at the bottom, tools behind a Menu button. The media query is written out in `style.css`, `app.js` and `map.js`: change all three together.
+- The map's tilt follows the zoom (`lean` in `map.js`): flat for the world, 48 degrees at mountain scale. Camera moves made by the page go through `drive`, which switches that off.
 - GPX tracks are personal and git-ignored (`*.gpx`, `*gpx/`).
