@@ -237,7 +237,7 @@ function renderLists() {
     + [...new Set(lists.map((l) => l.group))].map((g) => group(g, lists.filter((l) => l.group === g))).join('');
   $('lists').value = cur.id;
   const l = cur.preset && preset(cur.id), link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
-  const credit = `Peaks &copy; ${link('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors')}. Pictures drawn from ${link('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} and ${link('https://registry.opendata.aws/copernicus-dem/', 'Copernicus DEM')} &copy; DLR, Airbus.`;
+  const credit = `Peaks &copy; ${link('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors')}. Pictures drawn from ${link('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} and ${link('https://registry.opendata.aws/copernicus-dem/', 'Copernicus DEM')} &copy; DLR, Airbus. Countries: ${link('https://ethanlabbe.github.io/country-tracker/', 'Country Ledger')}.`;
   const routes = l && l.peaks.filter((p) => /alltrails\.com/.test(p.url ?? '')).length;
   $('foot').innerHTML = l
     ? `${esc(l.about)} ${routes ? `${routes} of ${l.peaks.length} have a public AllTrails page, found by web search on ${niceDate(l.checked)}.` : 'No AllTrails pages were found for these, so the links go to Wikipedia.'} ${l.peaks.some((p) => p.km) ? 'Lengths are approximate.' : ''} ${l.check ? `Check ${link(...l.check)} before you go.` : ''} ${credit}`
